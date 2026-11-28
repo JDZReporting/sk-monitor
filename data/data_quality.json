@@ -1,25 +1,25 @@
 {
- "generated": "2026-11-28T11:21:11",
- "store_items": 2341,
+ "generated": "2026-11-28T19:11:52",
+ "store_items": 2345,
  "metriky": {
   "zaznamy_podla_zdroja": {
    "hodnota": {
-    "uvo": 1822,
+    "uvo": 1826,
     "vlada": 8,
     "mpk": 98,
     "zmluvy": 286,
     "kontrolne": 127
    },
    "method": "count(items) group by source (aktuálny store.json)",
-   "numerator": 2341,
-   "denominator": 2341
+   "numerator": 2345,
+   "denominator": 2345
   },
   "historicke_pokrytie": {
    "hodnota": {
     "uvo": {
      "od": "2026-10-29",
      "do": "2027-01-01",
-     "zaznamov_s_datumom": 1822
+     "zaznamov_s_datumom": 1826
     },
     "vlada": {
      "od": "2025-04-17",
@@ -75,7 +75,7 @@
    "hodnota": 0,
    "method": "count(id) - count(distinct id) v store.json",
    "numerator": 0,
-   "denominator": 2341
+   "denominator": 2345
   },
   "ruz_pokrytie": {
    "hodnota": "n/a",
