@@ -1,40 +1,40 @@
 {
- "generated": "2026-11-28T19:11:52",
- "store_items": 2345,
+ "generated": "2026-11-29T01:44:16",
+ "store_items": 2287,
  "metriky": {
   "zaznamy_podla_zdroja": {
    "hodnota": {
-    "uvo": 1826,
+    "uvo": 1779,
     "vlada": 8,
-    "mpk": 98,
     "zmluvy": 286,
+    "mpk": 87,
     "kontrolne": 127
    },
    "method": "count(items) group by source (aktuálny store.json)",
-   "numerator": 2345,
-   "denominator": 2345
+   "numerator": 2287,
+   "denominator": 2287
   },
   "historicke_pokrytie": {
    "hodnota": {
     "uvo": {
-     "od": "2026-10-29",
+     "od": "2026-10-30",
      "do": "2027-01-01",
-     "zaznamov_s_datumom": 1826
+     "zaznamov_s_datumom": 1779
     },
     "vlada": {
      "od": "2025-04-17",
      "do": "2026-10-29",
      "zaznamov_s_datumom": 8
     },
-    "mpk": {
-     "od": "2026-10-29",
-     "do": "2026-11-27",
-     "zaznamov_s_datumom": 98
-    },
     "zmluvy": {
      "od": "2026-10-29",
      "do": "2026-11-27",
      "zaznamov_s_datumom": 286
+    },
+    "mpk": {
+     "od": "2026-10-30",
+     "do": "2026-11-27",
+     "zaznamov_s_datumom": 87
     },
     "kontrolne": {
      "od": "2025-12-12",
@@ -75,7 +75,7 @@
    "hodnota": 0,
    "method": "count(id) - count(distinct id) v store.json",
    "numerator": 0,
-   "denominator": 2345
+   "denominator": 2287
   },
   "ruz_pokrytie": {
    "hodnota": "n/a",
@@ -120,7 +120,7 @@
      "aktualizovane": null
     },
     "zmluvy": {
-     "stav": "ok_fresh",
+     "stav": "down",
      "aktualizovane": null
     },
     "kontrolne": {
