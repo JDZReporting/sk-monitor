@@ -18,7 +18,7 @@ except ImportError:
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data"); DOCS = os.path.join(ROOT, "docs")
 os.makedirs(DATA, exist_ok=True); os.makedirs(DOCS, exist_ok=True)
-CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
+with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as _cfg_f: CFG = json.load(_cfg_f)
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
       "Accept-Language": "sk,en;q=0.8",
       "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
@@ -28,6 +28,10 @@ ISO = TODAY.isoformat()
 NOW_TS = datetime.datetime.now(datetime.timezone.utc).isoformat()
 PANEL_DNI = int(CFG.get("panel_dni", 7))
 ARCHIV_DNI = int(CFG.get("uvo_dni_archiv", 30))
+# CRZ zdroj zmlúv: "html" (predvolené, súčasné správanie) | "xml_dryrun" (iba čítanie, výstup mimo repa) | "xml" (denný XML export).
+# Režim "xml" je pripravený, ale NEAKTIVOVANÝ (config.json: crz_mode = "html"); žiadny automatický fallback na HTML.
+CRZ_MODE = os.environ.get("SKM_CRZ_MODE") or CFG.get("crz_mode", "html")
+if CRZ_MODE not in ("html", "xml_dryrun", "xml"): CRZ_MODE = "html"
 
 def norm(s):
     s = unicodedata.normalize("NFKD", (s or "").lower())
@@ -813,7 +817,99 @@ def update_history(items):
     json.dump(sorted(known), open(idx_path, "w", encoding="utf-8"), ensure_ascii=False)
     return added, len(known)
 
+# ---------------- CRZ XML export (pripravené, zatiaľ neaktívne) ----------------
+_CRZ_XML = {}          # stav posledného XML behu: manifest, správy, medzery, chyba (pre Source Health a potvrdenie manifestu)
+_CRZ_P = None
+
+def _crz_pipeline():
+    global _CRZ_P
+    if _CRZ_P is None:
+        import importlib.util as _u
+        sp = _u.spec_from_file_location("crz_pipeline", os.path.join(ROOT, "engine", "crz_pipeline.py"))
+        _CRZ_P = _u.module_from_spec(sp); sp.loader.exec_module(_CRZ_P)
+    return _CRZ_P
+
+def _crz_manifest_path():
+    return os.path.join(DATA, "crz_manifest.json")      # VEREJNÝ prevádzkový manifest: len technické metadáta
+
+def _crz_params():
+    return (int(CFG.get("crz_suma_od", 100000)), tuple(str(x) for x in CFG.get("crz_stav_verejne", ["2"])))
+
+def _crz_category(it):
+    """Rovnaká kategorizácia ako v HTML zbere (collect_crz): samospráva / štát / kategoria(titulok+strany)."""
+    m = re.search(r"Objednávate[ľl]:\s*([^·]+)", it.get("meta", ""))
+    obj = m.group(1).strip() if m else ""
+    return "Samospráva" if _is_muni(obj) else ("Štát a štátne podniky" if _is_stat(obj)
+            else kategoria((it.get("title") or "") + " " + obj + " " + (it.get("dod") or "")))
+
+def collect_crz_xml(by_id, fetch=None, today=None, now=None):
+    """Spracuje najviac `crz_max_exports_per_run` nových denných exportov a PREPÍŠE zmluvy v `by_id` (upsert, nič nemaže).
+    Vracia [] — zlúčenie sa robí tu, nie všeobecným merge-om. Pri chybe NEPREPÍNA na HTML; chyba ide do Source Health."""
+    P = _crz_pipeline(); _CRZ_XML.clear(); early = set()
+    try:
+        if today is None:                    # produkcia: čas Europe/Bratislava, export ~02:00 + rezerva; predčasný 404 nespáli pokus
+            now = now or datetime.datetime.now(datetime.timezone.utc)
+            rez = int(CFG.get("crz_export_rezerva_min", 60)); today = P.effective_today(now, rez)
+            early = P.early_dates(now, today, int(CFG.get("crz_export_grace_hod", 6)), rez)
+
+        manifest = P.load_manifest(_crz_manifest_path())
+        if CFG.get("crz_start_date"): P.init_manifest(manifest, CFG["crz_start_date"])   # prvý import od tohto dňa (vrátane), bez backfillu
+        todo, gaps, perm = P.plan(manifest, today, max_exports=int(CFG.get("crz_max_exports_per_run", 3)))
+        thr, stavy = _crz_params()
+        store_z = [it for it in by_id.values() if it.get("source") == "zmluvy"]
+        res = P.process(todo, fetch or P.fetch_network(), manifest, store_z, thr=thr, public_stavy=stavy, now_iso=NOW_TS, early_dates=early)
+    except Exception as e:
+        RUN_ERR["zmluvy"] = type(e).__name__ + ": " + sanitize_error(e)
+        _CRZ_XML.update(error_class="ine", manifest=None, reports=[], gaps=[], perm=[])
+        print("WARN crz-xml", type(e).__name__); return []
+    old_ids = {i for i, it in by_id.items() if it.get("source") == "zmluvy"}
+    for it in res["public_items"]:
+        if it["id"] not in old_ids: it["category"] = _crz_category(it)       # nové: existujúca kategorizácia; staré si ju zachovajú
+        by_id[it["id"]] = it
+    done = {d for d, v in res["manifest"]["exports"].items() if v["stav"] in P.RESOLVED}
+    _CRZ_XML.update(manifest=res["manifest"], reports=res["reports"], gaps=[d for d in gaps if d not in done and d not in res["not_ready"]], perm=perm,
+                    report=res["report"], failed=res["failed"])
+    print("CRZ XML:", json.dumps(res["report"], ensure_ascii=False)[:600])
+    if res["odmietnute_html_ids"]:           # evidencia aktualizácií odmietnutých pre novší HTML last_seen (pokrytie výpadku)
+        print("CRZ XML odmietnuté (HTML last_seen novší):", len(res["odmietnute_html_ids"]), ",".join(res["odmietnute_html_ids"][:50]))
+    return []
+
+def _crz_collector(by_id):
+    if CRZ_MODE == "xml":
+        return lambda: collect_crz_xml(by_id)
+    return collect_crz                                  # vyhľadanie za behu (testy môžu collect_crz nahradiť)
+
+def _crz_health(base, prev_all):
+    P = _crz_pipeline(); st = _CRZ_XML
+    return P.export_health(base, st.get("manifest") or P.empty_manifest(), st.get("reports", []), st.get("gaps", []),
+                           st.get("perm", []), TODAY, prev=(prev_all or {}).get("zmluvy"), cfg=CFG,
+                           now_ts=utc_now(), error_class=st.get("error_class"))
+
+def _write_store(store):
+    path = os.path.join(DATA, "store.json")
+    if CRZ_MODE == "xml":
+        _crz_pipeline().atomic_write_json(path, store, indent=1)    # atomicky: pád nezanechá polovičný store
+    else:
+        with open(path, "w", encoding="utf-8") as fh: json.dump(store, fh, ensure_ascii=False, indent=1)
+
+def _commit_crz_manifest():
+    """Manifest sa zapisuje AŽ PO úspešnom zápise store.json (potvrdenie). Pri chybe zdroja sa nezapisuje."""
+    if CRZ_MODE == "xml" and _CRZ_XML.get("manifest") is not None:
+        _crz_pipeline().atomic_write_json(_crz_manifest_path(), _CRZ_XML["manifest"], indent=1)
+
+def crz_dryrun():
+    """SKM_CRZ_MODE=xml_dryrun: načíta data/store.json LEN NA ČÍTANIE, spracuje lokálne exporty a zapíše výsledok do SKM_CRZ_WORKDIR
+    (mimo repozitára). Bez siete, bez zápisu do data/ a docs/."""
+    exp, wd, dates = os.environ.get("SKM_CRZ_EXPORTS_DIR"), os.environ.get("SKM_CRZ_WORKDIR"), [d for d in (os.environ.get("SKM_CRZ_DATES") or "").split(",") if d]
+    if not (exp and wd and dates):
+        print("crz_dryrun: nastav SKM_CRZ_EXPORTS_DIR, SKM_CRZ_WORKDIR, SKM_CRZ_DATES"); return 2
+    thr, stavy = _crz_params()
+    res, _ = _crz_pipeline().dryrun(os.path.join(DATA, "store.json"), exp, wd, dates, thr=thr, public_stavy=stavy, repo_root=ROOT)
+    print(json.dumps({"reports": res["reports"], **res["report"]}, ensure_ascii=False)); return 1 if res["failed"] else 0
+
 def main():
+    if CRZ_MODE == "xml_dryrun":
+        return crz_dryrun()
     store = load_store()
     by_id = {it["id"]: it for it in store.get("items", [])}
     firmy = store.get("firmy", {})   # cache: normalizovaný názov firmy -> {'vznik': dátum}
@@ -832,7 +928,7 @@ def main():
         return got
     fetched += _run("parlament", collect_nrsr)
     for nm, fn in (("vlada", collect_vlada), ("uvo", collect_uvo), ("mpk", collect_mpk),
-                   ("zmluvy", collect_crz), ("kontrolne", collect_kontrolne)):
+                   ("zmluvy", _crz_collector(by_id)), ("kontrolne", collect_kontrolne)):
         fetched += _run(nm, fn)
     new = 0
     for it in fetched:
@@ -845,7 +941,10 @@ def main():
     items = list(by_id.values())
     # SOURCE HEALTH: vyhodnotenie PRED prunom — down/stale/partial zdroj sa NEprunuje (zachovajú sa posledné platné dáta)
     try:
-        sources = compute_source_health(src_counts, items, _load_prev_health())
+        _prev_h = _load_prev_health()
+        sources = compute_source_health(src_counts, items, _prev_h)
+        if CRZ_MODE == "xml" and _CRZ_XML:      # XML režim: zdravie podľa exportov a medzier, nie podľa HTML baseline
+            sources["zmluvy"] = _crz_health(sources.get("zmluvy"), _prev_h)
         degraded = {s for s, v in sources.items() if v["status"] in FAIL_STATES}
     except Exception as e:
         print("WARN health-check (compute)", type(e).__name__)
@@ -902,7 +1001,7 @@ def main():
     for it in items:
         s = it.get("source")
         # BACK-FILL IČO z CRZ detailu pre staršie zmluvy bez IČO (primárny zdroj, cache, cap)
-        if s == "zmluvy" and not it.get("dod_ico") and it.get("url") and crz_done < crz_cap:
+        if s == "zmluvy" and CRZ_MODE != "xml" and not it.get("dod_ico") and it.get("url") and crz_done < crz_cap:
             key = re.search(r"/zmluva/(\d+)", it["url"])
             _ce = _crz_cache().get(key.group(1)) if key else None
             uncached = not (_ce and _ce.get("_pv") == CRZ_PARSER_VER)   # stiahne sa, ak chýba al. je starý parser
@@ -953,7 +1052,8 @@ def main():
     _save_crz_cache()   # ulož doplnené CRZ detaily (back-fill IČO) pre ďalšie behy
     print("AI popisov (tento beh):", ai_done, "| kľúč prítomný:", HAS_KEY, "| RPO firiem overených:", rpo_done, "| CRZ detailov (nových):", crz_done)
     store = {"items": items, "updated": ISO, "firmy": firmy}
-    json.dump(store, open(os.path.join(DATA, "store.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    _write_store(store)
+    _commit_crz_manifest()
 
     # HEALTH-CHECK v3: zápis (stav vyhodnotený pred prunom — compute_source_health). Spätne kompatibilné s v2 poľami.
     try:
@@ -1056,7 +1156,7 @@ details.cats{margin-top:2px}details.cats summary{cursor:pointer;font-size:12px;c
 @media(max-width:600px){.controls{top:54px}.wrap{padding:10px}}
 </style></head><body>
 <header><h1>🇸🇰 SK monitor</h1>
-<p>Aktualizované __UPDATED__ · oficiálne zdroje: NR SR, MPK (Slov-Lex), rokovania vlády, ÚVO, register zmlúv (CRZ), kontrolné úrady (NKÚ, PMÚ) · prehľad udalostí za posledných 7 dní.</p></header>
+<p>Aktualizované __UPDATED__ · oficiálne zdroje: NR SR, MPK (Slov-Lex), rokovania vlády, ÚVO, register zmlúv (CRZ; zdroj dát: Centrálny register zmlúv, Úrad vlády SR, crz.gov.sk, licencia CC BY 4.0), kontrolné úrady (NKÚ, PMÚ) · prehľad udalostí za posledných 7 dní.</p></header>
 <div class="tabs" id="tabs"></div>
 <div class="wrap">
  <div class="controls">
