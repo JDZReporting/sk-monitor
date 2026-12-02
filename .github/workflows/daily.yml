@@ -24,7 +24,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python collect.py
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: "" # AI disabled until explicitly approved
       # BEZPEČNOSTNÁ BRÁNA: zastaví nasadenie, ak sa interné dáta/tajomstvá dostali do repa.
       - name: Bezpečnostná brána (pred publikovaním)
         run: python tools/security_gate.py
