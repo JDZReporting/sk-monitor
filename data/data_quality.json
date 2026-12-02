@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-01T05:18:28",
- "store_items": 2299,
+ "generated": "2026-12-02T00:33:44",
+ "store_items": 2362,
  "metriky": {
   "zaznamy_podla_zdroja": {
    "hodnota": {
-    "uvo": 1792,
+    "uvo": 1847,
     "vlada": 8,
     "zmluvy": 286,
-    "mpk": 86,
+    "mpk": 94,
     "kontrolne": 127
    },
    "method": "count(items) group by source (aktuálny store.json)",
-   "numerator": 2299,
-   "denominator": 2299
+   "numerator": 2362,
+   "denominator": 2362
   },
   "historicke_pokrytie": {
    "hodnota": {
     "uvo": {
      "od": "2026-11-02",
      "do": "2027-01-01",
-     "zaznamov_s_datumom": 1792
+     "zaznamov_s_datumom": 1847
     },
     "vlada": {
      "od": "2025-04-17",
@@ -33,8 +33,8 @@
     },
     "mpk": {
      "od": "2026-11-02",
-     "do": "2026-11-30",
-     "zaznamov_s_datumom": 86
+     "do": "2026-12-01",
+     "zaznamov_s_datumom": 94
     },
     "kontrolne": {
      "od": "2025-12-12",
@@ -75,7 +75,7 @@
    "hodnota": 0,
    "method": "count(id) - count(distinct id) v store.json",
    "numerator": 0,
-   "denominator": 2299
+   "denominator": 2362
   },
   "ruz_pokrytie": {
    "hodnota": "n/a",
