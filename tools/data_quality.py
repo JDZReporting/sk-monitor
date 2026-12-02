@@ -130,6 +130,23 @@ def compute(store, findings_dir=None, health=None):
                 method="počet získaných SK oznámení z TED (reálne stiahnuté+sparsované, nie len HTTP 200)")
     else:
         metr["ted_pokrytie"] = M("n/a", method="chýba findings/ted_notices.json (vzniká v Actions)")
+    if ted and ("pocet" in ted):
+        # Rozšírené TED metriky (schéma v2). Staré výstupy bez polí -> hodnota None, nie nula.
+        tot, pocet = ted.get("celkovo_dostupnych"), ted.get("pocet")
+        metr["ted_pokrytie_dotazu_pct"] = (M(round(100 * pocet / tot, 1), num=pocet, den=tot,
+            method="získané oznámenia / totalNoticeCount dotazu (nie podiel všetkých SK obstarávaní)") if tot
+            else M(None, method="totalNoticeCount nie je k dispozícii (starší výstup alebo chyba)"))
+        nu = ted.get("neuplne")
+        metr["ted_uplnost"] = M(("neuplne" if nu else "kompletne") if nu is not None else None,
+            method="dovod: %s; stran: %s; duplicity: %s; limit/stranu: %s; max stran: %s" % (
+                ted.get("dovod_neuplnosti"), ted.get("stran"), ted.get("duplicity"), ted.get("limit_na_stranu"), ted.get("max_stran")))
+        metr["ted_casove_pokrytie"] = M(("%s – %s" % (ted.get("najstarsi_datum"), ted.get("najnovsi_datum"))) if ted.get("najstarsi_datum") else None,
+            rozsah="požadované okno: %s – %s" % (ted.get("okno_od"), ted.get("okno_do")),
+            method="najstarší a najnovší dátum zverejnenia v získanej vzorke vs požadované okno")
+        st = fload("ted_status.json") or {}
+        metr["ted_posledny_uspesny_zber"] = M(ted.get("zber_cas_utc"),
+            method="čas prijatého (uloženého) zberu; posledný pokus: %s, prepísané: %s, dôvod: %s" % (
+                st.get("cas_pokusu_utc"), st.get("prepisane"), st.get("dovod")))
 
     # Investigatívne spisy (engine/cases.py)
     cs = fload("cases.json")

@@ -313,6 +313,133 @@ class Beh(unittest.TestCase):
         self.assertTrue(json.loads(after[0])["neuplne"])               # výstup je transparentne označený
 
 
+class Limity(unittest.TestCase):
+    ENV = ("SKM_TED_LIMIT", "SKM_TED_MAX_PAGES", "SKM_TED_WINDOW_DAYS")
+    def setUp(self):
+        self.old = {k: os.environ.pop(k, None) for k in self.ENV}
+    def tearDown(self):
+        for k, v in self.old.items():
+            os.environ.pop(k, None)
+            if v is not None: os.environ[k] = v
+
+    def test_defaults_250_20_window120(self):
+        self.assertEqual(ted.effective_limits(), (250, 20, 120))
+        self.assertLessEqual(250 * len(ted.FIELDS), 10000)               # limit polí na stránku
+
+    def test_env_cli_precedence_and_caps(self):
+        os.environ["SKM_TED_LIMIT"] = "100"; os.environ["SKM_TED_MAX_PAGES"] = "7"; os.environ["SKM_TED_WINDOW_DAYS"] = "30"
+        self.assertEqual(ted.effective_limits(), (100, 7, 30))
+        self.assertEqual(ted.effective_limits("50", "3"), (50, 3, 30))   # CLI má prednosť pred env
+        self.assertEqual(ted.effective_limits("99999", None)[0], 250)    # strop API
+        os.environ["SKM_TED_LIMIT"] = "abc"; os.environ["SKM_TED_MAX_PAGES"] = "-5"
+        self.assertEqual(ted.effective_limits(), (250, 1, 30))           # neplatné -> predvolené, záporné -> minimum
+
+    def test_cli_backward_compat_limit_only(self):
+        seen = {}
+        orig = ted.run
+        ted.run = lambda **k: (seen.update(k), ({"pocet": 0, "chyba": {"x": 1}, "neuplne": True, "dovod_neuplnosti": "x", "celkovo_dostupnych": None,
+                                                  "stran": 0, "duplicity": 0, "zber_cas_utc": "t", "notices": []}, None))[1]
+        try:
+            import contextlib, io
+            with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                ted.main([d, "50"])
+        finally: ted.run = orig
+        self.assertEqual((seen["limit"], seen["max_pages"]), (50, 20))
+
+    def test_window_is_moving(self):
+        import datetime as dt
+        seen = {}
+        orig = ted.run
+        ted.run = lambda **k: (seen.update(k), ({"pocet": 0, "chyba": {"x": 1}, "neuplne": True, "dovod_neuplnosti": "x", "celkovo_dostupnych": None,
+                                                  "stran": 0, "duplicity": 0, "zber_cas_utc": "t", "notices": []}, None))[1]
+        try:
+            import contextlib, io
+            with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                ted.main([d])
+        finally: ted.run = orig
+        self.assertEqual(seen["since"], (dt.date.today() - dt.timedelta(days=120)).strftime("%Y%m%d"))
+
+class Simulacia(unittest.TestCase):
+    """Offline simulácia plného zberu 3466 oznámení (14 strán × 250), prekročenia limitu a prerušenia."""
+    TOTAL, LIM = 3466, 250
+    NOW = __import__("datetime").datetime(2026, 12, 2, 6, 0, tzinfo=__import__("datetime").timezone.utc)
+
+    def pages(self, total=None, dup_page=None):
+        total = total or self.TOTAL; ids = list(range(500000, 500000 + total)); out = []
+        for i in range(0, total, self.LIM):
+            chunk = ids[i:i + self.LIM]
+            items = [{"publication-number": "%d-2026" % n, "publication-date": "2026-08-%02d+02:00" % (4 + (n % 20))} for n in chunk]
+            out.append(items)
+        return out
+
+    def fetcher(self, pages, total=None, boom_at=None, same_token_from=None):
+        total = total or self.TOTAL; calls = []
+        def f(tok):
+            calls.append(tok); k = len(calls)
+            if boom_at == k: raise urllib.error.URLError("prerušené")
+            i = k - 1
+            nxt = None if i >= len(pages) - 1 else "tok%d" % (k if same_token_from is None or k < same_token_from else same_token_from)
+            return {"notices": pages[i], "totalNoticeCount": total, "iterationNextToken": nxt, "timedOut": False}
+        f.calls = calls; return f
+
+    def test_full_collection_3466_in_14_pages(self):
+        f = self.fetcher(self.pages())
+        r, _ = ted.run("20260804", self.LIM, 20, fetch=f, now=self.NOW)
+        self.assertEqual((r["pocet"], r["stran"], r["duplicity"], r["celkovo_dostupnych"], r["neuplne"], r["dovod_neuplnosti"], r["chyba"]),
+                         (3466, 14, 0, 3466, False, None, None))
+        self.assertEqual((r["najstarsi_datum"], r["najnovsi_datum"]), ("2026-08-04", "2026-08-23"))
+        self.assertEqual((r["okno_od"], r["okno_do"], r["zber_cas_utc"]), ("2026-08-04", "2026-12-02", "2026-12-02T06:00:00+00:00"))
+        self.assertEqual(len(f.calls), 14); self.assertEqual(r["limit_na_stranu"], 250)
+        self.assertTrue(ted.should_overwrite(r, (200, 2, True))[0]); self.assertTrue(ted.should_overwrite(r, None)[0])
+
+    def test_page_limit_exceeded_marked_incomplete_and_never_replaces_complete(self):
+        r, _ = ted.run("20260804", self.LIM, 10, fetch=self.fetcher(self.pages()), now=self.NOW)
+        self.assertEqual((r["pocet"], r["stran"], r["neuplne"], r["dovod_neuplnosti"]), (2500, 10, True, "limit_stran"))
+        self.assertTrue(r["dalsi_token"])
+        self.assertEqual(ted.should_overwrite(r, (3466, 2, False)), (False, "obmedzeny_dataset_nenahradi_kompletny"))
+        self.assertEqual(ted.should_overwrite(r, (200, 2, True)), (True, "ok"))
+
+    def test_interrupted_collection_flagged_and_rejected(self):
+        r, _ = ted.run("20260804", self.LIM, 20, fetch=self.fetcher(self.pages(), boom_at=8), now=self.NOW)
+        self.assertEqual((r["pocet"], r["neuplne"], r["dovod_neuplnosti"]), (1750, True, "chyba_na_stranke_8")); self.assertTrue(r["chyba"])
+        self.assertEqual(ted.should_overwrite(r, (3466, 2, False)), (False, "novy_zber_zlyhal"))
+
+    def test_repeated_token_in_long_run(self):
+        r, _ = ted.run("20260804", self.LIM, 20, fetch=self.fetcher(self.pages(), same_token_from=5), now=self.NOW)
+        self.assertEqual((r["neuplne"], r["dovod_neuplnosti"]), (True, "opakovany_token"))
+        self.assertFalse(ted.should_overwrite(r, (3466, 2, False))[0]); self.assertFalse(ted.should_overwrite(r, (10, 2, True))[0])
+
+    def test_complete_smaller_after_window_shift_is_accepted(self):
+        pages = self.pages(total=3300)
+        r, _ = ted.run("20260805", self.LIM, 20, fetch=self.fetcher(pages, total=3300), now=self.NOW)
+        self.assertEqual((r["pocet"], r["neuplne"]), (3300, False))
+        self.assertEqual(ted.should_overwrite(r, (3466, 2, False)), (True, "ok_kompletny"))       # staré dni vypadli z okna
+        short = dict(r, pocet=3000, neuplne=True, dovod_neuplnosti="menej_nez_total")
+        self.assertFalse(ted.should_overwrite(short, (3466, 2, False))[0])
+
+    def test_data_quality_metrics(self):
+        sp2 = importlib.util.spec_from_file_location("dq_t", os.path.join(ROOT, "tools", "data_quality.py"))
+        dq = importlib.util.module_from_spec(sp2); sp2.loader.exec_module(dq)
+        r, _ = ted.run("20260804", self.LIM, 10, fetch=self.fetcher(self.pages()), now=self.NOW)
+        with tempfile.TemporaryDirectory() as d:
+            for n, doc in (("ted_notices.json", r), ("ted_status.json", {"prepisane": True, "dovod": "ok", "cas_pokusu_utc": r["zber_cas_utc"]})):
+                with open(os.path.join(d, n), "w") as f: json.dump(doc, f)
+            m = dq.compute({"items": [], "updated": "2026-12-02", "firmy": {}}, d)["metriky"]
+        self.assertEqual((m["ted_pokrytie"]["hodnota"], m["ted_pokrytie_dotazu_pct"]["hodnota"]), (2500, 72.1))
+        self.assertEqual((m["ted_pokrytie_dotazu_pct"]["numerator"], m["ted_pokrytie_dotazu_pct"]["denominator"]), (2500, 3466))
+        self.assertEqual(m["ted_uplnost"]["hodnota"], "neuplne"); self.assertIn("limit_stran", m["ted_uplnost"]["method"])
+        self.assertEqual(m["ted_casove_pokrytie"]["hodnota"], "2026-08-04 – 2026-08-23"); self.assertIn("2026-08-04 – 2026-12-02", m["ted_casove_pokrytie"]["rozsah_dat"])
+        self.assertEqual(m["ted_posledny_uspesny_zber"]["hodnota"], "2026-12-02T06:00:00+00:00")
+
+    def test_data_quality_old_output_is_none_not_zero(self):
+        sp2 = importlib.util.spec_from_file_location("dq_t2", os.path.join(ROOT, "tools", "data_quality.py"))
+        dq = importlib.util.module_from_spec(sp2); sp2.loader.exec_module(dq)
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "ted_notices.json"), "w") as f: json.dump({"pocet": 200, "chyba": None, "notices": []}, f)
+            m = dq.compute({"items": [], "updated": "2026-12-02", "firmy": {}}, d)["metriky"]
+        self.assertIsNone(m["ted_pokrytie_dotazu_pct"]["hodnota"]); self.assertIsNone(m["ted_uplnost"]["hodnota"])
+        self.assertIsNone(m["ted_casove_pokrytie"]["hodnota"]); self.assertEqual(m["ted_pokrytie"]["hodnota"], 200)
+
 class Probe(unittest.TestCase):
     def test_refuses_dir_inside_repos(self):
         called = []

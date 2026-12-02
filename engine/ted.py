@@ -17,7 +17,7 @@ na overenie schémy a parsuje OBRANNE (skúša varianty názvov). HTTP 202/200 s
 
 Použitie:
   python3 engine/ted.py --selftest
-  python3 engine/ted.py <out_dir> [limit]      # stiahne SK oznámenia, uloží ted_notices.json + ted_raw.json
+  python3 engine/ted.py <out_dir> [limit] [max_pages]   # (predvolené 250 / 20; env SKM_TED_LIMIT, SKM_TED_MAX_PAGES, SKM_TED_WINDOW_DAYS) stiahne SK oznámenia, uloží ted_notices.json + ted_raw.json
   python3 engine/ted.py --probe <dir mimo repozitára>   # 1 živý dopyt (limit 5, can-standard), bez retry
 Schéma v2: legacy kľúče zachované (nejednoznačné skaláry = None), nové štruktúrované polia (*_norm, *_identifikatory,
 *_hodnota_*, ponuky). total-value sa nepoužíva. Identifikátor organizácie nie je automaticky IČO.
@@ -47,6 +47,25 @@ EXT_FIELDS = ["publication-date", "buyer-identifier", "winner-identifier", "proc
               "result-value-notice", "result-value-cur-notice",
               "received-submissions-type-code", "received-submissions-type-val"]
 FIELDS = MIN_FIELDS + [f for f in EXT_FIELDS if f not in MIN_FIELDS]
+
+# Limity zberu — konfigurovateľné bez zmeny kódu (poradie priorít: CLI argument > premenná prostredia > predvolené).
+# TED v3: max 250 oznámení na stránku a 10 000 polí na stránku (limit × počet polí).
+API_MAX_LIMIT, API_MAX_FIELDS_PER_PAGE = 250, 10000
+DEFAULT_LIMIT, DEFAULT_MAX_PAGES, DEFAULT_WINDOW_DAYS = 250, 20, 120   # okno 120 dní je POHYBLIVÉ (dnes - 120 d)
+
+def _cfg_int(name, default, lo, hi, cli=None):
+    """Celé číslo z CLI/env, orezané do [lo, hi]; neplatná hodnota -> default."""
+    raw = cli if cli is not None else os.environ.get(name)
+    try: v = int(str(raw).strip()) if raw not in (None, "") else default
+    except ValueError: v = default
+    return max(lo, min(hi, v))
+
+def effective_limits(cli_limit=None, cli_max_pages=None, cli_window=None):
+    """(limit, max_pages, window_days). Limit sa zníži tak, aby limit × len(FIELDS) <= 10 000."""
+    cap = min(API_MAX_LIMIT, API_MAX_FIELDS_PER_PAGE // len(FIELDS))
+    return (_cfg_int("SKM_TED_LIMIT", DEFAULT_LIMIT, 1, cap, cli_limit),
+            _cfg_int("SKM_TED_MAX_PAGES", DEFAULT_MAX_PAGES, 1, 200, cli_max_pages),
+            _cfg_int("SKM_TED_WINDOW_DAYS", DEFAULT_WINDOW_DAYS, 1, 3650, cli_window))
 
 def search(since="20260101", limit=50, page=1, fields=None, notice_type=None, token=None, iteration=False):
     """Jeden POST dopyt. `iteration`/`token` -> iteračné stránkovanie (prvé volanie bez tokenu), inak číslované `page`."""
@@ -253,7 +272,7 @@ def iterate(since, limit=50, max_pages=3, notice_type=None, fetch=None):
     return {"items": items, "stran": pages, "stav": stav, "dovod": dovod, "duplicity": dups,
             "celkovo_dostupnych": total, "dalsi_token": token}
 
-def run(since="20260101", limit=50, max_pages=4, notice_type=None, fetch=None):
+def run(since="20260101", limit=DEFAULT_LIMIT, max_pages=DEFAULT_MAX_PAGES, notice_type=None, fetch=None, now=None):
     """Produkčný zber: iteračné stránkovanie (iterationNextToken) s limitom strán. Čiastočný výsledok je
     VŽDY označený (`neuplne`, `dovod_neuplnosti`); chyba na ďalšej strane zachová už získané záznamy + `chyba`."""
     raw_first = [None]; err = None; it = {"items": [], "stran": 0, "stav": "neuplne", "dovod": "chyba",
@@ -287,7 +306,12 @@ def run(since="20260101", limit=50, max_pages=4, notice_type=None, fetch=None):
     neuplne = it["stav"] != "ok" or (it["celkovo_dostupnych"] is not None and len(notices) < it["celkovo_dostupnych"])
     dovod = it["dovod"] or ("menej_nez_total" if neuplne else None)
     raw = raw_first[0]
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    dates = sorted(x["datum"] for x in notices if x.get("datum"))
     return {"SKMON-PRIVATE-DO-NOT-PUBLISH": True, "zdroj": "TED Search API v3", "since": since,
+            "okno_od": norm_date(since), "okno_do": now.date().isoformat(), "zber_cas_utc": now.isoformat(timespec="seconds"),
+            "limit_na_stranu": limit, "max_stran": max_pages,
+            "najstarsi_datum": dates[0] if dates else None, "najnovsi_datum": dates[-1] if dates else None,
             "schema_verzia": 2, "pocet": len(notices), "chyba": err,
             "stranokovanie": "iteration", "stran": it["stran"], "duplicity": it["duplicity"],
             "celkovo_dostupnych": it["celkovo_dostupnych"], "neuplne": bool(neuplne),
@@ -312,6 +336,10 @@ def should_overwrite(res, previous):
     if previous is None: return (res["pocet"] > 0 or res["chyba"] is None, "bez_predchadzajuceho")
     if res["chyba"] is not None: return (False, "novy_zber_zlyhal")
     if res["pocet"] == 0: return (False, "novy_zber_prazdny")
+    if not res.get("neuplne") and res.get("celkovo_dostupnych") is not None:
+        # KOMPLETNÝ zber overený proti totalNoticeCount (iterate() inak vráti neuplne). Pohyblivé okno môže
+        # legitímne znížiť počet (staré dni vypadnú), preto sa tu nepoužíva porovnanie s predchádzajúcim počtom.
+        return (True, "ok_kompletny")
     if res.get("neuplne"):
         dovod = res.get("dovod_neuplnosti")
         if dovod != "limit_stran": return (False, "neuplny_zber_%s" % (dovod or "neznamy"))
@@ -366,15 +394,19 @@ def main(argv):
     if argv[0] == "--probe":
         if len(argv) < 2: print("použitie: ted.py --probe <outdir mimo repozitára>"); return 2
         return probe(argv[1])
-    outdir = argv[0]; limit = int(argv[1]) if len(argv) > 1 else 50
-    since = (datetime.date.today() - datetime.timedelta(days=120)).strftime("%Y%m%d")
-    res, raw = run(since=since, limit=limit)
+    outdir = argv[0]
+    # CLI zostáva spätne kompatibilné: <out_dir> [limit] [max_pages]; chýbajúce hodnoty ide z env / predvolených.
+    def _arg(i): return argv[i] if len(argv) > i else None
+    limit, max_pages, window = effective_limits(_arg(1), _arg(2))
+    since = (datetime.date.today() - datetime.timedelta(days=window)).strftime("%Y%m%d")
+    res, raw = run(since=since, limit=limit, max_pages=max_pages)
     os.makedirs(outdir, exist_ok=True)
     target = os.path.join(outdir, "ted_notices.json")
     ok, why = should_overwrite(res, _existing_count(target))
     status = {"SKMON-PRIVATE-DO-NOT-PUBLISH": True, "prepisane": ok, "dovod": why, "pocet": res["pocet"],
               "chyba": res["chyba"], "neuplne": res["neuplne"], "dovod_neuplnosti": res["dovod_neuplnosti"],
               "celkovo_dostupnych": res["celkovo_dostupnych"], "stran": res["stran"], "duplicity": res["duplicity"],
+              "limit_na_stranu": limit, "max_stran": max_pages, "okno_dni": window, "cas_pokusu_utc": res.get("zber_cas_utc"),
               "datum_behu": datetime.date.today().isoformat()}
     if ok:
         json.dump(res, open(target, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
