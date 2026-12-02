@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "zaciatok": "2026-11-28",
+ "exports": {
+  "2026-11-28": {
+   "stav": "ok",
+   "sha256": "2100e4cd101e1fd85eba541e651cb5d6582719c1c89def42af0a6284724eb2f7",
+   "zip_bytes": 30887,
+   "zaznamov": 315,
+   "nove": 315,
+   "aktualizacie": 0,
+   "nezmenene": 0,
+   "odmietnute_starsie": 0,
+   "odmietnute_html": 0,
+   "konflikty": 0,
+   "pokusov": 1,
+   "spracovane_utc": "2026-12-02T12:30:03.209315+00:00"
+  },
+  "2026-11-29": {
+   "stav": "ok",
+   "sha256": "7d82a1b4b2174247251d20023d2db4d58f3a564d2ac59d6fd50bdf2207f874dc",
+   "zip_bytes": 10771,
+   "zaznamov": 131,
+   "nove": 131,
+   "aktualizacie": 0,
+   "nezmenene": 0,
+   "odmietnute_starsie": 0,
+   "odmietnute_html": 0,
+   "konflikty": 0,
+   "pokusov": 1,
+   "spracovane_utc": "2026-12-02T12:30:03.209315+00:00"
+  },
+  "2026-11-30": {
+   "stav": "failed",
+   "pokusov": 1,
+   "chyba_trieda": "http_403",
+   "spracovane_utc": "2026-12-02T12:30:03.209315+00:00"
+  }
+ }
+}
