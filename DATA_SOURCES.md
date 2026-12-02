@@ -65,3 +65,12 @@ Stav zdrojov je strojovo sledovaný v `data/health.json` (stavy: `ok_fresh`, `ok
 - `data/source_health.json` drží poslednú úspešnú aktualizáciu každého zdroja (prežíva medzi behmi).
 - Pri výpadku zdroja (0 položiek) sa zdroj označí `down`/`stale`, zachovajú sa posledné dáta a
   zaznamená sa HTTP status / príčina.
+
+## Source Health v3 (`data/source_health.json`, `data/health.json`)
+- Časové značky v UTC: `last_attempt` (každý beh), `last_success` (posledný **úplný** zber; pri `partial`/`down` sa neposúva), `duration_s`, `consecutive_failures`.
+- Stavy: `ok_fresh`, `ok_no_new` (zber OK, legitímne bez nových), `ok_freshness_unknown` (zber OK, aktuálnosť sa nedá spoľahlivo určiť – ÚVO: `date` môže byť termín, nie publikácia), `partial`, `down`, `stale`.
+- `error_class`: `network_error` | `http_error` | `parser_error` | `empty_response` | `bot_detection` | `partial_response`; `last_error` je sanitizovaný (bez URL, e-mailov, IP, ciest, tokenov). Staré pole `reason` ostáva.
+- `partial` = zber < 30 % mediánu `fetched_hist` (posledných 5 úplných behov). Fallback pri < 3 behoch: najväčší známy úplný beh; pri starom súbore bez histórie: `fetched` z predchádzajúceho úplného behu.
+- `down`/`stale`/`partial` zdroj sa v `collect.py` **neprunuje** (zachovajú sa posledné platné dáta). NR SR „Bot Detection“ = `expected_gap` (neobchádza sa).
+- Pri degradovaných zdrojoch: `::warning::`/`::notice::` a `GITHUB_STEP_SUMMARY`; beh končí kódom 0 (publikuje sa posledný platný stav).
+- Testy: `python3 tools/test_source_health.py`.

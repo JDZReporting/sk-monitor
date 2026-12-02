@@ -28,6 +28,14 @@ def M(hodnota, num=None, den=None, rozsah=None, method=""):
     if den == 0: d["hodnota"] = None; d["pozn"] = "menovateľ 0"
     return d
 
+def _aktualnost(v):
+    """fresh | no_new | unknown | degraded — z poľa `freshness` (v3), pri starom source_health.json odvodené zo stavu."""
+    f = v.get("freshness")
+    if f: return f
+    st = v.get("state") or v.get("status")
+    return {"ok_fresh": "fresh", "ok_no_new": "no_new", "ok_freshness_unknown": "unknown",
+            "down": "degraded", "stale": "degraded", "partial": "degraded"}.get(st, "unknown")
+
 def compute(store, findings_dir=None, health=None):
     items = (store or {}).get("items", store if isinstance(store, list) else []) or []
     metr = {}
@@ -158,7 +166,13 @@ def compute(store, findings_dir=None, health=None):
         la = {}
         for k, v in (health.items() if isinstance(health, dict) else []):
             if isinstance(v, dict):
-                la[k] = {"stav": v.get("state") or v.get("status"), "aktualizovane": v.get("updated") or v.get("last")}
+                la[k] = {"stav": v.get("state") or v.get("status"),
+                         # časová značka posledného ÚPLNÉHO úspechu (v3: last_success; staršie tvary: updated/last)
+                         "aktualizovane": v.get("last_success") or v.get("updated") or v.get("last") or None,
+                         "posledny_pokus": v.get("last_attempt") or None,
+                         "aktualnost": _aktualnost(v),
+                         "zlyhani_v_rade": v.get("consecutive_failures"),
+                         "trieda_chyby": v.get("error_class") or None}
         metr["posledna_aktualizacia_zdrojov"] = M(la or health, method="z data/source_health.json")
     else:
         metr["posledna_aktualizacia_zdrojov"] = M("n/a", method="chýba source_health.json")
@@ -188,6 +202,14 @@ def _selftest():
     ]
     for got, exp in checks:
         if got != exp: ok = False; print("  !! got", got, "exp", exp)
+    h = compute(store, health={"sources": {
+        "a": {"status": "ok_fresh", "last_success": "2026-12-01T05:00:00+00:00", "last_attempt": "2026-12-01T05:00:00+00:00", "freshness": "fresh"},
+        "b": {"status": "down", "last_success": "", "error_class": "bot_detection", "consecutive_failures": 3},
+        "c": {"status": "ok_no_new", "last_success": "2026-11-30"}}})["metriky"]["posledna_aktualizacia_zdrojov"]["hodnota"]
+    for got, exp in [(h["a"]["aktualizovane"], "2026-12-01T05:00:00+00:00"), (h["a"]["aktualnost"], "fresh"),
+                     (h["b"]["aktualizovane"], None), (h["b"]["aktualnost"], "degraded"), (h["b"]["trieda_chyby"], "bot_detection"),
+                     (h["c"]["aktualizovane"], "2026-11-30"), (h["c"]["aktualnost"], "no_new")]:
+        if got != exp: ok = False; print("  !! health got", got, "exp", exp)
     print("zdroje:", m["zaznamy_podla_zdroja"]["hodnota"])
     print("SELFTEST:", "PASS" if ok else "FAIL")
     return 0 if ok else 1

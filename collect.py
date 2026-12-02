@@ -7,7 +7,7 @@ Rolujúci store (data/store.json) drží 30 dní; panel (docs/index.html) ukazuj
 Panel: Novinky (posledné 2 dni) · Parlament · Vláda · Zákazky · Zmluvy · Kontrolné inštitúcie · Všetko (podľa dátumu). Témy sa vyberajú centrálne.
 Určené pre GitHub Actions (cron).
 """
-import os, re, json, datetime, unicodedata, html, hashlib, urllib.parse, email.utils
+import os, re, json, datetime, unicodedata, html, hashlib, urllib.parse, email.utils, time, statistics
 import xml.etree.ElementTree as ET
 try:
     import requests
@@ -38,16 +38,164 @@ PARL_DEBUG = {}    # jednorazová diagnostika: čo runner reálne dostane z nrsr
 _SRC_HOST = {"parlament": "www.nrsr.sk", "vlada": "rokovania.gov.sk", "uvo": "www.uvo.gov.sk",
              "mpk": "vyhladavanie.slov-lex.sk", "zmluvy": "www.crz.gov.sk", "kontrolne": "www.nku.gov.sk"}
 
+LAST_ERR = {}      # netloc -> (druh výnimky, sanitizovaná správa) posledného zlyhania spojenia
+RUN_ERR = {}       # zdroj -> sanitizovaná chyba zberu/parsera zachytená v _run
+RUN_DUR = {}       # zdroj -> trvanie zberu v sekundách
+
+def sanitize_error(msg, limit=120):
+    """Sanitizuje chybovú správu pred uložením do VEREJNÝCH dát (URL, e-maily, IP, cesty, tokeny, kľúče)."""
+    s = str(msg or "")
+    s = re.sub(r"(?i)\bbearer\s+\S+", "Bearer <redacted>", s)
+    s = re.sub(r"(?i)\b(api[_-]?key|key|token|secret|password|passwd|authorization|bearer)\b\s*[=:]\s*\S+", r"\1=<redacted>", s)
+    s = re.sub(r"https?://\S+", "<url>", s, flags=re.I)
+    s = re.sub(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", "<email>", s)
+    s = re.sub(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", "<ip>", s)
+    s = re.sub(r"(?:/[\w.\-]+){2,}/?", "<path>", s)
+    s = re.sub(r"\b[A-Za-z0-9_\-]{24,}\b", "<redacted>", s)
+    return re.sub(r"\s+", " ", s).strip()[:limit]
+
 def get(url):
+    host = urllib.parse.urlparse(url).netloc
     try:
         r = requests.get(url, headers=UA, timeout=45)
-        try: LAST_STATUS[urllib.parse.urlparse(url).netloc] = r.status_code
-        except Exception: pass
+        LAST_STATUS[host] = r.status_code
+        LAST_ERR.pop(host, None)
         return r.text
-    except Exception:
-        try: LAST_STATUS[urllib.parse.urlparse(url).netloc] = "ERR"
-        except Exception: pass
+    except Exception as e:
+        LAST_STATUS[host] = "ERR"
+        LAST_ERR[host] = (type(e).__name__, sanitize_error(e))
         return ""
+
+# ---------------- SOURCE HEALTH v3 ----------------
+# Stavy: ok_fresh · ok_no_new (legitímne bez nových) · ok_freshness_unknown (zber OK, aktuálnosť sa nedá spoľahlivo určiť)
+#        · partial · down · stale. FAIL_STATES = zdroj je degradovaný → NEprunuje sa (zachovajú sa posledné platné dáta).
+SOURCES = ("parlament", "vlada", "uvo", "mpk", "zmluvy", "kontrolne")
+FAIL_STATES = ("down", "stale", "partial")
+HIST_N, HIST_MIN = 5, 3          # medián z posledných 5 ÚPLNÝCH behov; fallback pri < 3 behoch
+DATE_UNRELIABLE = {"uvo"}        # `date` zo zoznamu ÚVO = prvý parsovateľný dátum v riadku (publikácia vs. termín nerozlíšené)
+
+def utc_now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+
+def _days_between(iso, today):
+    try: return (today - datetime.date.fromisoformat((iso or "")[:10])).days
+    except Exception: return None
+
+def classify_failure(http, net_err, run_err, challenge):
+    """Druh zlyhania podľa dostupných informácií: bot_detection | network_error | http_error | parser_error | empty_response."""
+    if challenge: return "bot_detection"
+    if http == "ERR" or net_err: return "network_error"
+    if http not in (None, 200): return "http_error"
+    if run_err: return "parser_error"
+    return "empty_response"
+
+def partial_baseline(prev):
+    """Referenčný počet pre detekciu partial = medián `fetched` z posledných HIST_N úplných behov (fetched_hist).
+    Fallback (zdokumentovaný): < HIST_MIN behov → najväčší známy úplný beh; starý source_health.json bez fetched_hist →
+    `fetched` z predchádzajúceho behu iba ak ten bol úplný (status ok_*); inak 0 (partial sa nedetekuje)."""
+    hist = [x for x in (prev.get("fetched_hist") or []) if isinstance(x, (int, float))][-HIST_N:]
+    if len(hist) >= HIST_MIN: return statistics.median(hist), "median%d" % len(hist)
+    if hist: return max(hist), "max_hist"
+    if str(prev.get("status", "")).startswith("ok") and prev.get("fetched"): return int(prev["fetched"]), "legacy_prev"
+    return 0, "none"
+
+def compute_source_health(src_counts, items, prev_h, now_ts=None, today=None, cfg=None, http_map=None,
+                          err_map=None, run_err=None, run_dur=None, parl_debug=None):
+    now_ts = now_ts or utc_now(); today = today or TODAY; cfg = CFG if cfg is None else cfg
+    http_map = LAST_STATUS if http_map is None else http_map
+    err_map = LAST_ERR if err_map is None else err_map
+    run_err = RUN_ERR if run_err is None else run_err
+    run_dur = RUN_DUR if run_dur is None else run_dur
+    parl_debug = PARL_DEBUG if parl_debug is None else parl_debug
+    fresh_d, stale_d = int(cfg.get("fresh_dni", 14)), int(cfg.get("stale_dni", 45))
+    limit = (today + datetime.timedelta(days=1)).isoformat()      # budúce dátumy (termíny) nie sú „najnovší záznam“
+    out = {}
+    for s in SOURCES:
+        got = int(src_counts.get(s, 0))
+        its = [it for it in items if it.get("source") == s]
+        prev = (prev_h or {}).get(s) or {}
+        host = _SRC_HOST.get(s, "")
+        http, net_err, rerr = http_map.get(host), err_map.get(host), run_err.get(s)
+        dates = [it.get("date") for it in its if it.get("date")]
+        newest = max([d for d in dates if d <= limit] or [""])
+        fseen = [(it.get("first_seen") or "")[:10] for it in its if it.get("first_seen")]
+        prev_status = prev.get("status", "")
+        prev_fail = prev.get("consecutive_failures")
+        prev_fail = int(prev_fail) if prev_fail is not None else (1 if prev_status in FAIL_STATES else 0)
+        prev_succ = prev.get("last_success", "") or ""
+        hist = [x for x in (prev.get("fetched_hist") or []) if isinstance(x, (int, float))][-HIST_N:]
+        base, bmeth = partial_baseline(prev)
+        e = {"status": "", "fetched": got, "in_store": len(its), "newest_item": newest,
+             "last_attempt": now_ts, "last_success": prev_succ, "days_since_success": None,
+             "consecutive_failures": 0, "http": http, "reason": "", "error_class": "", "last_error": "",
+             "duration_s": run_dur.get(s), "freshness": "", "baseline": base, "baseline_method": bmeth}
+        if got > 0 and base >= 10 and got < max(3, int(0.3 * base)):
+            e.update(status="partial", error_class="partial_response", reason="partial", freshness="degraded",
+                     consecutive_failures=prev_fail + 1,
+                     last_error="partial: %d záznamov < 30%% referencie %s" % (got, base))
+        elif got > 0:
+            hist = (hist + [got])[-HIST_N:]
+            e.update(last_success=now_ts, consecutive_failures=0)
+            if s in DATE_UNRELIABLE or not newest:
+                e.update(status="ok_freshness_unknown", freshness="unknown")
+                if s in DATE_UNRELIABLE:
+                    e["date_semantics"] = "termin_alebo_nezname"
+                    e["newest_first_seen"] = max(fseen) if fseen else ""
+                    e["future_dated_items"] = sum(1 for d in dates if d > limit)
+                    e["newest_item"] = ""
+            elif (_days_between(newest, today) or 0) <= fresh_d:
+                e.update(status="ok_fresh", freshness="fresh")
+            else:
+                e.update(status="ok_no_new", freshness="no_new")
+        else:
+            dss = _days_between(prev_succ, today) if prev_succ else None
+            chal = s == "parlament" and bool(parl_debug.get("challenge"))
+            cls = classify_failure(http, net_err, rerr, chal)
+            msg = {"bot_detection": "bot-detection výzva (očakávaná prekážka, neobchádza sa)",
+                   "network_error": ("%s: %s" % tuple(net_err)) if net_err else "sieťová chyba",
+                   "http_error": "HTTP %s" % http, "parser_error": rerr or "chyba parsera",
+                   "empty_response": "prázdna odpoveď (HTTP %s, 0 záznamov)" % http}[cls]
+            legacy = {"bot_detection": "bot_detection", "network_error": "http_ERR",
+                      "http_error": "http_%s" % http, "parser_error": "empty_or_parse", "empty_response": "empty_or_parse"}[cls]
+            e.update(status="stale" if (dss is not None and dss > stale_d) else "down", error_class=cls,
+                     reason=legacy, last_error=msg, freshness="degraded", consecutive_failures=prev_fail + 1)
+            if chal: e["expected_gap"] = True
+        e["last_error"] = sanitize_error(e["last_error"], 160)
+        e["fetched_hist"] = hist
+        e["days_since_success"] = _days_between(e["last_success"], today) if e["last_success"] else None
+        out[s] = e
+    return out
+
+def build_health(sources, now_ts, today, parl_debug=None):
+    bad = [s for s, v in sources.items() if v["status"] in FAIL_STATES]
+    unexpected = [s for s in bad if not sources[s].get("expected_gap")]
+    return {"generated": today.isoformat(), "generated_utc": now_ts, "sources": sources, "degraded": sorted(bad),
+            "warnings": [s + "=" + sources[s]["status"] for s in bad], "unexpected_down": unexpected,
+            "parlament_debug": parl_debug or {}, "ok": not unexpected}
+
+def actions_report(sources, summary_path=None, out=print):
+    """GitHub Actions: ::warning::/::notice:: anotácie + GITHUB_STEP_SUMMARY pri degradovaných zdrojoch. Nikdy nepadá (exit 0)."""
+    bad = {s: v for s, v in sources.items() if v["status"] in FAIL_STATES}
+    for s, v in sorted(bad.items()):
+        lvl = "notice" if v.get("expected_gap") else "warning"
+        msg = "%s=%s (%s; zlyhaní v rade: %s; posledný úplný úspech: %s)" % (
+            s, v["status"], v.get("error_class") or "?", v.get("consecutive_failures"), v.get("last_success") or "nikdy")
+        out("::%s title=SK monitor zdroj %s::%s" % (lvl, s, msg.replace("%", "%25").replace("\r", "").replace("\n", " ")))
+    path = summary_path or os.environ.get("GITHUB_STEP_SUMMARY")
+    if path and bad:
+        try:
+            with open(path, "a", encoding="utf-8") as f:
+                f.write("### SK monitor — degradované zdroje (zachované posledné platné dáta)\n\n"
+                        "| zdroj | stav | trieda chyby | zlyhaní v rade | posledný úspech | očakávané |\n|---|---|---|---|---|---|\n")
+                for s, v in sorted(bad.items()):
+                    f.write("| %s | %s | %s | %s | %s | %s |\n" % (s, v["status"], v.get("error_class"),
+                            v.get("consecutive_failures"), v.get("last_success") or "nikdy", "áno" if v.get("expected_gap") else "nie"))
+        except Exception:
+            pass
+
+def _load_prev_health():
+    try: return json.load(open(os.path.join(DATA, "source_health.json"), encoding="utf-8")).get("sources", {}) or {}
+    except Exception: return {}
 
 def kategoria(text):
     n = norm(text)
@@ -313,7 +461,7 @@ def collect_nrsr(mp=None):
             "title": (_soup0.title.get_text(strip=True)[:80] if _soup0.title else ""),
             "masterid_count": (_html or "").count("MasterID"),
             "has_predlozene": "predlo" in low,
-            "challenge": any(t in low for t in ("incapsula", "imperva", "captcha", "are you human",
+            "challenge": any(t in low for t in ("bot detection", "bot-detection", "incapsula", "imperva", "captcha", "are you human",
                              "enable javascript", "cf-chl", "cloudflare", "access denied", "request unsuccessful", "_incap_")),
         })
     except Exception as e:
@@ -672,17 +820,20 @@ def main():
     fetched = []
     src_counts = {}   # počet položiek vrátených ZBEROM tento beh (zdravie podľa zberu, nie podľa store.json)
     def _run(name, fn):
+        _t0 = time.monotonic()
         try:
             got = fn() or []
+            RUN_ERR.pop(name, None)
         except Exception as e:
-            print("WARN", name, e); got = []
+            print("WARN", name, type(e).__name__, sanitize_error(e)); got = []
+            RUN_ERR[name] = type(e).__name__ + ": " + sanitize_error(e)
+        RUN_DUR[name] = round(RUN_DUR.get(name, 0) + time.monotonic() - _t0, 1)
         src_counts[name] = src_counts.get(name, 0) + len(got)
         return got
     fetched += _run("parlament", collect_nrsr)
     for nm, fn in (("vlada", collect_vlada), ("uvo", collect_uvo), ("mpk", collect_mpk),
                    ("zmluvy", collect_crz), ("kontrolne", collect_kontrolne)):
         fetched += _run(nm, fn)
-    degraded = {s for s in ("parlament", "vlada", "uvo", "mpk", "zmluvy", "kontrolne") if src_counts.get(s, 0) == 0}
     new = 0
     for it in fetched:
         if it["id"] in by_id:
@@ -692,6 +843,14 @@ def main():
             by_id[it["id"]] = it; new += 1
         by_id[it["id"]]["last_seen"] = ISO  # naposledy videné v zdroji (pre agendu parlament/vláda)
     items = list(by_id.values())
+    # SOURCE HEALTH: vyhodnotenie PRED prunom — down/stale/partial zdroj sa NEprunuje (zachovajú sa posledné platné dáta)
+    try:
+        sources = compute_source_health(src_counts, items, _load_prev_health())
+        degraded = {s for s, v in sources.items() if v["status"] in FAIL_STATES}
+    except Exception as e:
+        print("WARN health-check (compute)", type(e).__name__)
+        sources = {}
+        degraded = {s for s in SOURCES if src_counts.get(s, 0) == 0}
     # HISTORICKÁ PAMÄŤ: archivuj PRED pruningom (nič sa nestratí) — dlhodobá pamäť štátu
     try:
         _h_added, _h_total = update_history(items)
@@ -796,61 +955,19 @@ def main():
     store = {"items": items, "updated": ISO, "firmy": firmy}
     json.dump(store, open(os.path.join(DATA, "store.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-    # HEALTH-CHECK v2: stav zdroja podľa ZBERU (nie podľa počtu v store.json).
-    # Stavy: ok_fresh (funkčný+aktuálny), ok_no_new (funkčný bez nových), partial (čiastočný),
-    #        down (nefunkčný – nedávny výpadok), stale (dlhodobo neaktuálny). Perzistuje last_success.
+    # HEALTH-CHECK v3: zápis (stav vyhodnotený pred prunom — compute_source_health). Spätne kompatibilné s v2 poľami.
     try:
-        FRESH_DNI = int(CFG.get("fresh_dni", 14))
-        STALE_DNI = int(CFG.get("stale_dni", 45))
-        try:
-            prev_h = json.load(open(os.path.join(DATA, "source_health.json"), encoding="utf-8")).get("sources", {})
-        except Exception:
-            prev_h = {}
-        sources = {}
-        for s in ("parlament", "vlada", "uvo", "mpk", "zmluvy", "kontrolne"):
-            got = src_counts.get(s, 0)
-            in_store = sum(1 for it in items if it.get("source") == s)
-            dates = [it.get("date") for it in items if it.get("source") == s and it.get("date")]
-            newest = max(dates) if dates else ""
-            prev = prev_h.get(s, {})
-            prev_got = int(prev.get("fetched", 0) or 0)
-            http = LAST_STATUS.get(_SRC_HOST.get(s, ""))
-            if got > 0:
-                if prev_got >= 10 and got < max(3, int(0.3 * prev_got)):
-                    status = "partial"
-                elif newest and days_old(newest) <= FRESH_DNI:
-                    status = "ok_fresh"
-                else:
-                    status = "ok_no_new"
-                last_success = ISO
-                reason = ""
-            else:
-                last_success = prev.get("last_success", "") or ""
-                dss = days_old(last_success) if last_success else None
-                status = "stale" if (dss is not None and dss > STALE_DNI) else "down"
-                reason = ("http_%s" % http) if (http not in (None, 200)) else "empty_or_parse"
-            sources[s] = {"status": status, "fetched": got, "in_store": in_store,
-                          "newest_item": newest, "last_success": last_success,
-                          "days_since_success": (days_old(last_success) if last_success else None),
-                          "http": http, "reason": reason}
-        # parlament: nrsr.sk servíruje bot-detection challenge (nedá sa získať bez obchádzania) → dokumentovaná externá prekážka
-        if "parlament" in sources and PARL_DEBUG.get("challenge"):
-            sources["parlament"]["reason"] = "bot_detection"
-            sources["parlament"]["expected_gap"] = True
-        bad = [s for s, v in sources.items() if v["status"] in ("down", "stale", "partial")]
-        unexpected = [s for s in bad if not sources[s].get("expected_gap")]
-        health = {"generated": ISO, "sources": sources,
-                  "degraded": sorted(list(degraded)),
-                  "warnings": [s + "=" + sources[s]["status"] for s in bad],
-                  "unexpected_down": unexpected,
-                  "parlament_debug": PARL_DEBUG,
-                  "ok": not unexpected}
+        for _s, _v in sources.items():
+            _v["in_store"] = sum(1 for it in items if it.get("source") == _s)
+        _now = utc_now()
+        health = build_health(sources, _now, TODAY, PARL_DEBUG)
         json.dump(health, open(os.path.join(DATA, "health.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        json.dump({"generated": ISO, "sources": sources},
+        json.dump({"generated": ISO, "generated_utc": _now, "sources": sources},
                   open(os.path.join(DATA, "source_health.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("HEALTH:", {s: sources[s]["status"] for s in sources})
+        actions_report(sources)
     except Exception as e:
-        print("WARN health-check", e)
+        print("WARN health-check", type(e).__name__)
 
     # --- Data Quality Dashboard (verejné agregátne metriky) ---
     try:
