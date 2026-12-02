@@ -4,7 +4,15 @@
 """Offline testy engine/crz_pipeline.py a integrácie v collect.py (režimy html | xml_dryrun | xml).
 Bez siete (fetch je vstrekovaný), bez zápisu do data/ a docs/ (všetko v dočasných adresároch).
 Spustenie: python3 tools/test_crz_pipeline.py"""
-import os, sys, io, json, gc, datetime, tempfile, unittest, warnings, importlib.util, contextlib
+import os, sys, io, json, gc, datetime, shutil, tempfile, unittest, warnings, importlib.util, contextlib
+
+# --- Izolácia od siete: akýkoľvek pokus o spojenie je zablokovaný a spočítaný (ZZNoNetwork ho nesmie nájsť) ---
+import socket as _socket
+NET_ATTEMPTS = []
+def _blocked(*a, **k):
+    NET_ATTEMPTS.append(a[1:2] or a[:1]); raise OSError("SIEŤ ZABLOKOVANÁ testom (offline testy)")
+for _n in ("connect", "connect_ex"): setattr(_socket.socket, _n, _blocked)
+_socket.create_connection = _blocked; _socket.getaddrinfo = _blocked
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 def _load(name, path):
@@ -258,7 +266,18 @@ class TCollect(unittest.TestCase):
         c = self.c; c.DATA, c.CRZ_MODE, c.TODAY = self.saved[0], self.saved[1], self.saved[3]; c.CFG.clear(); c.CFG.update(self.saved[2]); self.tmp.cleanup()
 
     def test_default_mode_is_html_and_collector_is_unchanged(self):
-        self.assertEqual(rj(os.path.join(ROOT, "config.json"))["crz_mode"], "html")
+        # predvolený režim = html: overené na IZOLOVANEJ kópii bez `crz_mode` (nie na produkčnom config.json)
+        with tempfile.TemporaryDirectory() as td:
+            for f in ("collect.py",): shutil.copy(os.path.join(ROOT, f), td)
+            shutil.copytree(os.path.join(ROOT, "engine"), os.path.join(td, "engine"), ignore=shutil.ignore_patterns("__pycache__", ".cache*", "_work"))
+            cfg = rj(os.path.join(ROOT, "config.json")); cfg.pop("crz_mode", None)
+            with open(os.path.join(td, "config.json"), "w", encoding="utf-8") as fh: json.dump(cfg, fh)
+            old = os.environ.pop("SKM_CRZ_MODE", None)
+            try:
+                with contextlib.redirect_stdout(io.StringIO()): iso = _load("collect_default_mode_iso", os.path.join(td, "collect.py"))
+            finally:
+                if old is not None: os.environ["SKM_CRZ_MODE"] = old
+            self.assertEqual(iso.CRZ_MODE, "html")
         self.c.CRZ_MODE = "html"; self.assertIs(self.c._crz_collector({}), self.c.collect_crz)
 
     def test_xml_upsert_category_and_no_html_fallback(self):
@@ -473,12 +492,17 @@ class T02H(unittest.TestCase):
         with open(os.path.join(ROOT, "collect.py"), encoding="utf-8") as fh: src = fh.read()
         self.assertNotIn("CFG = json.load(open(", src)
         cfg = rj(os.path.join(ROOT, "config.json"))
-        self.assertEqual((cfg["crz_mode"], cfg["crz_start_date"], cfg["crz_stav_verejne"]), ("html", "2026-11-28", ["2"]))
+        self.assertIn(cfg["crz_mode"], ("html", "xml_dryrun", "xml"))      # platná hodnota; konkrétny produkčný režim sa netestuje
+        self.assertEqual((cfg["crz_start_date"], cfg["crz_stav_verejne"]), ("2026-11-28", ["2"]))
         with open(os.path.join(ROOT, ".github", "workflows", "daily.yml"), encoding="utf-8") as fh: y = fh.read()
         self.assertIn('ANTHROPIC_API_KEY: ""', y); self.assertNotIn("secrets.ANTHROPIC", y)
         with open(os.path.join(ROOT, "DATA_SOURCES.md"), encoding="utf-8") as fh: ds = fh.read()
         for s in ("ekosystem.slovensko.digital", "import-zmluv-do-crz-integracia", "sekundárna", "oficiálna", "nie je potvrdením právnej účinnosti"): self.assertIn(s, ds)
 
+
+class ZZNoNetwork(unittest.TestCase):
+    def test_no_network_attempts(self):
+        self.assertEqual(NET_ATTEMPTS, [], "testy sa pokúsili o sieťové spojenie")
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

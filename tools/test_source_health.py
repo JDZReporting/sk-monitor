@@ -4,10 +4,21 @@
 Spustenie: python3 tools/test_source_health.py"""
 import os, sys, json, types, tempfile, datetime, importlib.util, contextlib, io, unittest
 
+# --- Izolácia od siete: akýkoľvek pokus o spojenie je zablokovaný a spočítaný (ZZNoNetwork ho nesmie nájsť) ---
+import socket as _socket
+NET_ATTEMPTS = []
+def _blocked(*a, **k):
+    NET_ATTEMPTS.append(a[1:2] or a[:1]); raise OSError("SIEŤ ZABLOKOVANÁ testom (offline testy)")
+for _n in ("connect", "connect_ex"): setattr(_socket.socket, _n, _blocked)
+_socket.create_connection = _blocked; _socket.getaddrinfo = _blocked
+
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 def _load(name, path):
     sp = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 c = _load("collect_under_test", os.path.join(ROOT, "collect.py"))
+# Izolácia od produkčného config.json: tieto testy overujú HTML zdrojový reťazec (podvrhnuté sú len HTML zdroje).
+# Režim nesmie závisieť od aktuálneho `crz_mode` (produkčne xml). XML režim pokrýva tools/test_crz_pipeline.py.
+c.CRZ_MODE = "html"
 dq = _load("dq_under_test", os.path.join(HERE, "data_quality.py"))
 REAL_REQ = c.requests
 T = c.TODAY
@@ -185,6 +196,11 @@ class T_(unittest.TestCase):
         self.assertIn("::warning title=SK monitor zdroj zmluvy::zmluvy=down (network_error;", r["out"])
         self.assertIn("| zmluvy | down | network_error |", r["summary"])
         r = run_main(); self.assertNotIn("::warning", r["out"]); self.assertEqual(r["summary"], "")
+
+
+class ZZNoNetwork(unittest.TestCase):
+    def test_no_network_attempts(self):
+        self.assertEqual(NET_ATTEMPTS, [], "testy sa pokúsili o sieťové spojenie")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
