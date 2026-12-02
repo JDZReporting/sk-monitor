@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-02T00:33:44",
- "store_items": 2362,
+ "generated": "2026-12-02T09:26:49",
+ "store_items": 2387,
  "metriky": {
   "zaznamy_podla_zdroja": {
    "hodnota": {
-    "uvo": 1847,
+    "uvo": 1871,
     "vlada": 8,
     "zmluvy": 286,
-    "mpk": 94,
+    "mpk": 95,
     "kontrolne": 127
    },
    "method": "count(items) group by source (aktuálny store.json)",
-   "numerator": 2362,
-   "denominator": 2362
+   "numerator": 2387,
+   "denominator": 2387
   },
   "historicke_pokrytie": {
    "hodnota": {
     "uvo": {
      "od": "2026-11-02",
      "do": "2027-01-01",
-     "zaznamov_s_datumom": 1847
+     "zaznamov_s_datumom": 1871
     },
     "vlada": {
      "od": "2025-04-17",
@@ -33,8 +33,8 @@
     },
     "mpk": {
      "od": "2026-11-02",
-     "do": "2026-12-01",
-     "zaznamov_s_datumom": 94
+     "do": "2026-12-02",
+     "zaznamov_s_datumom": 95
     },
     "kontrolne": {
      "od": "2025-12-12",
@@ -75,7 +75,7 @@
    "hodnota": 0,
    "method": "count(id) - count(distinct id) v store.json",
    "numerator": 0,
-   "denominator": 2362
+   "denominator": 2387
   },
   "ruz_pokrytie": {
    "hodnota": "n/a",
@@ -105,27 +105,51 @@
    "hodnota": {
     "parlament": {
      "stav": "down",
-     "aktualizovane": null
+     "aktualizovane": null,
+     "posledny_pokus": "2026-12-02T09:26:12+00:00",
+     "aktualnost": "degraded",
+     "zlyhani_v_rade": 2,
+     "trieda_chyby": "bot_detection"
     },
     "vlada": {
      "stav": "ok_no_new",
-     "aktualizovane": null
+     "aktualizovane": "2026-12-02T09:26:12+00:00",
+     "posledny_pokus": "2026-12-02T09:26:12+00:00",
+     "aktualnost": "no_new",
+     "zlyhani_v_rade": 0,
+     "trieda_chyby": null
     },
     "uvo": {
-     "stav": "ok_fresh",
-     "aktualizovane": null
+     "stav": "ok_freshness_unknown",
+     "aktualizovane": "2026-12-02T09:26:12+00:00",
+     "posledny_pokus": "2026-12-02T09:26:12+00:00",
+     "aktualnost": "unknown",
+     "zlyhani_v_rade": 0,
+     "trieda_chyby": null
     },
     "mpk": {
      "stav": "ok_fresh",
-     "aktualizovane": null
+     "aktualizovane": "2026-12-02T09:26:12+00:00",
+     "posledny_pokus": "2026-12-02T09:26:12+00:00",
+     "aktualnost": "fresh",
+     "zlyhani_v_rade": 0,
+     "trieda_chyby": null
     },
     "zmluvy": {
      "stav": "down",
-     "aktualizovane": null
+     "aktualizovane": "2026-11-28",
+     "posledny_pokus": "2026-12-02T09:26:12+00:00",
+     "aktualnost": "degraded",
+     "zlyhani_v_rade": 2,
+     "trieda_chyby": "network_error"
     },
     "kontrolne": {
      "stav": "ok_no_new",
-     "aktualizovane": null
+     "aktualizovane": "2026-12-02T09:26:12+00:00",
+     "posledny_pokus": "2026-12-02T09:26:12+00:00",
+     "aktualnost": "no_new",
+     "zlyhani_v_rade": 0,
+     "trieda_chyby": null
     }
    },
    "method": "z data/source_health.json"

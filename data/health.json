@@ -1,65 +1,132 @@
 {
  "generated": "2026-12-02",
+ "generated_utc": "2026-12-02T09:26:49+00:00",
  "sources": {
   "parlament": {
    "status": "down",
    "fetched": 0,
    "in_store": 0,
    "newest_item": "",
+   "last_attempt": "2026-12-02T09:26:12+00:00",
    "last_success": "",
    "days_since_success": null,
+   "consecutive_failures": 2,
    "http": 200,
-   "reason": "empty_or_parse"
+   "reason": "bot_detection",
+   "error_class": "bot_detection",
+   "last_error": "bot-detection výzva (očakávaná prekážka, neobchádza sa)",
+   "duration_s": 1.0,
+   "freshness": "degraded",
+   "baseline": 0,
+   "baseline_method": "none",
+   "expected_gap": true,
+   "fetched_hist": []
   },
   "vlada": {
    "status": "ok_no_new",
    "fetched": 8,
    "in_store": 8,
    "newest_item": "2026-10-29",
-   "last_success": "2026-12-02",
+   "last_attempt": "2026-12-02T09:26:12+00:00",
+   "last_success": "2026-12-02T09:26:12+00:00",
    "days_since_success": 0,
+   "consecutive_failures": 0,
    "http": 200,
-   "reason": ""
+   "reason": "",
+   "error_class": "",
+   "last_error": "",
+   "duration_s": 1.0,
+   "freshness": "no_new",
+   "baseline": 8,
+   "baseline_method": "legacy_prev",
+   "fetched_hist": [
+    8
+   ]
   },
   "uvo": {
-   "status": "ok_fresh",
+   "status": "ok_freshness_unknown",
    "fetched": 120,
-   "in_store": 1847,
-   "newest_item": "2027-01-01",
-   "last_success": "2026-12-02",
+   "in_store": 1871,
+   "newest_item": "",
+   "last_attempt": "2026-12-02T09:26:12+00:00",
+   "last_success": "2026-12-02T09:26:12+00:00",
    "days_since_success": 0,
+   "consecutive_failures": 0,
    "http": 200,
-   "reason": ""
+   "reason": "",
+   "error_class": "",
+   "last_error": "",
+   "duration_s": 11.6,
+   "freshness": "unknown",
+   "baseline": 120,
+   "baseline_method": "legacy_prev",
+   "date_semantics": "termin_alebo_nezname",
+   "newest_first_seen": "2026-12-02",
+   "future_dated_items": 9,
+   "fetched_hist": [
+    120
+   ]
   },
   "mpk": {
    "status": "ok_fresh",
    "fetched": 20,
-   "in_store": 94,
-   "newest_item": "2026-12-01",
-   "last_success": "2026-12-02",
+   "in_store": 95,
+   "newest_item": "2026-12-02",
+   "last_attempt": "2026-12-02T09:26:12+00:00",
+   "last_success": "2026-12-02T09:26:12+00:00",
    "days_since_success": 0,
+   "consecutive_failures": 0,
    "http": 200,
-   "reason": ""
+   "reason": "",
+   "error_class": "",
+   "last_error": "",
+   "duration_s": 1.2,
+   "freshness": "fresh",
+   "baseline": 20,
+   "baseline_method": "legacy_prev",
+   "fetched_hist": [
+    20
+   ]
   },
   "zmluvy": {
    "status": "down",
    "fetched": 0,
    "in_store": 286,
    "newest_item": "2026-11-27",
+   "last_attempt": "2026-12-02T09:26:12+00:00",
    "last_success": "2026-11-28",
    "days_since_success": 4,
+   "consecutive_failures": 2,
    "http": "ERR",
-   "reason": "http_ERR"
+   "reason": "http_ERR",
+   "error_class": "network_error",
+   "last_error": "ReadTimeout: HTTPSConnectionPool(host='www.crz.gov.sk', port=443): Read timed out. (read timeout=45)",
+   "duration_s": 45.4,
+   "freshness": "degraded",
+   "baseline": 0,
+   "baseline_method": "none",
+   "fetched_hist": []
   },
   "kontrolne": {
    "status": "ok_no_new",
    "fetched": 131,
    "in_store": 127,
    "newest_item": "2026-09-25",
-   "last_success": "2026-12-02",
+   "last_attempt": "2026-12-02T09:26:12+00:00",
+   "last_success": "2026-12-02T09:26:12+00:00",
    "days_since_success": 0,
+   "consecutive_failures": 0,
    "http": 200,
-   "reason": ""
+   "reason": "",
+   "error_class": "",
+   "last_error": "",
+   "duration_s": 7.8,
+   "freshness": "no_new",
+   "baseline": 131,
+   "baseline_method": "legacy_prev",
+   "fetched_hist": [
+    131
+   ]
   }
  },
  "degraded": [
@@ -71,7 +138,6 @@
   "zmluvy=down"
  ],
  "unexpected_down": [
-  "parlament",
   "zmluvy"
  ],
  "parlament_debug": {
@@ -79,7 +145,7 @@
   "title": "Bot Detection",
   "masterid_count": 0,
   "has_predlozene": false,
-  "challenge": false
+  "challenge": true
  },
  "ok": false
 }
