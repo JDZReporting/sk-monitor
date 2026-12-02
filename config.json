@@ -36,7 +36,7 @@
   "uvo_dni_panel": 7,
   "uvo_dni_archiv": 30,
   "crz_suma_od": 100000,
-  "crz_mode": "html",
+  "crz_mode": "xml",
   "_crz_mode_poznamka": "html = súčasný HTML zber (predvolené). xml = denný XML export (pripravené, NEAKTIVOVANÉ). xml_dryrun = len skúška mimo repa.",
   "crz_stav_verejne": ["2"],
   "crz_start_date": "2026-11-28",
