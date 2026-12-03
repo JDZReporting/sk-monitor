@@ -392,7 +392,7 @@ class T02G(unittest.TestCase):
         h = P.export_health({}, m, [], gaps, perm, today, cfg={}, now_ts="t")
         self.assertEqual((h["status"], h["medzery_pocet"] > 40, h["trvalo_zlyhane"]), ("partial", True, ["2026-11-02"]))
         m2 = P.reopen(m, ["2026-11-02", "2026-11-03"], "t")                                                              # ručná obnova
-        todo2, _, perm2 = P.plan(m2, today); self.assertEqual((todo2[:2], perm2), (["2026-11-02", "2026-11-03"], []))
+        todo2, _, perm2 = P.plan(m2, today, max_exports=30); self.assertEqual((todo2[:2], perm2), (["2026-11-02", "2026-11-03"], []))
         r = run(todo2[:2], exports(**{"2026-11-02": [z("1", **BIG)], "2026-11-03": []}), m2)
         self.assertEqual([r["manifest"]["exports"][d]["stav"] for d in ("2026-11-02", "2026-11-03")], ["ok", "empty"])
         m3 = P.accept_gap(m, "2026-11-02", "export_neexistuje", "t")                                                     # alebo vedomé uzavretie
@@ -498,6 +498,191 @@ class T02H(unittest.TestCase):
         self.assertIn('ANTHROPIC_API_KEY: ""', y); self.assertNotIn("secrets.ANTHROPIC", y)
         with open(os.path.join(ROOT, "DATA_SOURCES.md"), encoding="utf-8") as fh: ds = fh.read()
         for s in ("ekosystem.slovensko.digital", "import-zmluv-do-crz-integracia", "sekundárna", "oficiálna", "nie je potvrdením právnej účinnosti"): self.assertIn(s, ds)
+
+
+class T04A(unittest.TestCase):
+    """SKM-DATA-04A: výpadok jedného dňa neblokuje ďalšie; verzie záznamov; Source Health; férové sloty. Medzi behmi sa
+    NEpersistuje sidecar (ako v produkcii) — verzie držia len verejný store (last_seen) a manifest."""
+    def run_prod(self, todo, fetch, man, store):
+        return P.process(todo, fetch, man, list(store), now_iso="N")      # bez sidecaru
+
+    def test_http403_between_successful_days_does_not_block_later_days(self):
+        f = exports(**{"2026-11-30": ci.IngestError("HTTP 403"), "2026-11-29": [z("1", **BIG)], "2026-12-01": [z("2", **BIG)]})
+        r = run(["2026-11-29", "2026-11-30", "2026-12-01"], f)
+        self.assertEqual(f.calls, ["2026-11-29", "2026-11-30", "2026-12-01"]); self.assertTrue(r["failed"])
+        ex = r["manifest"]["exports"]
+        self.assertEqual((ex["2026-11-29"]["stav"], ex["2026-11-30"]["stav"], ex["2026-12-01"]["stav"]), ("ok", "failed", "ok"))
+        self.assertEqual((ex["2026-11-30"]["chyba_trieda"], ex["2026-11-30"]["pokusov"]), ("http_403", 1))
+        self.assertEqual(sorted(i["id"] for i in r["public_items"]), ["z-1", "z-2"])
+        _, gaps, _ = P.plan(r["manifest"], D(2026, 12, 2)); self.assertEqual(gaps, ["2026-11-30"])      # medzera zostáva evidovaná
+
+    def test_systemic_outage_stops_run_and_does_not_burn_attempts_of_later_days(self):
+        for err in ("sieťová chyba", "HTTP 503", "HTTP 429"):
+            f = exports(**{"2026-12-01": ci.IngestError(err), "2026-12-02": [z("2")]})
+            r = run(["2026-12-01", "2026-12-02"], f)
+            self.assertEqual(f.calls, ["2026-12-01"], err); self.assertNotIn("2026-12-02", r["manifest"]["exports"])
+
+    def test_failed_day_never_marked_successful_and_gap_persists(self):
+        m = P.empty_manifest(); m["zaciatok"] = "2026-11-30"
+        r = run(["2026-11-30", "2026-12-01"], exports(**{"2026-11-30": ci.IngestError("HTTP 403"), "2026-12-01": [z("1", **BIG)]}), m)
+        self.assertEqual(r["manifest"]["exports"]["2026-11-30"]["stav"], "failed")
+        self.assertNotIn("2026-11-30", [d for d, v in r["manifest"]["exports"].items() if v["stav"] in P.RESOLVED])
+        self.assertIn("2026-11-30", P.plan(r["manifest"], D(2026, 12, 2))[1])
+
+    def test_late_restored_older_export_does_not_overwrite_newer_version(self):
+        # 1.12. (novšie) spracované, 30.11. zlyhalo; potom sa 30.11. obnoví so staršou verziou. Bez sidecaru (produkcia).
+        m = P.empty_manifest(); m["zaciatok"] = "2026-11-30"
+        a = self.run_prod(["2026-11-30", "2026-12-01"], exports(**{"2026-11-30": ci.IngestError("HTTP 403"),
+                          "2026-12-01": [z("1", predmet="NOVA verzia", suma_zmluva="300000", suma_spolu="300000")]}), m, [])
+        self.assertEqual(a["public_items"][0]["last_seen"], "2026-12-01")
+        old = exports(**{"2026-11-30": [z("1", predmet="STARA verzia", suma_zmluva="150000", suma_spolu="150000", chan="2030-01-01 00:00:00")]})
+        b = self.run_prod(["2026-11-30"], old, a["manifest"], a["public_items"])
+        it = b["public_items"][0]
+        self.assertEqual((it["title"], it["last_seen"]), ("NOVA verzia", "2026-12-01"))
+        self.assertEqual(b["report"]["pred_filtraciou"]["odmietnute_starsie"], 1)
+        e = b["manifest"]["exports"]["2026-11-30"]; self.assertEqual((e["stav"], e["pokusov"], e.get("pozdne_obnoveny")), ("ok", 2, True))
+        # verzia prežije aj ďalší beh a opakovaný (idempotentný) import staršieho exportu
+        c = self.run_prod(["2026-11-30"], old, b["manifest"], b["public_items"])
+        self.assertEqual(c["public_items"], b["public_items"])
+
+    def test_late_restored_export_does_not_add_unverifiable_new_records(self):
+        # záznam z neskoro obnoveného exportu, ktorý vo store nie je, mohol mať novšiu verziu vo vyradenej množine novšieho exportu
+        m = P.empty_manifest(); m["zaciatok"] = "2026-11-30"
+        a = self.run_prod(["2026-11-30", "2026-12-01"], exports(**{"2026-11-30": ci.IngestError("HTTP 403"), "2026-12-01": [z("9", stav="4", **BIG)]}), m, [])
+        b = self.run_prod(["2026-11-30"], exports(**{"2026-11-30": [z("1", **BIG), z("9", **BIG)]}), a["manifest"], a["public_items"])
+        self.assertEqual([i["id"] for i in b["public_items"]], [i["id"] for i in a["public_items"]])
+        self.assertEqual(b["manifest"]["exports"]["2026-11-30"]["nove_preskocene"], 2)
+        self.assertTrue(b["report"]["bilancia"]["zhoda"])                      # štatistika sa stále zhoduje
+        # bežný (nie neskorý) export nové záznamy pridáva
+        n = self.run_prod(["2026-12-02"], exports(**{"2026-12-02": [z("3", **BIG)]}), a["manifest"], a["public_items"])
+        self.assertIn("z-3", [i["id"] for i in n["public_items"]])
+
+    def test_older_unseen_item_is_updated_by_late_export_when_not_newer(self):
+        a = self.run_prod(["2026-11-28"], exports(**{"2026-11-28": [z("1", predmet="v1", **BIG)]}), P.empty_manifest(), [])
+        m = a["manifest"]; m["exports"]["2026-11-29"] = {"stav": "failed", "pokusov": 1}; m["exports"]["2026-11-30"] = {"stav": "ok", "pokusov": 1}
+        b = self.run_prod(["2026-11-29"], exports(**{"2026-11-29": [z("1", predmet="v2", **BIG)]}), m, a["public_items"])
+        self.assertEqual((b["public_items"][0]["title"], b["public_items"][0]["last_seen"]), ("v2", "2026-11-29"))
+
+    def test_same_day_conflict_is_not_applied_and_is_counted(self):
+        a = run(["2026-12-01"], exports(**{"2026-12-01": [z("1", predmet="A", **BIG)]}))
+        b = run(["2026-12-01"], exports(**{"2026-12-01": [z("1", predmet="B", **BIG)]}), a["manifest"], store=a["public_items"], sidecar=a["sidecar"])
+        self.assertEqual((b["public_items"][0]["title"], b["manifest"]["exports"]["2026-12-01"]["konflikty"]), ("A", 1))
+
+    def test_repeated_runs_are_idempotent_after_gap_recovery(self):
+        m = P.empty_manifest(); m["zaciatok"] = "2026-11-30"
+        f = exports(**{"2026-11-30": [z("1", **BIG)], "2026-12-01": [z("2", **BIG)]})
+        a = self.run_prod(["2026-11-30", "2026-12-01"], f, m, []); b = self.run_prod(["2026-11-30", "2026-12-01"], f, a["manifest"], a["public_items"])
+        self.assertEqual(a["public_items"], b["public_items"]); self.assertEqual(b["report"]["pred_filtraciou"]["nove"], 0)
+
+    def test_retry_limit_exhaustion_keeps_gap_and_does_not_block_new_days(self):
+        m = P.empty_manifest(); m["zaciatok"] = "2026-11-29"
+        m["exports"]["2026-11-29"] = {"stav": "failed", "pokusov": P.MAX_ATTEMPTS - 1, "chyba_trieda": "http_403"}
+        r = run(["2026-11-29", "2026-11-30"], exports(**{"2026-11-29": ci.IngestError("HTTP 403"), "2026-11-30": [z("1", **BIG)]}), m)
+        self.assertEqual(r["manifest"]["exports"]["2026-11-29"]["pokusov"], P.MAX_ATTEMPTS)
+        todo, gaps, perm = P.plan(r["manifest"], D(2026, 12, 2))
+        self.assertEqual((perm, gaps, "2026-11-29" in todo, todo), (["2026-11-29"], ["2026-11-29", "2026-12-01"], False, ["2026-12-01"]))
+
+    def test_old_retries_do_not_starve_new_exports_and_cap_is_kept(self):
+        m = P.empty_manifest(); m["zaciatok"] = "2026-11-20"
+        for d in ("2026-11-20", "2026-11-21", "2026-11-22"): m["exports"][d] = {"stav": "failed", "pokusov": 2, "chyba_trieda": "http_403"}
+        for d in range(23, 31): m["exports"]["2026-11-%d" % d] = {"stav": "ok", "pokusov": 1}
+        todo, _, _ = P.plan(m, D(2026, 12, 3), max_exports=3)     # nové: 1.12., 2.12.; opakovania: 3 -> len 1 vyhradený slot
+        self.assertEqual(todo, ["2026-11-20", "2026-12-01", "2026-12-02"])
+        self.assertEqual(len(P.plan(m, D(2026, 12, 3), max_exports=2)[0]), 2); self.assertEqual(len(P.plan(m, D(2026, 12, 3), max_exports=1)[0]), 1)
+        # bez nových exportov dostanú opakovania celú kapacitu, najmenej skúšané prvé
+        m["exports"]["2026-12-01"] = {"stav": "ok"}; m["exports"]["2026-12-02"] = {"stav": "ok"}; m["exports"]["2026-11-21"]["pokusov"] = 1
+        self.assertEqual(P.plan(m, D(2026, 12, 3), max_exports=3)[0], ["2026-11-20", "2026-11-21", "2026-11-22"])
+
+    def test_partial_success_run_keeps_existing_records_and_reports_partial(self):
+        a = run(["2026-11-29"], exports(**{"2026-11-29": [z("1", **BIG)]}))
+        r = P.process(["2026-11-30", "2026-12-01"], exports(**{"2026-11-30": ci.IngestError("HTTP 403"), "2026-12-01": [z("2", **BIG)]}),
+                      a["manifest"], a["public_items"], now_iso="N")
+        self.assertEqual(sorted(i["id"] for i in r["public_items"]), ["z-1", "z-2"])        # existujúci záznam zachovaný
+
+    def test_health_distinguishes_full_partial_and_total_failure(self):
+        H = THealth().H; mf = THealth().mf
+        full = H(mf(**{"2026-12-01": "ok"}), [{"export": "2026-12-01", "stav": "ok", "zaznamov": 3}])
+        self.assertEqual((full["status"], full["export_stav"], full["pokrytie"]), ("ok_fresh", "uspesny", "uplne"))
+        m = mf(**{"2026-11-29": "ok", "2026-11-30": "failed", "2026-12-01": "ok"}); m["zaciatok"] = "2026-11-29"
+        rep = [{"export": "2026-11-30", "stav": "failed", "chyba_trieda": "http_403"}, {"export": "2026-12-01", "stav": "ok", "zaznamov": 2}]
+        part = H(m, rep, gaps=["2026-11-30"], prev={"consecutive_failures": 3, "last_success": "2026-11-29T05:00:00+00:00"})
+        self.assertEqual((part["status"], part["export_stav"], part["pokrytie"], part["consecutive_failures"]), ("partial", "ciastocny_uspech", "s_medzerami", 0))
+        # dátum posledného exportu je oddelený od úplnosti pokrytia
+        self.assertEqual((part["posledny_export"], part["pokrytie_suvisle_do"], part["last_success"]), ("2026-12-01", "2026-11-29", "2026-12-02T05:00:00+00:00"))
+        total = H(mf(**{"2026-11-30": "failed"}), [rep[0]], gaps=["2026-11-30"], prev={"consecutive_failures": 1, "last_success": "2026-11-29T05:00:00+00:00"})
+        self.assertEqual((total["status"], total["export_stav"], total["consecutive_failures"], total["last_success"]), ("down", "neuspesny", 2, "2026-11-29T05:00:00+00:00"))
+        idle = H(mf(**{"2026-12-01": "ok"}), [], gaps=["2026-11-30"], prev={"consecutive_failures": 1, "last_success": "2026-11-29T05:00:00+00:00"})
+        self.assertEqual((idle["status"], idle["export_stav"], idle["last_success"]), ("partial", "medzera", "2026-11-29T05:00:00+00:00"))   # bez novej práce sa last_success neposúva
+
+    def test_config_comment_is_current_and_mode_unchanged(self):
+        cfg = rj(os.path.join(ROOT, "config.json"))
+        self.assertEqual(cfg["crz_mode"], "xml"); self.assertNotIn("NEAKTIVOVAN", cfg["_crz_mode_poznamka"]); self.assertIn("AKTÍVNY", cfg["_crz_mode_poznamka"])
+
+
+class T04B(unittest.TestCase):
+    """SKM-DATA-04B: neskoro obnovený export s vynechanými záznamami nie je obsahovo kompletný a dá sa bezpečne doplniť."""
+    def late_state(self):
+        m = P.empty_manifest(); m["zaciatok"] = "2026-11-30"
+        a = P.process(["2026-11-30", "2026-12-01"], exports(**{"2026-11-30": ci.IngestError("HTTP 403"),
+                      "2026-12-01": [z("2", **BIG), z("9", stav="4", **BIG)]}), m, [], now_iso="N")
+        late = exports(**{"2026-11-30": [z("1", predmet="stary-1", **BIG), z("9", predmet="stary-9", **BIG)]})
+        b = P.process(["2026-11-30"], late, a["manifest"], a["public_items"], now_iso="N")
+        return a, b, late
+
+    def H(self, man, **kw):
+        return THealth().H(man, [], **kw)
+
+    def test_late_export_with_skipped_records_is_not_complete_coverage(self):
+        a, b, _ = self.late_state(); mf = b["manifest"]
+        self.assertEqual((mf["exports"]["2026-11-30"]["stav"], mf["exports"]["2026-11-30"]["nove_preskocene"]), ("ok", 2))
+        self.assertEqual(P.plan(mf, D(2026, 12, 2))[1], [])               # nie je medzera -> nehrozí donekonečna opakované sťahovanie
+        h = self.H(mf)
+        self.assertEqual((h["status"], h["export_stav"], h["pokrytie"], h["neuplne_exporty"]), ("partial", "neuplny_obsah", "obsahovo_neuplne", ["2026-11-30"]))
+        self.assertEqual(h["pokrytie_suvisle_do"], "")                      # súvislé pokrytie sa nezačne tvárením, že 30.11. je kompletný
+        self.assertEqual(h["posledny_export"], "2026-12-01")                  # dátum posledného exportu je oddelený
+        ok = self.H({"version": 1, "zaciatok": "2026-11-30", "exports": {d: {"stav": "ok"} for d in ("2026-11-30", "2026-12-01")}})
+        self.assertEqual((ok["pokrytie"], ok["pokrytie_suvisle_do"], ok["status"]), ("uplne", "2026-12-01", "ok_fresh"))
+
+    def test_skipped_records_can_be_recovered_safely_by_group_replay(self):
+        a, b, late = self.late_state(); mf = b["manifest"]
+        m2 = P.reopen_neuplny(mf, "2026-11-30")
+        self.assertTrue(m2["exports"]["2026-11-30"]["prehrat"] and m2["exports"]["2026-12-01"]["prehrat"])
+        todo, gaps, _ = P.plan(m2, D(2026, 12, 2)); self.assertEqual((todo, gaps), (["2026-11-30", "2026-12-01"], []))
+        f = exports(**{"2026-11-30": [z("1", predmet="stary-1", **BIG), z("9", predmet="stary-9", **BIG)],
+                       "2026-12-01": [z("2", **BIG), z("9", stav="4", **BIG)]})
+        r = P.process(todo, f, m2, b["public_items"], now_iso="N")
+        self.assertEqual(sorted(i["id"] for i in r["public_items"]), ["z-1", "z-2"])        # z-9 má novšiu verziu stav 4 -> NEpublikovaný
+        self.assertTrue(all(not v.get("prehrat") and not v.get("nove_preskocene") for v in r["manifest"]["exports"].values()))
+        h = self.H(r["manifest"]); self.assertEqual((h["pokrytie"], h["pokrytie_suvisle_do"]), ("uplne", "2026-12-01"))
+        r2 = P.process(todo, f, r["manifest"], r["public_items"], now_iso="N")          # opakovanie je nezmenené (plan už nič neprehráva)
+        self.assertEqual(P.plan(r["manifest"], D(2026, 12, 2))[0], [])
+
+    def test_group_replay_failure_rolls_back_everything(self):
+        a, b, _ = self.late_state(); m2 = P.reopen_neuplny(b["manifest"], "2026-11-30")
+        f = exports(**{"2026-11-30": [z("1", **BIG)], "2026-12-01": ci.IngestError("HTTP 403")})
+        r = P.process(["2026-11-30", "2026-12-01"], f, m2, b["public_items"], now_iso="N")
+        self.assertEqual(r["public_items"], b["public_items"])                                # z-1 sa NEpridal bez overenia 1.12.
+        self.assertTrue(r["failed"]); self.assertNotIn("ok", [x["stav"] for x in r["reports"]])
+        e = r["manifest"]["exports"]; self.assertEqual((e["2026-12-01"]["prehrat_pokusov"], e["2026-12-01"]["prehrat_chyba"], e["2026-11-30"]["nove_preskocene"]), (1, "http_403", 2))
+        self.assertEqual(self.H(r["manifest"])["pokrytie"], "obsahovo_neuplne")
+
+    def test_replay_group_larger_than_cap_is_not_scheduled_and_attempts_are_limited(self):
+        a, b, _ = self.late_state(); m2 = P.reopen_neuplny(b["manifest"], "2026-11-30")
+        self.assertEqual(P.plan(m2, D(2026, 12, 2), max_exports=1)[0], [])
+        for d in m2["exports"]: m2["exports"][d]["prehrat_pokusov"] = P.MAX_ATTEMPTS
+        self.assertEqual(P.plan(m2, D(2026, 12, 2))[0], [])
+        with self.assertRaises(ValueError): P.reopen_neuplny(a["manifest"], "2026-12-01")      # export bez vynechaných záznamov
+
+    def test_reopen_neuplny_cli(self):
+        a, b, _ = self.late_state()
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+            mp = os.path.join(d, "m.json"); P.atomic_write_json(mp, b["manifest"])
+            self.assertEqual(P.main(["--manifest", mp, "--reopen-neuplny", "2026-11-30"]), 0)
+            self.assertTrue(P.load_manifest(mp)["exports"]["2026-11-30"]["prehrat"])
+
+    def test_last_seen_is_processed_export_date_not_source_version_stamp(self):
+        a = P.process(["2026-12-01"], exports(**{"2026-12-01": [z("1", chan="2020-01-01 00:00:00", **BIG)]}), P.empty_manifest(), [], now_iso="2099-01-01T00:00:00+00:00")
+        self.assertEqual(a["public_items"][0]["last_seen"], "2026-12-01")      # dátum exportu, nie 'chan' ani čas behu
 
 
 class ZZNoNetwork(unittest.TestCase):

@@ -340,16 +340,18 @@ def _merge(old, new, has_sidecar, rep):
     return merged, zmeny
 
 
-def ingest(records, export_date, existing_items=None, sidecar=None, now_iso=None, zip_sha256=None, stav_ok=None):
+def ingest(records, export_date, existing_items=None, sidecar=None, now_iso=None, zip_sha256=None, stav_ok=None, nove_povolene=True):
     """Spracuje záznamy exportu voči existujúcim položkám. Vráti (items, sidecar, report). Idempotentné.
-    sidecar = {crz_id: {...}} — SÚKROMNÉ/neschválené polia a dôkaz pôvodu, nie do verejného repozitára."""
+    sidecar = {crz_id: {...}} — SÚKROMNÉ/neschválené polia a dôkaz pôvodu, nie do verejného repozitára.
+    nove_povolene=False (dodatočne obnovený export staršieho dňa, keď už je spracovaný novší): záznam, ktorý vo store ešte nie je,
+    sa NEpridá — nemožno overiť, či novší export nemal novšiu verziu (napr. vyradenú filtrom); eviduje sa ako 'nove_preskocene'."""
     now_iso = now_iso or datetime.datetime.now(datetime.timezone.utc).isoformat()
     items = [dict(i) for i in (existing_items or [])]
     by_id = {i["id"]: n for n, i in enumerate(items)}
     sidecar = {k: dict(v) for k, v in (sidecar or {}).items()}
     keys = ("zaznamov_v_xml", "nove", "aktualizacie", "nezmenene", "duplicity_v_exporte", "konfliktne_duplicity",
             "zahodene_bez_id", "konflikt_id", "odmietnute_starsie", "konfliktne_verzie", "zmena_len_sidecar",
-            "html_hodnota_bez_exportu", "dodatok_kandidat", "zmeny_poli", "odmietnute_html_last_seen")
+            "html_hodnota_bez_exportu", "dodatok_kandidat", "zmeny_poli", "odmietnute_html_last_seen", "nove_preskocene")
     rep = Counter({k: 0 for k in keys}); chyby, konflikty, dup_konf = [], [], set()
     best, degraded, html_rej = {}, set(), []
     for r in records:
@@ -416,6 +418,8 @@ def ingest(records, export_date, existing_items=None, sidecar=None, now_iso=None
             ext["povod_pred_importom"] = "export" if old_sc else "html_alebo_neznamy"
             ext["konflikty"] = ((old_sc or {}).get("konflikty", []) + ext["konflikty"])[-MAX_ZMENY:]
         else:
+            if not nove_povolene:
+                rep["nove_preskocene"] += 1; continue
             rep["nove"] += 1
             item["first_seen"], item["last_seen"] = now_iso, export_date
             items.append(item); by_id[k] = len(items) - 1

@@ -119,7 +119,19 @@ def plan(manifest, today, max_exports=3, max_attempts=MAX_ATTEMPTS, window_days=
     st = lambda d: ex.get(d, {}).get("stav")
     perm = sorted(d for d in days if st(d) == "failed" and ex[d].get("pokusov", 0) >= max_attempts and not ex[d].get("obnovit"))
     # automaticky sa sťahuje len v okne; mimo okna iba po ručnom reopen() (príznak 'obnovit')
-    todo = [d for d in days if st(d) not in RESOLVED and d not in perm and (d >= wstart or ex.get(d, {}).get("obnovit"))][:max_exports]
+    cand = [d for d in days if st(d) not in RESOLVED and d not in perm and (d >= wstart or ex.get(d, {}).get("obnovit"))]
+    # Slot-y na beh sa delia: opakovania (neúspešné, najmenej pokusov prvé) nesmú natrvalo vytlačiť nové exporty a naopak.
+    # Najmenej 1 slot je vyhradený opakovaniam (ak max_exports >= 2); nevyužité sloty prechádzajú druhej skupine.
+    retry = sorted((d for d in cand if st(d) == "failed"), key=lambda d: (ex[d].get("pokusov", 0), d))
+    fresh = [d for d in cand if st(d) != "failed"]
+    r_cap = min(len(retry), 1 if max_exports >= 2 else 0)
+    f_take = fresh[:max_exports - r_cap]
+    todo = sorted(f_take + retry[:max_exports - len(f_take)])
+    # Bezpečné doplnenie vynechaných záznamov: skupina 'prehrat' (neskoro obnovený deň + všetky novšie spracované dni) sa spracuje
+    # CELÁ v jednom behu (inak by sa nové záznamy dali overiť len voči neúplnej histórii). Skupina väčšia než limit sa neplánuje.
+    grp = sorted(d for d in days if ex.get(d, {}).get("prehrat") and st(d) in DONE and ex[d].get("prehrat_pokusov", 0) < max_attempts)
+    if grp and len(grp) <= max_exports:
+        todo = sorted(grp + [d for d in todo if d not in grp][:max_exports - len(grp)])
     gaps = [d for d in days if st(d) not in RESOLVED]       # nevyriešené medzery nikdy potichu nezmiznú (ani mimo okna)
     return todo, gaps, perm
 
@@ -139,6 +151,19 @@ def reopen(manifest, dates, now_iso=None):
         if m["exports"].get(d, {}).get("stav") in DONE: raise ValueError("%s je už spracovaný" % d)
         m["exports"][d] = {"stav": "failed", "pokusov": 0, "obnovit": True, "chyba_trieda": m["exports"].get(d, {}).get("chyba_trieda", "ruzne"),
                            "spracovane_utc": now_iso}
+    return m
+
+
+def reopen_neuplny(manifest, date):
+    """RUČNÉ bezpečné doplnenie záznamov vynechaných pri neskoro obnovenom exporte (`nove_preskocene` > 0). Označí deň a všetky
+    novšie spracované dni na PREHRANIE v jednom behu v chronologickom poradí: nové záznamy sa pridajú, no novšie exporty ich hneď
+    aktualizujú, takže zastaraná verzia sa nepublikuje. Pri zlyhaní ktoréhokoľvek dňa skupiny sa celá skupina vráti späť."""
+    datetime.date.fromisoformat(date)
+    m = copy.deepcopy(manifest); e = m["exports"].get(date)
+    if not e or e.get("stav") not in DONE or not (e.get("nove_preskocene", 0) > 0 or e.get("prehrat")):
+        raise ValueError("%s nemá vynechané záznamy" % date)
+    for d, v in m["exports"].items():
+        if d >= date and v.get("stav") in DONE: v["prehrat"] = True; v["prehrat_pokusov"] = 0
     return m
 
 
@@ -213,7 +238,9 @@ def split_public(items, sidecar, store_ids, thr=100000, public_stavy=("2",)):
 
 # ----------------------------------------------------------------------------- spracovanie
 def process(todo, fetch, manifest, store_items, thr=100000, public_stavy=("2",), now_iso=None, sidecar=None, early_dates=()):
-    """Spracuje exporty `todo` chronologicky. Pri prvom zlyhaní SKONČÍ (zachová poradie). Nič nezapisuje na disk.
+    """Spracuje exporty `todo` chronologicky. Zlyhanie JEDNÉHO dňa (napr. HTTP 403/404, poškodený ZIP/XML) nezastaví
+    nasledujúce dni; systémový výpadok (sieť, HTTP 5xx/429) beh ukončí (nepáli pokusy ďalším dňom). Nič nezapisuje na disk.
+    Dodatočne obnovený starší export (už je spracovaný novší) nikdy nepridáva nové záznamy (pozri ci.ingest nove_povolene).
     Vráti dict: manifest (nový), public_items (celé zmluvy pre store), items_all + sidecar (analytická množina bez prahu),
     reports, report (agregát pred/po filtrácii), failed (bool)."""
     now_iso = now_iso or datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
@@ -221,37 +248,62 @@ def process(todo, fetch, manifest, store_items, thr=100000, public_stavy=("2",),
     items = [dict(i) for i in store_items]; store_ids = {i["id"] for i in items}
     sc = {k: dict(v) for k, v in (sidecar or {}).items()}
     reports, failed, agg, not_ready, html_ids = [], False, Counter(), [], []
+    todo_set = set(todo); grp = sorted(d for d in todo if ex.get(d, {}).get("prehrat")); snap, aborted = None, False
+
+    def rollback(d, kl):
+        """Zlyhanie dňa v prehrávacej skupine: celá skupina sa vráti do stavu pred behom (store/sidecar/manifest/štatistika)."""
+        nonlocal items, sc, aborted
+        items, sc = snap["items"], snap["sc"]; agg.clear(); agg.update(snap["agg"]); del html_ids[:]; html_ids.extend(snap["html"])
+        for g in grp: ex[g] = dict(snap["ex"][g])
+        ex[d]["prehrat_pokusov"] = ex[d].get("prehrat_pokusov", 0) + 1; ex[d]["prehrat_chyba"] = kl
+        for r in reports:
+            if r["export"] in grp and r["stav"] in DONE: r["stav"] = "vratene"
+        aborted = True
+
     for d in sorted(todo):
+        if d in grp and aborted: continue
+        if d in grp and snap is None:
+            snap = {"items": [dict(i) for i in items], "sc": {k: dict(v) for k, v in sc.items()}, "agg": Counter(agg), "html": list(html_ids),
+                    "ex": {g: dict(ex[g]) for g in grp}}
         pokusov = ex.get(d, {}).get("pokusov", 0) + 1
+        neskory = any(k > d and v.get("stav") in DONE and k not in todo_set for k, v in ex.items())      # novší export už bol spracovaný (aj v tomto behu)
         try:
             zb = fetch(d)
             sha = hashlib.sha256(zb).hexdigest()
             recs = ci.parse_xml(ci.extract_xml(zb))
-            items2, sc2, rep = ci.ingest(recs, d, existing_items=items, sidecar=sc, now_iso=now_iso, zip_sha256=sha, stav_ok=public_stavy)
+            items2, sc2, rep = ci.ingest(recs, d, existing_items=items, sidecar=sc, now_iso=now_iso, zip_sha256=sha, stav_ok=public_stavy, nove_povolene=not neskory)
         except ci.IngestError as e:
             kl = _klasa(e)
             if kl == "http_404" and d in early_dates:      # predčasný pokus: export ešte nemusí existovať -> NEspáli retry limit
                 reports.append({"export": d, "stav": "not_ready"}); not_ready.append(d); break
+            if d in grp:
+                rollback(d, kl); reports.append({"export": d, "stav": "failed", "chyba_trieda": kl}); failed = True
+                if kl == "siet" or kl == "http_429" or kl.startswith("http_5"): break
+                continue
             ex[d] = {"stav": "failed", "pokusov": pokusov, "chyba_trieda": kl, "spracovane_utc": now_iso, **({"obnovit": True} if ex.get(d, {}).get("obnovit") else {})}
-            reports.append({"export": d, "stav": "failed", "chyba_trieda": kl}); failed = True; break
+            reports.append({"export": d, "stav": "failed", "chyba_trieda": kl}); failed = True
+            if kl == "siet" or kl in ("http_429",) or kl.startswith("http_5"): break      # systémový výpadok
+            continue
         except Exception as e:                      # neočakávané: nikdy nespadnúť, ale nespracovať ani potvrdiť
+            if d in grp:
+                rollback(d, "vynimka_" + type(e).__name__); reports.append({"export": d, "stav": "failed", "chyba_trieda": "vynimka"}); failed = True; continue
             ex[d] = {"stav": "failed", "pokusov": pokusov, "chyba_trieda": "vynimka_" + type(e).__name__, "spracovane_utc": now_iso}
-            reports.append({"export": d, "stav": "failed", "chyba_trieda": "vynimka"}); failed = True; break
+            reports.append({"export": d, "stav": "failed", "chyba_trieda": "vynimka"}); failed = True; continue
         items, sc = items2, sc2
         konflikty = rep["konflikt_id"] + rep["konfliktne_duplicity"] + rep["konfliktne_verzie"]
         ex[d] = {"stav": "ok" if recs else "empty", "sha256": sha, "zip_bytes": len(zb), "zaznamov": rep["zaznamov_v_xml"],
                  "nove": rep["nove"], "aktualizacie": rep["aktualizacie"], "nezmenene": rep["nezmenene"],
                  "odmietnute_starsie": rep["odmietnute_starsie"], "odmietnute_html": rep["odmietnute_html_last_seen"], "konflikty": konflikty, "pokusov": pokusov,
-                 "spracovane_utc": now_iso}
+                 "spracovane_utc": now_iso, **({"pozdne_obnoveny": True, "nove_preskocene": rep["nove_preskocene"]} if neskory else {})}
         if not man.get("zaciatok"): man["zaciatok"] = d
         reports.append({"export": d, **{k: ex[d][k] for k in ("stav", "zaznamov", "nove", "aktualizacie", "nezmenene", "odmietnute_starsie", "konflikty")}})
         for k in ("zaznamov_v_xml", "nove", "aktualizacie", "nezmenene", "odmietnute_starsie", "konflikt_id", "konfliktne_duplicity",
-                  "konfliktne_verzie", "duplicity_v_exporte", "dodatok_kandidat", "html_hodnota_bez_exportu", "zmena_len_sidecar",
+                  "konfliktne_verzie", "duplicity_v_exporte", "nove_preskocene", "dodatok_kandidat", "html_hodnota_bez_exportu", "zmena_len_sidecar",
                   "odmietnute_html_last_seen"):
             agg[k] += rep[k]
         html_ids += rep["odmietnute_html_ids"]
     pub, vyr, st = split_public(items, sc, store_ids, thr, public_stavy)
-    cats = ("nove", "aktualizacie", "zmena_len_sidecar", "nezmenene", "odmietnute_starsie", "konfliktne_verzie", "duplicity_v_exporte")
+    cats = ("nove", "aktualizacie", "zmena_len_sidecar", "nezmenene", "odmietnute_starsie", "konfliktne_verzie", "duplicity_v_exporte", "nove_preskocene")
     bil = {"zaznamov_v_xml": agg["zaznamov_v_xml"], "sucet_kategorii": sum(agg[k] for k in cats), "kategorie": {k: agg[k] for k in cats}}
     bil["zhoda"] = bil["zaznamov_v_xml"] == bil["sucet_kategorii"]
     report = {"pred_filtraciou": {"zaznamov_v_xml": agg["zaznamov_v_xml"], "analyticka_mnozina_celkom": len(items),
@@ -289,19 +341,41 @@ def export_health(base, manifest, reports, gaps, perm, today, prev=None, cfg=Non
     prev_succ = prev.get("last_success", "") or ""
     failed = [r for r in reports if r["stav"] == "failed"]
     this_ok = [r for r in reports if r["stav"] in DONE]
+    # Úplnosť časového pokrytia je ODDELENÁ od dátumu posledného spracovaného exportu:
+    #   posledny_export = najnovší spracovaný deň; pokrytie_suvisle_do = posledný deň bez medzery od začiatku manifestu.
+    # Obsahovo neúplný export (neskoro obnovený, `nove_preskocene` > 0 alebo čakajúce prehranie) NIE je kompletné pokrytie.
+    neuplne = sorted(d for d, v in ex.items() if v["stav"] in DONE and (v.get("nove_preskocene", 0) > 0 or v.get("prehrat")))
+    cov, begin = "", manifest.get("zaciatok")
+    if begin:
+        d0 = datetime.date.fromisoformat(begin)
+        while ex.get(d0.isoformat(), {}).get("stav") in DONE and d0.isoformat() not in neuplne:
+            cov = d0.isoformat(); d0 += datetime.timedelta(days=1)
     e.update(baseline=None, baseline_method="export_diff", fetched=sum(r.get("zaznamov", 0) for r in this_ok),
-             last_attempt=now_ts, posledny_export=last_ok, medzery=gaps[:10], medzery_pocet=len(gaps),
-             trvalo_zlyhane=perm[:10], reason="", error_class="", last_error="")
-    if failed or error_class:
+             last_attempt=now_ts, posledny_export=last_ok, pokrytie_suvisle_do=cov, pokrytie="s_medzerami" if gaps else ("obsahovo_neuplne" if neuplne else "uplne"),
+             neuplne_exporty=neuplne[:10], neuplne_pocet=len(neuplne),
+             medzery=gaps[:10], medzery_pocet=len(gaps), trvalo_zlyhane=perm[:10], reason="", error_class="", last_error="")
+    if failed and not this_ok or (error_class and not this_ok):
+        # ÚPLNÉ ZLYHANIE: v tomto behu sa nepodarilo spracovať žiadny export
         kl = failed[0]["chyba_trieda"] if failed else error_class
         dss = _days(prev_succ, today.isoformat()) if prev_succ else None
         e.update(status="stale" if (dss is not None and dss > stale_d) else "down", export_stav="neuspesny",
                  error_class=_err_class(kl), reason="export_" + kl, last_error="export %s: %s" % (failed[0]["export"] if failed else "?", kl),
                  freshness="degraded", consecutive_failures=prev_fail + 1, last_success=prev_succ)
-    elif gaps:
-        e.update(status="partial", export_stav="medzera", error_class="partial_response", reason="medzera_v_exportoch",
-                 last_error="chýbajúce exporty: %d (najstarší %s)" % (len(gaps), gaps[0]), freshness="degraded",
-                 consecutive_failures=prev_fail + 1, last_success=prev_succ)
+    elif failed or gaps or neuplne:
+        # ČIASTOČNÝ ÚSPECH (aspoň jeden export spracovaný, no zostáva zlyhanie/medzera) alebo len nevyriešené medzery bez novej práce
+        if failed:
+            kl = failed[0]["chyba_trieda"]
+            e.update(export_stav="ciastocny_uspech", error_class=_err_class(kl), reason="ciastocny_uspech_export_" + kl,
+                     last_error="export %s: %s (spracovaných %d, zlyhaných %d, medzier %d)" % (failed[0]["export"], kl, len(this_ok), len(failed), len(gaps)))
+        elif gaps:
+            e.update(export_stav="ciastocny_uspech" if this_ok else "medzera", error_class="partial_response", reason="medzera_v_exportoch",
+                     last_error="chýbajúce exporty: %d (najstarší %s)" % (len(gaps), gaps[0]))
+        else:
+            e.update(export_stav="neuplny_obsah", error_class="partial_response", reason="oneskoreny_export_vynechane_zaznamy",
+                     last_error="obsahovo neúplné exporty: %d (najstarší %s)" % (len(neuplne), neuplne[0]))
+        progress = bool(this_ok)       # last_success sa posúva len ak sa v tomto behu reálne niečo spracovalo
+        e.update(status="partial", freshness="degraded", consecutive_failures=0 if progress else prev_fail + 1,
+                 last_success=now_ts if progress else prev_succ)
     else:
         if this_ok and any(r["zaznamov"] for r in this_ok): stav = "uspesny"
         elif this_ok: stav = "legitimne_prazdny"
@@ -333,11 +407,13 @@ def main(argv=None):
     ap.add_argument("--dryrun", action="store_true"); ap.add_argument("--store"); ap.add_argument("--exports")
     ap.add_argument("--workdir"); ap.add_argument("--dates", help="YYYY-MM-DD,YYYY-MM-DD")
     ap.add_argument("--manifest"); ap.add_argument("--reopen", help="YYYY-MM-DD[,..] znovu sprístupniť neúspešný/nevyriešený deň")
+    ap.add_argument("--reopen-neuplny", help="YYYY-MM-DD doplniť vynechané záznamy neskoro obnoveného exportu (prehranie dňa + novších dní v jednom behu)")
     ap.add_argument("--accept-gap", help="YYYY-MM-DD uzavrieť medzeru ručne (stav skipped)"); ap.add_argument("--dovod")
     a = ap.parse_args(argv)
-    if a.manifest and (a.reopen or a.accept_gap):
+    if a.manifest and (a.reopen or a.accept_gap or a.reopen_neuplny):
         now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"); m = load_manifest(a.manifest)
-        m = reopen(m, a.reopen.split(","), now) if a.reopen else accept_gap(m, a.accept_gap, a.dovod or "", now)
+        m = reopen(m, a.reopen.split(","), now) if a.reopen else (reopen_neuplny(m, a.reopen_neuplny) if a.reopen_neuplny else accept_gap(m, a.accept_gap, a.dovod or "", now))
+        if a.reopen_neuplny: print("skupina na prehranie: %d dní (musí sa zmestiť do crz_max_exports_per_run)" % sum(1 for v in m["exports"].values() if v.get("prehrat")))
         atomic_write_json(a.manifest, m, indent=1); print("manifest aktualizovaný"); return 0
     if not (a.dryrun and a.store and a.exports and a.workdir and a.dates): ap.error("--dryrun --store --exports --workdir --dates, alebo --manifest s --reopen/--accept-gap")
     res, _ = dryrun(a.store, a.exports, a.workdir, a.dates.split(","))
