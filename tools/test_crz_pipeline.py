@@ -259,11 +259,12 @@ class TCollect(unittest.TestCase):
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); c = self.c
-        self.saved = (c.DATA, c.CRZ_MODE, dict(c.CFG), c.TODAY)
+        self.saved = (c.DATA, c.CRZ_MODE, dict(c.CFG), c.TODAY, c.DOCS)
+        self.docs = tempfile.mkdtemp(); c.DOCS = self.docs        # SKM-P2-07B: denné CRZ súbory sa v testoch nikdy nezapisujú do skutočného docs/
         c.DATA = self.tmp.name; c.CRZ_MODE = "xml"; c.TODAY = D(2026, 12, 2); c._CRZ_XML.clear(); c.CFG.pop("crz_start_date", None)
 
     def tearDown(self):
-        c = self.c; c.DATA, c.CRZ_MODE, c.TODAY = self.saved[0], self.saved[1], self.saved[3]; c.CFG.clear(); c.CFG.update(self.saved[2]); self.tmp.cleanup()
+        c = self.c; c.DATA, c.CRZ_MODE, c.TODAY, c.DOCS = self.saved[0], self.saved[1], self.saved[3], self.saved[4]; c.CFG.clear(); c.CFG.update(self.saved[2]); self.tmp.cleanup(); shutil.rmtree(self.docs, ignore_errors=True)
 
     def test_default_mode_is_html_and_collector_is_unchanged(self):
         # predvolený režim = html: overené na IZOLOVANEJ kópii bez `crz_mode` (nie na produkčnom config.json)
@@ -304,6 +305,20 @@ class TCollect(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(c.DATA, "store.json"))); self.assertFalse(os.path.exists(os.path.join(c.DATA, "crz_manifest.json")))
         c._commit_crz_manifest(); self.assertEqual(P.load_manifest(os.path.join(c.DATA, "crz_manifest.json"))["exports"]["2026-12-01"]["stav"], "ok")
         self.assertEqual(sorted(os.listdir(c.DATA)), ["crz_manifest.json", "store.json"])
+
+    def test_days_written_before_manifest_and_failure_keeps_manifest_unconfirmed(self):          # SKM-P2-07B
+        c = self.c; by_id = {}
+        c.collect_crz_xml(by_id, fetch=exports(**{"2026-12-01": [z("1", suma_zmluva="100", suma_spolu="100", datum_zverejnene="2026-12-01 10:00:00")]}), today=D(2026, 12, 2))
+        c._write_store({"items": list(by_id.values()), "updated": "x", "firmy": {}})
+        real = c._write_crz_days; c._write_crz_days = lambda: (_ for _ in ()).throw(OSError("disk plny"))
+        try:
+            with contextlib.redirect_stdout(io.StringIO()): c._commit_crz_manifest()
+        finally: c._write_crz_days = real
+        self.assertFalse(os.path.exists(os.path.join(c.DATA, "crz_manifest.json")))              # denné súbory sa nezapísali => manifest sa nepotvrdí
+        with contextlib.redirect_stdout(io.StringIO()): c._commit_crz_manifest()
+        m = P.load_manifest(os.path.join(c.DATA, "crz_manifest.json")); self.assertTrue(m["exports"]["2026-12-01"]["den_subor"])
+        d = rj(os.path.join(c.DOCS, "crz", "2026-12-01.json")); self.assertEqual([(r["i"], r["s"]) for r in d["r"]], [(1, "100.00")])       # 100 € pod prahom store je v dennom súbore
+        self.assertEqual(sorted(os.listdir(os.path.join(c.DOCS, "crz"))), ["2026-12-01.json", "index.json"])
 
     def test_html_mode_never_touches_manifest(self):
         c = self.c; c.CRZ_MODE = "html"; c._write_store({"items": []}); c._commit_crz_manifest()

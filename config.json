@@ -36,6 +36,8 @@
   "uvo_dni_panel": 7,
   "uvo_dni_archiv": 30,
   "crz_suma_od": 100000,
+  "crz_okno_dni": 30,
+  "_crz_okno_poznamka": "Okno verejných denných CRZ súborov (docs/crz/) v dňoch podľa dátumu zverejnenia. Bez finančného prahu; crz_suma_od platí len pre data/store.json.",
   "crz_mode": "xml",
   "_crz_mode_poznamka": "xml = denný XML export (AKTÍVNY od 2026-12-02; aktuálne nastavené v crz_mode). html = starší HTML zber (záloha; automatický prechod na HTML neexistuje). xml_dryrun = len skúška mimo repa.",
   "crz_stav_verejne": ["2"],

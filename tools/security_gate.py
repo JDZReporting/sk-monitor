@@ -28,6 +28,7 @@ ALLOWED_PATH_GLOBS = [
     "docs/index.html", "docs/**/*.html", "docs/**/*.css", "docs/**/*.js",
     "docs/**/*.json", "docs/**/*.svg", "docs/**/*.ico", "docs/**/*.png",
     "data/*.json", "data/**/*.json", "data/*.md",
+    "docs/crz_filter.js", "tools/test_crz_filter.js",     # SKM-P2-07B: presne tieto dva súbory (nie široký vzor *.js)
 ]
 # Adresáre, ktoré preskakujeme pri obsahu (nie sú súčasťou uploadu):
 SKIP_DIRS = {".git", ".gittrash", "__pycache__", "node_modules"}
@@ -47,6 +48,68 @@ ALLOWED_ITEM_FIELDS = {
     "_uvo_done", "_ai_tried", "_overit_checked",
 }
 ALLOWED_FIRMA_FIELDS = {"vznik", "krajina", "ico", "zdroj", "_v"}  # _v = interný marker verzie cache (neškodný)
+
+# ---- 2b) SKM-P2-07B: verejné denné CRZ súbory (docs/crz/) — PRÍSNY whitelist; KAŽDÝ súbor v adresári sa overuje, nadlimitný súbor = porušenie (nie preskočenie) ----
+CRZ_DIR = "docs/crz/"
+CRZ_RECORD_FIELDS = {"i", "d", "t", "p", "o", "pi", "oi", "s", "k", "c", "e"}      # musí byť zhodné s engine/crz_public_days.py (kontroluje test)
+CRZ_DAY_KEYS = {"v", "d", "r"}
+CRZ_INDEX_KEYS = {"v", "okno_dni", "do", "dni"}
+CRZ_INDEX_DAY_KEYS = {"d", "stav", "n", "chyba"}
+CRZ_STAVY_DNA = {"ok", "prazdny", "chyba", "neuplny", "len_store", "preskoceny", "nespracovany"}
+CRZ_MAX_LEN = {"t": 300, "p": 200, "o": 200, "c": 100}
+CRZ_MAX_DAY_BYTES = 3_000_000
+CRZ_MAX_INDEX_BYTES = 100_000
+_ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_CRZ_NAME = re.compile(r"^docs/crz/(\d{4}-\d{2}-\d{2}\.json|index\.json)$")
+
+
+def crz_check(r, path):
+    """Vráti zoznam porušení pre jeden súbor pod docs/crz/ (default-deny: názov, veľkosť, JSON, top-level kľúče, polia, typy)."""
+    v = []
+    m = _CRZ_NAME.match(r)
+    if not m:
+        return ["[CRZ SÚBOR MIMO POVOLENÝCH NÁZVOV] '%s' (povolené: docs/crz/index.json a docs/crz/YYYY-MM-DD.json)" % r]
+    is_index = r.endswith("/index.json"); limit = CRZ_MAX_INDEX_BYTES if is_index else CRZ_MAX_DAY_BYTES
+    if os.path.getsize(path) > limit:
+        return ["[CRZ SÚBOR NAD LIMITOM] '%s' (%d B > %d B) — nadlimitný súbor sa nepreskakuje, nasadenie sa zastavuje" % (r, os.path.getsize(path), limit)]
+    try:
+        obj = json.load(open(path, "r", encoding="utf-8"))
+    except Exception:
+        return ["[CRZ DÁTA] '%s' nie je platný JSON" % r]
+    if not isinstance(obj, dict):
+        return ["[CRZ DÁTA] '%s' nie je objekt" % r]
+    if is_index:
+        if set(obj) != CRZ_INDEX_KEYS:
+            return ["[CRZ POLE MIMO ALLOWLISTU] '%s' top-level: %s" % (r, sorted(set(obj) ^ CRZ_INDEX_KEYS))]
+        for x in (obj["dni"] if isinstance(obj["dni"], list) else [None]):
+            if not isinstance(x, dict) or not {"d", "stav", "n"} <= set(x) or not set(x) <= CRZ_INDEX_DAY_KEYS:
+                v.append("[CRZ POLE MIMO ALLOWLISTU] '%s' deň indexu: %s" % (r, sorted(x) if isinstance(x, dict) else x)); break
+            if not (isinstance(x["d"], str) and _ISO.match(x["d"])) or x["stav"] not in CRZ_STAVY_DNA or not isinstance(x["n"], int) or isinstance(x["n"], bool):
+                v.append("[CRZ DÁTA] '%s' neplatný deň indexu %s" % (r, x.get("d"))); break
+            if "chyba" in x and not (isinstance(x["chyba"], str) and re.fullmatch(r"[a-z0-9_]{1,40}", x["chyba"])):
+                v.append("[CRZ DÁTA] '%s' neplatná trieda chyby" % r); break
+        return v
+    if set(obj) != CRZ_DAY_KEYS:
+        return ["[CRZ POLE MIMO ALLOWLISTU] '%s' top-level: %s" % (r, sorted(set(obj) ^ CRZ_DAY_KEYS))]
+    if obj["d"] != m.group(1)[:-5] or not isinstance(obj["r"], list):
+        return ["[CRZ DÁTA] '%s' dátum súboru nesedí s názvom alebo r nie je zoznam" % r]
+    seen = set()
+    for it in obj["r"]:
+        if not isinstance(it, dict):
+            return ["[CRZ DÁTA] '%s' záznam nie je objekt" % r]
+        extra = set(it) ^ CRZ_RECORD_FIELDS
+        if extra:
+            return ["[CRZ POLE MIMO ALLOWLISTU] '%s' záznam %s: %s" % (r, it.get("i", "?"), sorted(extra))]
+        bad = (not isinstance(it["i"], int) or isinstance(it["i"], bool) or it["i"] in seen or it["d"] != obj["d"] or not _ISO.match(str(it["e"]))
+               or any(not isinstance(it[k], str) or len(it[k]) > n for k, n in CRZ_MAX_LEN.items())
+               or any(not isinstance(it[k], str) or not re.fullmatch(r"(\d{8})?", it[k]) for k in ("pi", "oi"))
+               or it["k"] not in ("z", "n", "0", "x")
+               or (it["k"] in ("z", "n")) != (isinstance(it["s"], str) and bool(re.fullmatch(r"\d{1,13}\.\d{2}", it["s"]))))
+        if bad:
+            return ["[CRZ DÁTA] '%s' neplatný záznam %s (typy/dĺžky/duplicita)" % (r, it.get("i", "?"))]
+        seen.add(it["i"])
+    return v
+
 
 # ---- 3) Blocklist (druhá vrstva): tajomstvá + súkromný sentinel ----
 PRIVATE_SENTINEL = "SKMON-PRIVATE-DO-NOT-PUBLISH"
@@ -78,6 +141,8 @@ for base, dirs, files in os.walk(ROOT):
             continue
         if os.path.splitext(f)[1].lower() in SKIP_EXT:
             continue
+        if r.startswith(CRZ_DIR):                 # SKM-P2-07B: každý súbor pod docs/crz/ prejde prísnou kontrolou (aj nadlimitný) — nikdy sa nepreskakuje
+            violations.extend(crz_check(r, p))
         try:
             if os.path.getsize(p) > 20_000_000:
                 continue

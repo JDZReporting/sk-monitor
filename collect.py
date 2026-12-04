@@ -867,6 +867,7 @@ def collect_crz_xml(by_id, fetch=None, today=None, now=None):
         if it["id"] not in old_ids: it["category"] = _crz_category(it)       # nové: existujúca kategorizácia; staré si ju zachovajú
         by_id[it["id"]] = it
     done = {d for d, v in res["manifest"]["exports"].items() if v["stav"] in P.RESOLVED}
+    _CRZ_XML.update(days_in=(res["items_all"], res["sidecar"]))     # SKM-P2-07B: vstup pre verejné denné súbory (len v pamäti tohto behu)
     _CRZ_XML.update(manifest=res["manifest"], reports=res["reports"], gaps=[d for d in gaps if d not in done and d not in res["not_ready"]], perm=perm,
                     report=res["report"], failed=res["failed"])
     print("CRZ XML:", json.dumps(res["report"], ensure_ascii=False)[:600])
@@ -892,10 +893,23 @@ def _write_store(store):
     else:
         with open(path, "w", encoding="utf-8") as fh: json.dump(store, fh, ensure_ascii=False, indent=1)
 
+def _write_crz_days():
+    """SKM-P2-07B: verejné denné CRZ súbory (docs/crz/) BEZ finančného prahu. Beží PRED zápisom manifestu: pri chybe sa manifest nezapíše,
+    export sa zopakuje a vďaka idempotentnému zlúčeniu nevzniknú duplicity. Vráti manifest s technickou značkou `den_subor`."""
+    import importlib.util as _u
+    sp = _u.spec_from_file_location("crz_public_days", os.path.join(ROOT, "engine", "crz_public_days.py")); D = _u.module_from_spec(sp); sp.loader.exec_module(D)
+    items_all, sidecar = _CRZ_XML.get("days_in") or ([], {})
+    man, st = D.update(os.path.join(DOCS, "crz"), _CRZ_XML["manifest"], items_all, sidecar, _CRZ_XML.get("reports", []), TODAY, int(CFG.get("crz_okno_dni", 30)))
+    print("CRZ denné súbory:", json.dumps(st, ensure_ascii=False)); return man
+
 def _commit_crz_manifest():
     """Manifest sa zapisuje AŽ PO úspešnom zápise store.json (potvrdenie). Pri chybe zdroja sa nezapisuje."""
     if CRZ_MODE == "xml" and _CRZ_XML.get("manifest") is not None:
-        _crz_pipeline().atomic_write_json(_crz_manifest_path(), _CRZ_XML["manifest"], indent=1)
+        try:
+            man = _write_crz_days()
+        except Exception as e:                      # denné súbory sa nezapísali => manifest sa NEpotvrdí (beh sa zopakuje, idempotentne)
+            RUN_ERR["zmluvy"] = type(e).__name__ + ": " + sanitize_error(e); print("WARN crz-days", type(e).__name__, sanitize_error(e)); return
+        _crz_pipeline().atomic_write_json(_crz_manifest_path(), man, indent=1)
 
 def crz_dryrun():
     """SKM_CRZ_MODE=xml_dryrun: načíta data/store.json LEN NA ČÍTANIE, spracuje lokálne exporty a zapíše výsledok do SKM_CRZ_WORKDIR
@@ -1154,6 +1168,9 @@ details.cats{margin-top:2px}details.cats summary{cursor:pointer;font-size:12px;c
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--brand);color:#fff;padding:9px 15px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;z-index:100;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .wsum a{color:#7c3aed;font-size:11px;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:3px}.wsum a:hover{text-decoration:underline}
 @media(max-width:600px){.controls{top:54px}.wrap{padding:10px}}
+
+.crz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.crz-grid label{font-size:12px;color:var(--muted)}.crz-grid input,.crz-grid select{width:100%;margin:0}
+.pager{display:flex;gap:6px;align-items:center;justify-content:center;margin:12px 0}
 </style></head><body>
 <header><h1>🇸🇰 SK monitor</h1>
 <p>Aktualizované __UPDATED__ · oficiálne zdroje: NR SR, MPK (Slov-Lex), rokovania vlády, ÚVO, register zmlúv (CRZ; zdroj dát: Centrálny register zmlúv, Úrad vlády SR, crz.gov.sk, licencia CC BY 4.0), kontrolné úrady (NKÚ, PMÚ) · prehľad udalostí za posledných 7 dní.</p></header>
@@ -1195,9 +1212,10 @@ details.cats{margin-top:2px}details.cats summary{cursor:pointer;font-size:12px;c
  <div id="list"></div>
 </div>
 <div id="toast"></div>
+<script src="crz_filter.js"></script>
 <script>
 const DATA=__DATA__, CATS=__CATSORDER__;
-const TABS=[['novinky','Novinky'],['parlament','Parlament'],['mpk','MPK'],['vlada','Vláda'],['uvo','Zákazky'],['zmluvy','Zmluvy'],['kontrolne','Kontrolné inštitúcie'],['vsetko','Všetko']];
+const TABS=[['novinky','Novinky'],['parlament','Parlament'],['mpk','MPK'],['vlada','Vláda'],['uvo','Zákazky'],['zmluvy','Zmluvy'],['crz','Zmluvy CRZ – všetky'],['kontrolne','Kontrolné inštitúcie'],['vsetko','Všetko']];
 const SRCL={parlament:'Parlament',mpk:'MPK',vlada:'Vláda',uvo:'Zákazky',zmluvy:'Zmluva',kontrolne:'Kontrola'};
 let TAB='novinky';
 const LOAD={};  // tab -> počet dní zobrazeného okna
@@ -1314,13 +1332,15 @@ function renderTabs(base){
  const nov=base.filter(it=>ageDays(it.date)<=1).length;
  document.getElementById('tabs').innerHTML=TABS.map(function(t){
   const id=t[0], lbl=t[1];
-  const c = id==='novinky'?nov : id==='vsetko'?base.length : (cnt[id]||0);
+  const c = id==='novinky'?nov : id==='vsetko'?base.length : id==='crz'?'' : (cnt[id]||0);
   return `<button class="tab ${TAB===id?'active':''}" onclick="setTab('${id}')">${lbl}<span class="tcount">${c}</span></button>`;
  }).join('');
 }
 function render(){
  const base=baseFilter();
  renderTabs(base);
+ document.querySelector('.controls').style.display=(TAB==='crz')?'none':'';
+ if(TAB==='crz'){document.getElementById('wprep').innerHTML='';document.getElementById('subrow').style.display='none';CRZUI.show();return;}   // SKM-P2-07B
  document.getElementById('wprep').innerHTML=watchSummary();
  document.getElementById('subrow').style.display = TAB==='novinky' ? 'flex':'none';
  let list, out='', note='';
