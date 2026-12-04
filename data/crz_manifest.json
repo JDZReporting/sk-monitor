@@ -32,9 +32,9 @@
   },
   "2026-11-30": {
    "stav": "failed",
-   "pokusov": 3,
+   "pokusov": 4,
    "chyba_trieda": "http_403",
-   "spracovane_utc": "2026-12-03T18:02:08.832319+00:00"
+   "spracovane_utc": "2026-12-04T03:38:24.391465+00:00"
   },
   "2026-12-01": {
    "stav": "ok",
@@ -63,6 +63,20 @@
    "konflikty": 0,
    "pokusov": 1,
    "spracovane_utc": "2026-12-03T18:02:08.832319+00:00"
+  },
+  "2026-12-03": {
+   "stav": "ok",
+   "sha256": "71cfcaa8d79f3337d85412b431069173d83b313ad84ccc42ee62dd317e31374d",
+   "zip_bytes": 407973,
+   "zaznamov": 2934,
+   "nove": 2932,
+   "aktualizacie": 1,
+   "nezmenene": 1,
+   "odmietnute_starsie": 0,
+   "odmietnute_html": 0,
+   "konflikty": 0,
+   "pokusov": 1,
+   "spracovane_utc": "2026-12-04T03:38:24.391465+00:00"
   }
  }
 }
