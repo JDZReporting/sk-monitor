@@ -27,6 +27,7 @@ import json, sys, os, time, re, unicodedata, urllib.request, urllib.parse, urlli
 API = "https://www.registeruz.sk/cruz-public/api"
 UA = {"User-Agent": "sk-monitor/ruz (public-interest research; registeruz CC0)"}
 CACHE_DIR = os.path.join(os.path.dirname(__file__), ".cache_ruz")
+PARSER_VERSION = "ruz-2"  # ruz-2: oprava aktív pri 2-stĺpcovej strane aktív (Úč MUJ); profily bez tohto poľa vznikli starším parserom
 TPL_CACHE = {}  # idSablony -> template dict (pamäť počas behu)
 
 # --- Normalizácia textu pre párovanie riadkov výkazu ---
@@ -125,6 +126,8 @@ def _extract_from_vykaz(v, tpl):
         for metric, (tkey, rkey, col) in ANCHORS.items():
             if metric in out:
                 continue
+            if tkey == "aktiv" and ncols < 4:
+                col = 0   # Úč MUJ: strana aktív má 2 stĺpce (bežné, minulé obdobie) -> bežné = stĺpec 0; index 2 (netto pri 4 stĺpcoch) čítal iný riadok
             if tkey not in tname:
                 continue
             for ri, rr in enumerate(riadky):
@@ -221,6 +224,7 @@ def profil_firmy(ico, max_rokov=12, sleep=0.3):
         "casovy_rad": rady,
         "obrat_rad": obraty,  # [(rok, obrat)] vzostupne — pre temporálnu analytiku
         "zdroj": "RÚZ registeruz.sk (CC0)",
+        "parser": PARSER_VERSION,
         "metodicka_poznamka": "Obrat = účtovne vykázané tržby, NIE platby od štátu.",
     }
 
@@ -258,6 +262,13 @@ def _selftest():
         flag = "OK" if av == ev else "!!"
         if av != ev: ok = False
         print(f"  [{flag}] {k}: got={av} exp={ev}")
+    # Regresia Úč MUJ: strana aktív má 2 dátové stĺpce (syntetické dáta) – SPOLU MAJETOK je prvý riadok, stĺpec 0
+    tpl_m = {"tabulky": [{"nazov": {"sk": "Strana aktív"}, "pocetDatovychStlpcov": 2,
+                          "riadky": [{"text": {"sk": "SPOLU MAJETOK r. 02 + r. 14"}}, {"text": {"sk": "Dlhodobý majetok"}}]}]}
+    v_m = {"obsah": {"tabulky": [{"nazov": {"sk": "Strana aktív"}, "data": ["1000", "900", "400", "300"]}]}}
+    got_m = _extract_from_vykaz(v_m, tpl_m).get("aktiva_spolu")
+    print(f"  [{'OK' if got_m == 1000.0 else '!!'}] MUJ aktiva_spolu: got={got_m} exp=1000.0")
+    ok = ok and got_m == 1000.0
     print("SELFTEST:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
