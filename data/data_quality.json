@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-12T10:48:04",
- "store_items": 3117,
+ "generated": "2026-12-13T03:23:40",
+ "store_items": 3035,
  "metriky": {
   "zaznamy_podla_zdroja": {
    "hodnota": {
-    "uvo": 1813,
+    "uvo": 1753,
     "vlada": 12,
-    "zmluvy": 1084,
-    "mpk": 81,
-    "kontrolne": 127
+    "zmluvy": 1085,
+    "mpk": 78,
+    "kontrolne": 107
    },
    "method": "count(items) group by source (aktuálny store.json)",
-   "numerator": 3117,
-   "denominator": 3117
+   "numerator": 3035,
+   "denominator": 3035
   },
   "historicke_pokrytie": {
    "hodnota": {
     "uvo": {
-     "od": "2026-11-12",
+     "od": "2026-11-13",
      "do": "2027-01-01",
-     "zaznamov_s_datumom": 1813
+     "zaznamov_s_datumom": 1753
     },
     "vlada": {
      "od": "2025-04-17",
@@ -28,18 +28,18 @@
     },
     "zmluvy": {
      "od": "2025-06-17",
-     "do": "2026-12-11",
-     "zaznamov_s_datumom": 1084
+     "do": "2026-12-12",
+     "zaznamov_s_datumom": 1085
     },
     "mpk": {
-     "od": "2026-11-12",
+     "od": "2026-11-13",
      "do": "2026-12-11",
-     "zaznamov_s_datumom": 81
+     "zaznamov_s_datumom": 78
     },
     "kontrolne": {
-     "od": "2025-12-12",
+     "od": "2026-01-16",
      "do": "2026-09-25",
-     "zaznamov_s_datumom": 127
+     "zaznamov_s_datumom": 107
     }
    },
    "method": "min/max(date) per source; len=počet s platným dátumom. POZN: store = 30-dňové okno; viacročná história je v data/history/*.jsonl (nie tu)."
@@ -47,35 +47,35 @@
   "zmluvy_s_validnym_ico": {
    "hodnota": 93.7,
    "method": "zmluvy s dod_ico vo formáte 6–8 číslic / všetky zmluvy",
-   "numerator": 1016,
-   "denominator": 1084
+   "numerator": 1017,
+   "denominator": 1085
   },
   "ico_provenancia": {
    "hodnota": {
-    "crz": 1010,
+    "crz": 1011,
     "rpo": 6
    },
    "method": "dod_ico_zdroj: 'crz'=primárne z detailu zmluvy (jednoznačné), 'rpo'=sekundárne zhoda mena (jednoznačná aktívna firma)",
-   "numerator": 1016,
-   "denominator": 1016
+   "numerator": 1017,
+   "denominator": 1017
   },
   "dodavatelia_identifikovani": {
    "hodnota": 93.3,
    "method": "unikátni dodávatelia (podľa názvu) s prideleným IČO / všetci unikátni dodávatelia",
-   "numerator": 714,
-   "denominator": 765
+   "numerator": 715,
+   "denominator": 766
   },
   "dodavatelia_neidentifikovani": {
    "hodnota": 51,
    "method": "unikátni dodávatelia bez IČO (CRZ detail zlyhal / nejednoznačná RPO zhoda / zahr. subjekt)",
    "numerator": 51,
-   "denominator": 765
+   "denominator": 766
   },
   "duplicitne_zaznamy": {
    "hodnota": 0,
    "method": "count(id) - count(distinct id) v store.json",
    "numerator": 0,
-   "denominator": 3117
+   "denominator": 3035
   },
   "ruz_pokrytie": {
    "hodnota": "n/a",
@@ -106,47 +106,47 @@
     "parlament": {
      "stav": "down",
      "aktualizovane": null,
-     "posledny_pokus": "2026-12-12T10:48:03+00:00",
+     "posledny_pokus": "2026-12-13T03:23:38+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 25,
+     "zlyhani_v_rade": 26,
      "trieda_chyby": "bot_detection"
     },
     "vlada": {
      "stav": "ok_fresh",
-     "aktualizovane": "2026-12-12T10:48:03+00:00",
-     "posledny_pokus": "2026-12-12T10:48:03+00:00",
+     "aktualizovane": "2026-12-13T03:23:38+00:00",
+     "posledny_pokus": "2026-12-13T03:23:38+00:00",
      "aktualnost": "fresh",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
     },
     "uvo": {
      "stav": "ok_freshness_unknown",
-     "aktualizovane": "2026-12-12T10:48:03+00:00",
-     "posledny_pokus": "2026-12-12T10:48:03+00:00",
+     "aktualizovane": "2026-12-13T03:23:38+00:00",
+     "posledny_pokus": "2026-12-13T03:23:38+00:00",
      "aktualnost": "unknown",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
     },
     "mpk": {
      "stav": "ok_fresh",
-     "aktualizovane": "2026-12-12T10:48:03+00:00",
-     "posledny_pokus": "2026-12-12T10:48:03+00:00",
+     "aktualizovane": "2026-12-13T03:23:38+00:00",
+     "posledny_pokus": "2026-12-13T03:23:38+00:00",
      "aktualnost": "fresh",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
     },
     "zmluvy": {
      "stav": "partial",
-     "aktualizovane": "2026-12-12T10:48:03+00:00",
-     "posledny_pokus": "2026-12-12T10:48:03+00:00",
+     "aktualizovane": "2026-12-13T03:23:38+00:00",
+     "posledny_pokus": "2026-12-13T03:23:38+00:00",
      "aktualnost": "degraded",
      "zlyhani_v_rade": 0,
      "trieda_chyby": "partial_response"
     },
     "kontrolne": {
      "stav": "ok_no_new",
-     "aktualizovane": "2026-12-12T10:48:03+00:00",
-     "posledny_pokus": "2026-12-12T10:48:03+00:00",
+     "aktualizovane": "2026-12-13T03:23:38+00:00",
+     "posledny_pokus": "2026-12-13T03:23:38+00:00",
      "aktualnost": "no_new",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
