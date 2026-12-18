@@ -115,12 +115,8 @@ def rpo_flags(rpo, newest_contract_date):
         flags.append("SK-OWN-SEATCHANGE"); ev["sidla"] = [s["obec"] for s in sidla][-3:]
     return flags, ev
 
-def run(store, max_firiem=30, sleep=0.6):
-    try:
-        import requests
-    except ImportError:
-        print("requests nie je nainštalované."); return []
-    items = store.get("items", [])
+def agreguj_zmluvy(items):
+    """Súčet hodnôt zmlúv podľa dodávateľa. Neznáma suma (parse_suma → None) sa NEpripočítava ako nula: zmluva sa započíta do `n` a do `bez_sumy` (rozdiel neznáma ≠ 0)."""
     agg = {}
     for it in items:
         if it.get("source") != "zmluvy":
@@ -128,13 +124,24 @@ def run(store, max_firiem=30, sleep=0.6):
         dod = it.get("dod") or it.get("overit")
         if not dod or is_state_supplier(dod):
             continue
-        a = agg.setdefault(dod, {"suma": 0.0, "n": 0, "newest": "", "buyers": set(), "urls": []})
-        a["suma"] += parse_suma(it.get("suma")); a["n"] += 1
+        a = agg.setdefault(dod, {"suma": 0.0, "n": 0, "bez_sumy": 0, "newest": "", "buyers": set(), "urls": []})
+        v = parse_suma(it.get("suma"))
+        if v is None: a["bez_sumy"] += 1
+        else: a["suma"] += v
+        a["n"] += 1
         if (it.get("date") or "") > a["newest"]:
             a["newest"] = it.get("date") or ""
         b = parse_buyer(it.get("meta"))
         if b: a["buyers"].add(b)
         if it.get("url"): a["urls"].append(it["url"])
+    return agg
+
+def run(store, max_firiem=30, sleep=0.6):
+    try:
+        import requests
+    except ImportError:
+        print("requests nie je nainštalované."); return []
+    agg = agreguj_zmluvy(store.get("items", []))
     ranked = sorted(agg.items(), key=lambda x: x[1]["suma"], reverse=True)[:max_firiem]
     sess = requests.Session()
     out = []
@@ -158,7 +165,7 @@ def run(store, max_firiem=30, sleep=0.6):
         flags = rflags + oflags
         print(f"DBG {name[:36]:36} | ico={ico or '-':>9} | pvs={'A' if partner else '-'} | rpo_status={rpo.get('_status', rpo.get('_err',''))} | {flags}")
         out.append({"subjekt": name, "ico": ico, "suma_zmluv": round(a["suma"], 2),
-                    "pocet_zmluv": a["n"], "najnovsia_zmluva": a["newest"],
+                    "pocet_zmluv": a["n"], "zmluv_bez_sumy": a["bez_sumy"], "najnovsia_zmluva": a["newest"],
                     "krajina": rpo.get("krajina", ""), "vznik": rpo.get("vznik", ""),
                     "je_partner_vs": bool(partner), "kuv": kuv,
                     "flags": flags, "evidence": {**rev, **oev},
