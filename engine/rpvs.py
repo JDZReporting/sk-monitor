@@ -24,7 +24,7 @@ def _get(session, path, params, timeout=20):
     """GET s OData parametrami. session = requests.Session (v pipeline)."""
     r = session.get(f"{BASE}/{path}", params=params,
                     headers={"Accept": "application/json",
-                             "User-Agent": "sk-monitor/0.1 (verejny zaujem; github.com/JDZReporting/sk-monitor)"},
+                             "User-Agent": "SK-Monitor-Intelligence"},
                     timeout=timeout)
     r.raise_for_status()
     return r.json()

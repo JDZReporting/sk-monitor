@@ -40,7 +40,7 @@ except Exception:
 
 SENTINEL = "SKMON-PRIVATE-DO-NOT-PUBLISH"
 RPO = "https://api.statistics.sk/rpo/v1/search"
-UA = {"User-Agent": "sk-monitor/0.1 (verejny zaujem; github.com/JDZReporting/sk-monitor)"}
+UA = {"User-Agent": "SK-Monitor-Intelligence"}
 TODAY = datetime.date.today()
 
 def _d(s):
