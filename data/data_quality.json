@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-22T13:08:07",
- "store_items": 4224,
+ "generated": "2026-12-22T20:39:22",
+ "store_items": 4259,
  "metriky": {
   "zaznamy_podla_zdroja": {
    "hodnota": {
-    "uvo": 1874,
+    "uvo": 1909,
     "vlada": 15,
     "zmluvy": 2157,
     "mpk": 71,
     "kontrolne": 107
    },
    "method": "count(items) group by source (aktuálny store.json)",
-   "numerator": 4224,
-   "denominator": 4224
+   "numerator": 4259,
+   "denominator": 4259
   },
   "historicke_pokrytie": {
    "hodnota": {
     "uvo": {
      "od": "2026-11-22",
      "do": "2027-01-01",
-     "zaznamov_s_datumom": 1874
+     "zaznamov_s_datumom": 1909
     },
     "vlada": {
      "od": "2025-04-17",
@@ -75,7 +75,7 @@
    "hodnota": 0,
    "method": "count(id) - count(distinct id) v store.json",
    "numerator": 0,
-   "denominator": 4224
+   "denominator": 4259
   },
   "ruz_pokrytie": {
    "hodnota": "n/a",
@@ -106,31 +106,31 @@
     "parlament": {
      "stav": "down",
      "aktualizovane": null,
-     "posledny_pokus": "2026-12-22T13:01:28+00:00",
+     "posledny_pokus": "2026-12-22T20:37:51+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 55,
+     "zlyhani_v_rade": 56,
      "trieda_chyby": "bot_detection"
     },
     "vlada": {
      "stav": "down",
      "aktualizovane": "2026-12-21T13:38:01+00:00",
-     "posledny_pokus": "2026-12-22T13:01:28+00:00",
+     "posledny_pokus": "2026-12-22T20:37:51+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 3,
+     "zlyhani_v_rade": 4,
      "trieda_chyby": "network_error"
     },
     "uvo": {
      "stav": "ok_freshness_unknown",
-     "aktualizovane": "2026-12-22T13:01:28+00:00",
-     "posledny_pokus": "2026-12-22T13:01:28+00:00",
+     "aktualizovane": "2026-12-22T20:37:51+00:00",
+     "posledny_pokus": "2026-12-22T20:37:51+00:00",
      "aktualnost": "unknown",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
     },
     "mpk": {
      "stav": "ok_fresh",
-     "aktualizovane": "2026-12-22T13:01:28+00:00",
-     "posledny_pokus": "2026-12-22T13:01:28+00:00",
+     "aktualizovane": "2026-12-22T20:37:51+00:00",
+     "posledny_pokus": "2026-12-22T20:37:51+00:00",
      "aktualnost": "fresh",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
@@ -138,15 +138,15 @@
     "zmluvy": {
      "stav": "partial",
      "aktualizovane": "2026-12-22T04:28:53+00:00",
-     "posledny_pokus": "2026-12-22T13:01:28+00:00",
+     "posledny_pokus": "2026-12-22T20:37:51+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 1,
+     "zlyhani_v_rade": 2,
      "trieda_chyby": "partial_response"
     },
     "kontrolne": {
      "stav": "ok_no_new",
-     "aktualizovane": "2026-12-22T13:01:28+00:00",
-     "posledny_pokus": "2026-12-22T13:01:28+00:00",
+     "aktualizovane": "2026-12-22T20:37:51+00:00",
+     "posledny_pokus": "2026-12-22T20:37:51+00:00",
      "aktualnost": "no_new",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
