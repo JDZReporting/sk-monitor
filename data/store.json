@@ -15,7 +15,7 @@
    "druh": "Tovary",
    "cpv": "Potraviny, nápoje, tabak a príbuzné produkty",
    "fondy": "Nie",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "u-dns - vypoctova technika a komponenty na obdo",
@@ -49,7 +49,7 @@
    "druh": "Tovary",
    "cpv": "Potraviny, nápoje, tabak a príbuzné produkty 15300000-1 Ovocie, zeleni",
    "fondy": "Nie",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "u-dns - chemikalie a spotrebny laboratorny mate",
@@ -117,7 +117,7 @@
    "druh": "Práce",
    "cpv": "Stavebné práce 09331200-0 Slnečné fotoelektrické moduly 31530000-0 Čas",
    "fondy": "Áno",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "u-dns - nabytok",
@@ -146,7 +146,7 @@
    "meta": "Obstarávateľ: Ministerstvo obrany Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/520470?cHash=7a9d1ad762be0b9600cac8fa9a61c151",
    "first_seen": "2026-07-06T16:32:17.982449+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -197,7 +197,7 @@
    "meta": "Obstarávateľ: Ekonomická univerzita v Bratislave",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/525671?cHash=a467d28449809ead6c7bea882fc7297e",
    "first_seen": "2026-07-08T11:21:03.797426+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -214,7 +214,7 @@
    "meta": "Obstarávateľ: Obec Roškovce",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/563699?cHash=4aee9f9e39a89f148a6f453b9f3bfea7",
    "first_seen": "2026-07-08T11:21:03.797426+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -893,7 +893,7 @@
    "meta": "Obstarávateľ: Trnavská cestná spoločnosť s.r.o.",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/567473?cHash=ee55079096605c7016feddb48744d3ad",
    "first_seen": "2026-09-16T09:11:02.122924+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -1245,23 +1245,6 @@
    "stav": "Aktívna",
    "druh": "Tovary",
    "cpv": "Počítačové zariadenia a spotrebný materiál 32400000-7 Siete 32200000-5",
-   "fondy": "Áno"
-  },
-  {
-   "id": "u-znizenie energetickej narocnosti zs stanicna",
-   "source": "uvo",
-   "title": "Zníženie energetickej náročnosti ZŠ Staničná",
-   "date": "2026-11-22",
-   "category": "Ostatné",
-   "blok": "",
-   "meta": "Obstarávateľ: Základná škola Staničná 13, Košice",
-   "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/566513?cHash=42787f7b30df492b4aec374f6e180c64",
-   "first_seen": "2026-10-03T09:45:06.430787+00:00",
-   "last_seen": "2026-11-22",
-   "_uvo_done": true,
-   "stav": "Aktívna",
-   "druh": "Práce",
-   "cpv": "Stavebné práce 45232141-2 Vykurovacie práce 45310000-3 Elektroinštalač",
    "fondy": "Áno"
   },
   {
@@ -1765,13 +1748,13 @@
    "id": "u-obstaranie sluzby vnutrostatnej pravidelnej a",
    "source": "uvo",
    "title": "Obstaranie služby vnútroštátnej pravidelnej autobusovej dopravy (mestskej autobusovej dopravy) v meste Piešťany a miestnej časti Kocurice",
-   "date": "2026-12-02",
+   "date": "2026-12-23",
    "category": "Samospráva",
    "blok": "",
    "meta": "Obstarávateľ: Mesto Piešťany",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/566758?cHash=3c004a04173d2388efdd9548cb36b8a8",
    "first_seen": "2026-10-14T09:23:03.190741+00:00",
-   "last_seen": "2026-12-02",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -2253,23 +2236,6 @@
    "druh": "Tovary",
    "cpv": "Informačné systémy a servery",
    "fondy": "Nie"
-  },
-  {
-   "id": "u-rekonstrukcia kanalizacneho zberaca nizna - t",
-   "source": "uvo",
-   "title": "Rekonštrukcia kanalizačného zberača Nižná - Tvrdošín - Trstená",
-   "date": "2026-11-22",
-   "category": "Ostatné",
-   "blok": "",
-   "meta": "Obstarávateľ: Oravská vodárenská spoločnosť, a.s.",
-   "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/567414?cHash=4b2897d214153cea2c1a132f1b2653c3",
-   "first_seen": "2026-10-27T09:41:22.125861+00:00",
-   "last_seen": "2026-11-22",
-   "_uvo_done": true,
-   "stav": "Aktívna",
-   "druh": "Práce",
-   "cpv": "Stavebné práce na stavbe kanalizačných vedení",
-   "fondy": "Áno"
   },
   {
    "id": "u-c – rameno na operacne saly - lnsp liptovsky ",
@@ -3107,7 +3073,7 @@
    "meta": "Obstarávateľ: Sociálna poisťovňa, ústredie",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/563680?cHash=132073396d477978491876b8b2c699f3",
    "first_seen": "2026-10-30T10:45:33.188427+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -3209,7 +3175,7 @@
    "meta": "Obstarávateľ: Obec Bystričany",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570468?cHash=546413648f51a12dd469e598bed1c6e6",
    "first_seen": "2026-10-30T10:45:33.188427+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -4960,7 +4926,7 @@
    "meta": "Obstarávateľ: Centrum vedecko-technických informácií SR\n                  \n                    (+1 ďalší)",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/569147?cHash=4b66343de64ccc9772856c9864ab1f95",
    "first_seen": "2026-11-05T11:59:57.523220+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -5766,7 +5732,7 @@
    "meta": "Obstarávateľ: Súkromná stredná odborná škola automobilová Duálna akadémia, Jána Jonáša 5, Bratislava",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/566848?cHash=f8de929893b7d8e2c0cef1590ac89972",
    "first_seen": "2026-11-07T10:56:23.178171+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -6165,7 +6131,7 @@
    "meta": "Obstarávateľ: Mesto Žilina",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/565618?cHash=3631df8d3f1a310327166b490e22bdd9",
    "first_seen": "2026-11-09T12:40:28.410572+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -6987,7 +6953,7 @@
    "meta": "Obstarávateľ: Obec Lozorno",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/568263?cHash=5ce26567707173a17f1be2380849f0bd",
    "first_seen": "2026-11-11T11:45:01.057201+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -7004,7 +6970,7 @@
    "meta": "Obstarávateľ: Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/568184?cHash=6321e5c406496f06f87834cf6b4c93c9",
    "first_seen": "2026-11-11T11:45:01.057201+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -8209,7 +8175,7 @@
    "meta": "Obstarávateľ: Obec Nová Dedinka",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/568775?cHash=5498577fbc6af0a84f0b538627a10d9e",
    "first_seen": "2026-11-13T11:58:49.546904+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -8565,7 +8531,7 @@
    "meta": "Obstarávateľ: Obec Jasenová",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/565834?cHash=02c3005598c5ea0bedd219ba85dbd076",
    "first_seen": "2026-11-14T11:17:11.892619+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -8718,7 +8684,7 @@
    "meta": "Obstarávateľ: Obec Vyšný Orlík",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571416?cHash=f2f96e9bd8e969db2c8dec765355f89c",
    "first_seen": "2026-11-14T11:17:11.892619+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -9377,7 +9343,7 @@
    "meta": "Obstarávateľ: Mesto Michalovce",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/568342?cHash=09053257743207b3f3197f9a5cf9c97c",
    "first_seen": "2026-11-17T12:55:51.533252+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -9699,7 +9665,7 @@
    "meta": "Obstarávateľ: Správa ciest Košického samosprávneho kraja",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/569152?cHash=6600ab945269172b845f1882f4e88476",
    "first_seen": "2026-11-18T12:49:13.163467+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -9895,7 +9861,7 @@
    "meta": "Obstarávateľ: Slovenská akadémia vied (SAV)",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/569222?cHash=b940610e3e0e674c7902ce729cbe6a29",
    "first_seen": "2026-11-18T12:49:13.163467+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -10170,7 +10136,7 @@
    "meta": "Obstarávateľ: Obec Lozorno",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/564656?cHash=0002fc78b5fcf9e0765596253fea31c5",
    "first_seen": "2026-11-19T12:39:14.608287+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -10220,7 +10186,7 @@
    "meta": "Obstarávateľ: Univerzitná nemocnica Bratislava",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/566193?cHash=7eecf3a3d7701dc932761c72e287e9bf",
    "first_seen": "2026-11-19T12:39:14.608287+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Predbežná",
    "druh": "Služby",
@@ -11358,22 +11324,6 @@
    "fondy": "Nie"
   },
   {
-   "id": "u-poskytovanie stravovacich sluzieb formou stra",
-   "source": "uvo",
-   "title": "Poskytovanie stravovacích služieb formou stravných lístkov pre  seniorov",
-   "date": "2026-11-22",
-   "category": "Samospráva",
-   "blok": "",
-   "meta": "Obstarávateľ: Mestská časť Košice-Nad Jazerom",
-   "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/559347?cHash=098783c8bccf70a3bcdc323b55fa888b",
-   "first_seen": "2026-11-21T12:19:13.114084+00:00",
-   "last_seen": "2026-11-22",
-   "_uvo_done": true,
-   "stav": "Aktívna",
-   "druh": "Druh",
-   "fondy": "Nie"
-  },
-  {
    "id": "u-zabezpecenie podpory prevadzky informacneho s",
    "source": "uvo",
    "title": "Zabezpečenie podpory prevádzky informačného systému SOBEK a Modrá platforma na 48 mesiacov",
@@ -11553,7 +11503,7 @@
    "meta": "Obstarávateľ: Špecializovaná nemocnica pre ortopedickú protetiku Bratislava, n.o.",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/568932?cHash=78cb46cb1f5f14d60c5d22b4fca7a7f1",
    "first_seen": "2026-11-21T12:19:13.114084+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -11782,7 +11732,7 @@
    "meta": "Obstarávateľ: Obec Lehnice",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571373?cHash=0aa33a583a5301a1aa8853f9056e921f",
    "first_seen": "2026-11-22T12:22:42.446545+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -12837,7 +12787,7 @@
    "meta": "Obstarávateľ: Správa a údržba ciest Prešovského samosprávneho kraja",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/565638?cHash=74b04eb7e78ce88baa42851bf033ec94",
    "first_seen": "2026-11-24T14:40:11.331399+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -14952,7 +14902,7 @@
    "meta": "Obstarávateľ: Národná diaľničná spoločnosť, a.s.",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/559930?cHash=dac181b71cc0a8fb96733cccd271f488",
    "first_seen": "2026-11-25T11:39:01.699953+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -15312,7 +15262,7 @@
    "overit": "\"Letové prevádzkové služby Slovenskej republiky, štátny podnik\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Plnenie%2Bopatren%25C3%25AD%2Bz%2Bkontroly%2B%25E2%2580%259ELetov%25C3%25A9%2Bprev%25C3%25A1dzkov%25C3%25A9%2Bslu%25C5%25BEby%2BSlovenskej%2Brepubliky%252C%2B%25C5%25A1t%25C3%25A1tny%2Bpodnik%25E2%2580%259C.pdf/8ac6cbc3-6d16-3c31-4eac-2242adf2cf21",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-bbf18cc9cf3d",
@@ -15325,7 +15275,7 @@
    "overit": "\"Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Komunitn%25C3%25A9%2Bslu%25C5%25BEby%2Bpre%2Bseniorov.pdf/5a1a3db6-f6ce-8471-43ed-b268ccaabe84",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-11d777f2cd0c",
@@ -15338,7 +15288,7 @@
    "overit": "Obec Janova Lehota",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Komunitn%25C3%25A9%2Bslu%25C5%25BEby%2Bpre%2Bseniorov.pdf/5a1a3db6-f6ce-8471-43ed-b268ccaabe84",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-9a7017eb70dc",
@@ -15351,7 +15301,7 @@
    "overit": "\"Domov pre seniorov Golden Age, o.z.\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Komunitn%25C3%25A9%2Bslu%25C5%25BEby%2Bpre%2Bseniorov.pdf/5a1a3db6-f6ce-8471-43ed-b268ccaabe84",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-d681372d8617",
@@ -15364,7 +15314,7 @@
    "overit": "Edenis HETTEN",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Komunitn%25C3%25A9%2Bslu%25C5%25BEby%2Bpre%2Bseniorov.pdf/5a1a3db6-f6ce-8471-43ed-b268ccaabe84",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-52a54ea70ae0",
@@ -15377,7 +15327,7 @@
    "overit": "GreTa n.o.",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Komunitn%25C3%25A9%2Bslu%25C5%25BEby%2Bpre%2Bseniorov.pdf/5a1a3db6-f6ce-8471-43ed-b268ccaabe84",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-75f738bafe24",
@@ -15390,7 +15340,7 @@
    "overit": "\"Humanitarian, n.o.\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Komunitn%25C3%25A9%2Bslu%25C5%25BEby%2Bpre%2Bseniorov.pdf/5a1a3db6-f6ce-8471-43ed-b268ccaabe84",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-4abd52d58789",
@@ -15403,7 +15353,7 @@
    "overit": "\"SÚCIT n. o., Veľké Kapušany\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Komunitn%25C3%25A9%2Bslu%25C5%25BEby%2Bpre%2Bseniorov.pdf/5a1a3db6-f6ce-8471-43ed-b268ccaabe84",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-21d1a5776afa",
@@ -15416,7 +15366,7 @@
    "overit": "TILIA nezisková organizácia",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Komunitn%25C3%25A9%2Bslu%25C5%25BEby%2Bpre%2Bseniorov.pdf/5a1a3db6-f6ce-8471-43ed-b268ccaabe84",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-905e70c83b5b",
@@ -15429,7 +15379,7 @@
    "overit": "\"Skládka TKO Vyšehradné - Záujmové združenie obcí Nitrianske Pravno, Tužina, Pravenec, Kľačno, Malinová, Poluvsie a Chvojnica\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/%25C4%258Cinnos%25C5%25A5%2Bzdru%25C5%25BEen%25C3%25AD%2Bobc%25C3%25AD%2Ba%2Bz%25C3%25A1ujmov%25C3%25BDch%2Bzdru%25C5%25BEen%25C3%25AD%2Bpr%25C3%25A1vnick%25C3%25BDch%2Bos%25C3%25B4b%2Bv%2Boblasti%2Bodpadov%25C3%25A9ho%2Bhospod%25C3%25A1rstva.pdf/267ff7f8-4586-4c4b-7e00-69eca906cb70",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-d897ab80da39",
@@ -15442,7 +15392,7 @@
    "overit": "Združenie obcí Horného Turca na ochranu životného prostredia",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/%25C4%258Cinnos%25C5%25A5%2Bzdru%25C5%25BEen%25C3%25AD%2Bobc%25C3%25AD%2Ba%2Bz%25C3%25A1ujmov%25C3%25BDch%2Bzdru%25C5%25BEen%25C3%25AD%2Bpr%25C3%25A1vnick%25C3%25BDch%2Bos%25C3%25B4b%2Bv%2Boblasti%2Bodpadov%25C3%25A9ho%2Bhospod%25C3%25A1rstva.pdf/267ff7f8-4586-4c4b-7e00-69eca906cb70",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-27e42df5ea5e",
@@ -15455,7 +15405,7 @@
    "overit": "Združenie obcí stredného Liptova EKOLÓG",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/%25C4%258Cinnos%25C5%25A5%2Bzdru%25C5%25BEen%25C3%25AD%2Bobc%25C3%25AD%2Ba%2Bz%25C3%25A1ujmov%25C3%25BDch%2Bzdru%25C5%25BEen%25C3%25AD%2Bpr%25C3%25A1vnick%25C3%25BDch%2Bos%25C3%25B4b%2Bv%2Boblasti%2Bodpadov%25C3%25A9ho%2Bhospod%25C3%25A1rstva.pdf/267ff7f8-4586-4c4b-7e00-69eca906cb70",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-ba95ffcb427f",
@@ -15468,7 +15418,7 @@
    "overit": "Ministerstvo kultúry Slovenskej republiky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Kontrola%2Bvybran%25C3%25BDch%2Borganiz%25C3%25A1ci%25C3%25AD%2Bv%2Bzria%25C4%258Fovate%25C4%25BEskej%2Bp%25C3%25B4sobnosti%2BMK%2BSR.pdf/5e58a4fe-0308-e7ef-e2d7-17f290260fe4",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-dc87211828ef",
@@ -15481,7 +15431,7 @@
    "overit": "Slovenské národné múzeum",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Kontrola%2Bvybran%25C3%25BDch%2Borganiz%25C3%25A1ci%25C3%25AD%2Bv%2Bzria%25C4%258Fovate%25C4%25BEskej%2Bp%25C3%25B4sobnosti%2BMK%2BSR.pdf/5e58a4fe-0308-e7ef-e2d7-17f290260fe4",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-d201b4fe0279",
@@ -15494,7 +15444,7 @@
    "overit": "Slovenská národná galéria",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Kontrola%2Bvybran%25C3%25BDch%2Borganiz%25C3%25A1ci%25C3%25AD%2Bv%2Bzria%25C4%258Fovate%25C4%25BEskej%2Bp%25C3%25B4sobnosti%2BMK%2BSR.pdf/5e58a4fe-0308-e7ef-e2d7-17f290260fe4",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-af01c1bda492",
@@ -15507,7 +15457,7 @@
    "overit": "Ústav na výkon trestu odňatia slobody a Ústav na výkon väzby",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Podmienky%2Bv%25C3%25BDkonu%2Bv%25C3%25A4zenstva%2Bv%2BSlovenskej%2Brepublike%2Ba%2Bhospod%25C3%25A1renie%2BZboru%2Bv%25C3%25A4zenskej%2Ba%2Bjusti%25C4%258Dnej%2Bstr%25C3%25A1%25C5%25BEe.pdf/649a31c8-bc87-fbbd-1c86-2ec021f02290",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-e73179ef9f8d",
@@ -15520,7 +15470,7 @@
    "overit": "Ústav na výkon väzby",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Podmienky%2Bv%25C3%25BDkonu%2Bv%25C3%25A4zenstva%2Bv%2BSlovenskej%2Brepublike%2Ba%2Bhospod%25C3%25A1renie%2BZboru%2Bv%25C3%25A4zenskej%2Ba%2Bjusti%25C4%258Dnej%2Bstr%25C3%25A1%25C5%25BEe.pdf/649a31c8-bc87-fbbd-1c86-2ec021f02290",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-f950c14d58fa",
@@ -15533,7 +15483,7 @@
    "overit": "Generálne riaditeľstvo Zboru väzenskej a justičnej stráže",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Podmienky%2Bv%25C3%25BDkonu%2Bv%25C3%25A4zenstva%2Bv%2BSlovenskej%2Brepublike%2Ba%2Bhospod%25C3%25A1renie%2BZboru%2Bv%25C3%25A4zenskej%2Ba%2Bjusti%25C4%258Dnej%2Bstr%25C3%25A1%25C5%25BEe.pdf/649a31c8-bc87-fbbd-1c86-2ec021f02290",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-5c22de8ac624",
@@ -15546,7 +15496,7 @@
    "overit": "Ministerstvo spravodlivosti Slovenskej republiky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Podmienky%2Bv%25C3%25BDkonu%2Bv%25C3%25A4zenstva%2Bv%2BSlovenskej%2Brepublike%2Ba%2Bhospod%25C3%25A1renie%2BZboru%2Bv%25C3%25A4zenskej%2Ba%2Bjusti%25C4%258Dnej%2Bstr%25C3%25A1%25C5%25BEe.pdf/649a31c8-bc87-fbbd-1c86-2ec021f02290",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-2225dc242b53",
@@ -15559,7 +15509,7 @@
    "overit": "Ústav na výkon trestu odňatia slobody a Ústav na výkon väzby Leopoldov",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Podmienky%2Bv%25C3%25BDkonu%2Bv%25C3%25A4zenstva%2Bv%2BSlovenskej%2Brepublike%2Ba%2Bhospod%25C3%25A1renie%2BZboru%2Bv%25C3%25A4zenskej%2Ba%2Bjusti%25C4%258Dnej%2Bstr%25C3%25A1%25C5%25BEe.pdf/649a31c8-bc87-fbbd-1c86-2ec021f02290",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-8a75b7b9e284",
@@ -15572,7 +15522,7 @@
    "overit": "Ústav na výkon väzby a Ústav na výkon trestu odňatia slobody",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Podmienky%2Bv%25C3%25BDkonu%2Bv%25C3%25A4zenstva%2Bv%2BSlovenskej%2Brepublike%2Ba%2Bhospod%25C3%25A1renie%2BZboru%2Bv%25C3%25A4zenskej%2Ba%2Bjusti%25C4%258Dnej%2Bstr%25C3%25A1%25C5%25BEe.pdf/649a31c8-bc87-fbbd-1c86-2ec021f02290",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-b1b5f1221063",
@@ -15585,7 +15535,7 @@
    "overit": "Správa ciest Trenčianskeho samosprávneho kraja (SC TSK)",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Opravy%2Ba%2B%25C3%25BAdr%25C5%25BEba%2Bciest%2Bv%2Bspr%25C3%25A1ve%2BV%25C3%259AC.pdf/ebc3acc0-3eb1-2569-5a68-4e1ebd003e56",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-806b5ad064fb",
@@ -15598,7 +15548,7 @@
    "overit": "\"Banskobystrická regionálna správa ciest, a.s.\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Opravy%2Ba%2B%25C3%25BAdr%25C5%25BEba%2Bciest%2Bv%2Bspr%25C3%25A1ve%2BV%25C3%259AC.pdf/ebc3acc0-3eb1-2569-5a68-4e1ebd003e56",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-7b3a2a8caf4e",
@@ -15611,7 +15561,7 @@
    "overit": "Správa ciest Žilinského samosprávneho kraja",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Opravy%2Ba%2B%25C3%25BAdr%25C5%25BEba%2Bciest%2Bv%2Bspr%25C3%25A1ve%2BV%25C3%259AC.pdf/ebc3acc0-3eb1-2569-5a68-4e1ebd003e56",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-42ed139e0fe3",
@@ -15624,7 +15574,7 @@
    "overit": "Správa a údržba ciest Trnavského samosprávneho kraja",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Opravy%2Ba%2B%25C3%25BAdr%25C5%25BEba%2Bciest%2Bv%2Bspr%25C3%25A1ve%2BV%25C3%259AC.pdf/ebc3acc0-3eb1-2569-5a68-4e1ebd003e56",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-d860cbe93998",
@@ -15637,7 +15587,7 @@
    "overit": "Regionálna správa a údržba ciest Nitra a.s.",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Opravy%2Ba%2B%25C3%25BAdr%25C5%25BEba%2Bciest%2Bv%2Bspr%25C3%25A1ve%2BV%25C3%259AC.pdf/ebc3acc0-3eb1-2569-5a68-4e1ebd003e56",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-b440d3becb87",
@@ -15650,7 +15600,7 @@
    "overit": "Správa a údržba ciest Prešovského samosprávneho kraja",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Opravy%2Ba%2B%25C3%25BAdr%25C5%25BEba%2Bciest%2Bv%2Bspr%25C3%25A1ve%2BV%25C3%259AC.pdf/ebc3acc0-3eb1-2569-5a68-4e1ebd003e56",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-1334214067dc",
@@ -15663,7 +15613,7 @@
    "overit": "Správa ciest Košického samosprávneho kraja",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Opravy%2Ba%2B%25C3%25BAdr%25C5%25BEba%2Bciest%2Bv%2Bspr%25C3%25A1ve%2BV%25C3%259AC.pdf/ebc3acc0-3eb1-2569-5a68-4e1ebd003e56",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-85a3179390c7",
@@ -15676,7 +15626,7 @@
    "overit": "Správa ciest Bratislavského samosprávneho kraja",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Opravy%2Ba%2B%25C3%25BAdr%25C5%25BEba%2Bciest%2Bv%2Bspr%25C3%25A1ve%2BV%25C3%259AC.pdf/ebc3acc0-3eb1-2569-5a68-4e1ebd003e56",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-22f7a0842e95",
@@ -15689,7 +15639,7 @@
    "overit": "Ministerstvo dopravy a výstavby Slovenskej republiky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Implement%25C3%25A1cia%2Bvybran%25C3%25BDch%2Binvesti%25C4%258Dn%25C3%25BDch%2Bprojektov%2Bz%2BPl%25C3%25A1nu%2Bobnovy%2Ba%2Bodolnosti%2BSR.pdf/07f12637-2a3b-f46a-04a2-bf352b64f952",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-49af45d1c570",
@@ -15702,7 +15652,7 @@
    "overit": "\"Železnice Slovenskej republiky, Bratislava\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Implement%25C3%25A1cia%2Bvybran%25C3%25BDch%2Binvesti%25C4%258Dn%25C3%25BDch%2Bprojektov%2Bz%2BPl%25C3%25A1nu%2Bobnovy%2Ba%2Bodolnosti%2BSR.pdf/07f12637-2a3b-f46a-04a2-bf352b64f952",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-11330b814b03",
@@ -15715,7 +15665,7 @@
    "overit": "Úrad podpredsedu vlády Slovenskej republiky pre Plán obnovy a znalostnú ekonomiku",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Implement%25C3%25A1cia%2Bvybran%25C3%25BDch%2Binvesti%25C4%258Dn%25C3%25BDch%2Bprojektov%2Bz%2BPl%25C3%25A1nu%2Bobnovy%2Ba%2Bodolnosti%2BSR.pdf/07f12637-2a3b-f46a-04a2-bf352b64f952",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-3518e09f0d5e",
@@ -15728,7 +15678,7 @@
    "overit": "Ministerstvo zdravotníctva Slovenskej republiky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Syst%25C3%25A9m%2Bkategoriz%25C3%25A1cie%2Bliekov%2Bv%2Bpodmienkach%2BSR.pdf/219e2d49-9b7d-80f9-a94f-8ac7272237d6",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-ba7cf5ebc02e",
@@ -15741,7 +15691,7 @@
    "overit": "Národné centrum zdravotníckych informácií",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/N%25C3%25A1rodn%25C3%25A9%2Bzdravotn%25C3%25A9%2Bregistre%2Bkontrola%2Bplnenia%2Bopatren%25C3%25AD%2B%2528follow%2Bup%2529.pdf/24f9cb71-c85f-c45e-8192-77b26946e47b",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-8534c5ac995b",
@@ -15754,7 +15704,7 @@
    "overit": "\"Národná diaľničná spoločnosť, a.s.\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/M%25C3%25BDtny%2Bsyst%25C3%25A9m.pdf/d6000813-d644-9559-d83d-1063a0e3e428",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-eeba38b36b3b",
@@ -15767,7 +15717,7 @@
    "overit": "\"Všeobecná zdravotná poisťovňa, a.s.\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Financovanie%2Bdiagnostick%25C3%25BDch%2Ba%2Blie%25C4%258Debn%25C3%25BDch%2Bslu%25C5%25BEieb%2BV%25C5%25A1eobecnou%2Bzdravotnou%2Bpois%25C5%25A5ov%25C5%2588ou%252C%2Ba.s..pdf/6cd897c9-c42c-4da4-e961-3c1c5fc3144a",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-26e680c94481",
@@ -15780,7 +15730,7 @@
    "overit": "Ministerstvo vnútra Slovenskej republiky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2BAutomobilov%25C3%25BDch%2Bopravovn%25C3%25AD%2BMinisterstva%2Bvn%25C3%25BAtra%2BSlovenskej%2Brepubliky%252C%2Ba.%2Bs..pdf/581661bf-146b-8d05-35f4-b0bbe993f1d1",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-af0e43a35f67",
@@ -15793,7 +15743,7 @@
    "overit": "\"Automobilové opravovne Ministerstva vnútra Slovenskej republiky, a. s.\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2BAutomobilov%25C3%25BDch%2Bopravovn%25C3%25AD%2BMinisterstva%2Bvn%25C3%25BAtra%2BSlovenskej%2Brepubliky%252C%2Ba.%2Bs..pdf/581661bf-146b-8d05-35f4-b0bbe993f1d1",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-3c7e500636ac",
@@ -15806,7 +15756,7 @@
    "overit": "Ministerstvo obrany Slovenskej republiky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2BLeteck%25C3%25BDch%2Bopravovn%25C3%25AD%2BTren%25C4%258D%25C3%25ADn%252C%2Ba.%2Bs..pdf/56168dda-dde3-20a7-4be8-4b20575c200d",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-2954118364f6",
@@ -15819,7 +15769,7 @@
    "overit": "\"Letecké opravovne Trenčín , a.s.\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2BLeteck%25C3%25BDch%2Bopravovn%25C3%25AD%2BTren%25C4%258D%25C3%25ADn%252C%2Ba.%2Bs..pdf/56168dda-dde3-20a7-4be8-4b20575c200d",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-ea9d986f4c24",
@@ -15832,7 +15782,7 @@
    "overit": "Obec Kečovo",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-a45c732dc59b",
@@ -15845,7 +15795,7 @@
    "overit": "Obec Betliar",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-52049163b4f9",
@@ -15858,7 +15808,7 @@
    "overit": "Obec Poproč",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-19c09fba45cb",
@@ -15871,7 +15821,7 @@
    "overit": "Obec Okrúhle",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-f4eea9f17049",
@@ -15884,7 +15834,7 @@
    "overit": "Mesto Rožňava",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-1e218fa2db1e",
@@ -15897,7 +15847,7 @@
    "overit": "Mesto Revúca",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-82a6a9a90f05",
@@ -15910,7 +15860,7 @@
    "overit": "Mesto Stropkov",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-f6dffac4059e",
@@ -15923,7 +15873,7 @@
    "overit": "Mesto Sečovce",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-a392f05951ad",
@@ -15936,7 +15886,7 @@
    "overit": "Obec Tušice",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-7f4a11ac9334",
@@ -15949,7 +15899,7 @@
    "overit": "Obec Valaliky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-df3d3cf79e23",
@@ -15962,7 +15912,7 @@
    "overit": "Mesto Kráľovský Chlmec",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-4caac4e688d8",
@@ -15975,7 +15925,7 @@
    "overit": "Mesto Bardejov",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-f60badb6ac69",
@@ -15988,7 +15938,7 @@
    "overit": "Obec Šemša",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-baa0c26c3a4d",
@@ -16001,7 +15951,7 @@
    "overit": "Obec Trhovište",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Nakladanie%2Bs%2Bdlhodob%25C3%25BDm%2Bfinan%25C4%258Dn%25C3%25BDm%2Bmajetkom%2Bv%2Bobciach%2Ba%2Bmest%25C3%25A1ch.pdf/8f4a0fb1-95b4-0da9-5386-b41b10679356",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-12f498c4bef0",
@@ -16014,7 +15964,7 @@
    "overit": "\"BIONT, a.s.\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2Bspolo%25C4%258Dnosti%2BBIONT%252C%2Ba.s..pdf/d0fa725a-ca69-df8f-74b2-ee32869861f3",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-186a728cc186",
@@ -16027,7 +15977,7 @@
    "overit": "Trenčiansky samosprávny kraj",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Region%25C3%25A1lna%2Bautobusov%25C3%25A1%2Bdoprava%2Bv%2BNitrianskom%2Ba%2BTren%25C4%258Dianskom%2Bsamospr%25C3%25A1vnom%2Bkraji.pdf/7a1143f2-8910-b70c-d0d7-f30323f07321",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-9473e470d8f5",
@@ -16040,7 +15990,7 @@
    "overit": "Nitriansky samosprávny kraj",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Region%25C3%25A1lna%2Bautobusov%25C3%25A1%2Bdoprava%2Bv%2BNitrianskom%2Ba%2BTren%25C4%258Dianskom%2Bsamospr%25C3%25A1vnom%2Bkraji.pdf/7a1143f2-8910-b70c-d0d7-f30323f07321",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-03cf44aa4760",
@@ -16053,7 +16003,7 @@
    "overit": "Ministerstvo vnútra Slovenskej republiky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bzameran%25C3%25BDch%2Bna%2Bspr%25C3%25A1vu%2Bmajetku%2B%25C5%25A1t%25C3%25A1tu.pdf/cc4391c8-e6c0-1b0f-80bf-a1e60a8b703c",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-95e5b0d3a942",
@@ -16066,7 +16016,7 @@
    "overit": "Ministerstvo vnútra Slovenskej republiky - Okresný úrad Banská Bystrica",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bzameran%25C3%25BDch%2Bna%2Bspr%25C3%25A1vu%2Bmajetku%2B%25C5%25A1t%25C3%25A1tu.pdf/cc4391c8-e6c0-1b0f-80bf-a1e60a8b703c",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-cbee898300c6",
@@ -16079,7 +16029,7 @@
    "overit": "Ministerstvo vnútra Slovenskej republiky - Okresný úrad Bratislava",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bzameran%25C3%25BDch%2Bna%2Bspr%25C3%25A1vu%2Bmajetku%2B%25C5%25A1t%25C3%25A1tu.pdf/cc4391c8-e6c0-1b0f-80bf-a1e60a8b703c",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-deeb59c1ff0d",
@@ -16092,7 +16042,7 @@
    "overit": "Ministerstvo vnútra Slovenskej republiky - Okresný úrad Košice",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bzameran%25C3%25BDch%2Bna%2Bspr%25C3%25A1vu%2Bmajetku%2B%25C5%25A1t%25C3%25A1tu.pdf/cc4391c8-e6c0-1b0f-80bf-a1e60a8b703c",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-830c2edceb83",
@@ -16105,7 +16055,7 @@
    "overit": "Ministerstvo vnútra Slovenskej republiky - Okresný úrad Nitra",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bzameran%25C3%25BDch%2Bna%2Bspr%25C3%25A1vu%2Bmajetku%2B%25C5%25A1t%25C3%25A1tu.pdf/cc4391c8-e6c0-1b0f-80bf-a1e60a8b703c",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-2f81bb09f135",
@@ -16118,7 +16068,7 @@
    "overit": "Ministerstvo vnútra Slovenskej republiky - Okresný úrad Prešov",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bzameran%25C3%25BDch%2Bna%2Bspr%25C3%25A1vu%2Bmajetku%2B%25C5%25A1t%25C3%25A1tu.pdf/cc4391c8-e6c0-1b0f-80bf-a1e60a8b703c",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-84f99adae938",
@@ -16131,7 +16081,7 @@
    "overit": "Ministerstvo vnútra Slovenskej republiky - Okresný úrad Trenčín",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bzameran%25C3%25BDch%2Bna%2Bspr%25C3%25A1vu%2Bmajetku%2B%25C5%25A1t%25C3%25A1tu.pdf/cc4391c8-e6c0-1b0f-80bf-a1e60a8b703c",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-3aac86b82bbd",
@@ -16144,7 +16094,7 @@
    "overit": "Ministerstvo vnútra Slovenskej republiky - Okresný úrad Trnava",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bzameran%25C3%25BDch%2Bna%2Bspr%25C3%25A1vu%2Bmajetku%2B%25C5%25A1t%25C3%25A1tu.pdf/cc4391c8-e6c0-1b0f-80bf-a1e60a8b703c",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-c6e9f7b89192",
@@ -16157,7 +16107,7 @@
    "overit": "Ministerstvo vnútra Slovenskej republiky - Okresný úrad Žilina",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bzameran%25C3%25BDch%2Bna%2Bspr%25C3%25A1vu%2Bmajetku%2B%25C5%25A1t%25C3%25A1tu.pdf/cc4391c8-e6c0-1b0f-80bf-a1e60a8b703c",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-ec74b5aac8c8",
@@ -16170,7 +16120,7 @@
    "overit": "\"Ústredie práce, sociálnych vecí a rodiny\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/%25C3%259A%25C4%258Dinnos%25C5%25A5%2Brekvalifika%25C4%258Dn%25C3%25BDch%2Bkurzov.pdf/22c2a99b-23a4-e406-18c9-15f2e00b87e8",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-884da1defee9",
@@ -16183,7 +16133,7 @@
    "overit": "\"Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/%25C3%259A%25C4%258Dinnos%25C5%25A5%2Brekvalifika%25C4%258Dn%25C3%25BDch%2Bkurzov.pdf/22c2a99b-23a4-e406-18c9-15f2e00b87e8",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-5f0c7e56c489",
@@ -16196,7 +16146,7 @@
    "overit": "Aliancia sektorových rád",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/%25C3%259A%25C4%258Dinnos%25C5%25A5%2Brekvalifika%25C4%258Dn%25C3%25BDch%2Bkurzov.pdf/22c2a99b-23a4-e406-18c9-15f2e00b87e8",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-b6270aebbfb1",
@@ -16209,7 +16159,7 @@
    "overit": "\"Rudné bane, š.p.\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2Ba%2Bnakladanie%2Bs%2Bmajetkom%2Bv%2B%25C5%25A1t%25C3%25A1tnom%2Bpodniku%2BRudn%25C3%25A9%2Bbane.pdf/a395f4bc-4560-8bba-08b7-ebbf9e932d8e",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-d095a6249404",
@@ -16222,7 +16172,7 @@
    "overit": "\"Mincovňa Kremnica, štátny podnik\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2Ba%2Bnakladanie%2Bs%2Bmajetkom%2B%25C5%25A1t%25C3%25A1tneho%2Bpodniku%2BMincov%25C5%2588a%2BKremnica.pdf/4c26dd17-5151-6efd-8c93-0e153a98c75b",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-3b8007a18f76",
@@ -16235,7 +16185,7 @@
    "overit": "\"SLOVTHERMAE, Kúpele Diamant Dudince, š.p.\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2Ba%2Bnakladanie%2Bs%2Bmajetkom%2Bv%2B%25C5%25A1t%25C3%25A1tnych%2Bpodnikoch%2Bposkytuj%25C3%25BAcich%2Bk%25C3%25BApe%25C4%25BEno-lie%25C4%258Debn%25C3%25BA%2Bstarostlivos%25C5%25A5.pdf/03770713-56f7-c900-970d-fe685ac7564f",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-8ddac9966a8c",
@@ -16248,7 +16198,7 @@
    "overit": "\"Špecializovaný liečebný ústav Marína, š.p.\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2Ba%2Bnakladanie%2Bs%2Bmajetkom%2Bv%2B%25C5%25A1t%25C3%25A1tnych%2Bpodnikoch%2Bposkytuj%25C3%25BAcich%2Bk%25C3%25BApe%25C4%25BEno-lie%25C4%258Debn%25C3%25BA%2Bstarostlivos%25C5%25A5.pdf/03770713-56f7-c900-970d-fe685ac7564f",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-d0e424196f0f",
@@ -16261,7 +16211,7 @@
    "overit": "Prešovský samosprávny kraj",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Dota%25C4%258Dn%25C3%25A9%2Bsch%25C3%25A9my%2Bz%2Brozpo%25C4%258Dtov%2Bsamospr%25C3%25A1vnych%2Bkrajov.pdf/2786bc7e-8ff8-4eea-4176-f6bd3c44f172",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-0a81dad6f2bb",
@@ -16274,7 +16224,7 @@
    "overit": "Bratislavský samosprávny kraj",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Dota%25C4%258Dn%25C3%25A9%2Bsch%25C3%25A9my%2Bz%2Brozpo%25C4%258Dtov%2Bsamospr%25C3%25A1vnych%2Bkrajov.pdf/2786bc7e-8ff8-4eea-4176-f6bd3c44f172",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-6fc3505795a0",
@@ -16287,7 +16237,7 @@
    "overit": "Trnavský samosprávny kraj",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Dota%25C4%258Dn%25C3%25A9%2Bsch%25C3%25A9my%2Bz%2Brozpo%25C4%258Dtov%2Bsamospr%25C3%25A1vnych%2Bkrajov.pdf/2786bc7e-8ff8-4eea-4176-f6bd3c44f172",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-51fb699e36e0",
@@ -16300,7 +16250,7 @@
    "overit": "Banskobystrický samosprávny kraj",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Dota%25C4%258Dn%25C3%25A9%2Bsch%25C3%25A9my%2Bz%2Brozpo%25C4%258Dtov%2Bsamospr%25C3%25A1vnych%2Bkrajov.pdf/2786bc7e-8ff8-4eea-4176-f6bd3c44f172",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-8465aea11a53",
@@ -16313,7 +16263,7 @@
    "overit": "Košický samosprávny kraj",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Dota%25C4%258Dn%25C3%25A9%2Bsch%25C3%25A9my%2Bz%2Brozpo%25C4%258Dtov%2Bsamospr%25C3%25A1vnych%2Bkrajov.pdf/2786bc7e-8ff8-4eea-4176-f6bd3c44f172",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-4f1d74556fa3",
@@ -16326,7 +16276,7 @@
    "overit": "Žilinský samosprávny kraj",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Dota%25C4%258Dn%25C3%25A9%2Bsch%25C3%25A9my%2Bz%2Brozpo%25C4%258Dtov%2Bsamospr%25C3%25A1vnych%2Bkrajov.pdf/2786bc7e-8ff8-4eea-4176-f6bd3c44f172",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-5ab784b640df",
@@ -16339,7 +16289,7 @@
    "overit": "Trenčiansky samosprávny kraj",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Dota%25C4%258Dn%25C3%25A9%2Bsch%25C3%25A9my%2Bz%2Brozpo%25C4%258Dtov%2Bsamospr%25C3%25A1vnych%2Bkrajov.pdf/2786bc7e-8ff8-4eea-4176-f6bd3c44f172",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-682815ec5f1f",
@@ -16352,7 +16302,7 @@
    "overit": "Nitriansky samosprávny kraj",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Dota%25C4%258Dn%25C3%25A9%2Bsch%25C3%25A9my%2Bz%2Brozpo%25C4%258Dtov%2Bsamospr%25C3%25A1vnych%2Bkrajov.pdf/2786bc7e-8ff8-4eea-4176-f6bd3c44f172",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-144857e539d6",
@@ -16365,7 +16315,7 @@
    "overit": "Ministerstvo životného prostredia Slovenskej republiky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Finan%25C4%258Dn%25C3%25A9%2Bprostriedky%2Bvybran%25C3%25BDch%2Bprojektov%2Bprogramu%2BLIFE.pdf/018d3d37-af6b-cf03-270d-eee455546586",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-439eb187efb6",
@@ -16378,7 +16328,7 @@
    "overit": "BROZ ¦ ochranárske združenie",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Finan%25C4%258Dn%25C3%25A9%2Bprostriedky%2Bvybran%25C3%25BDch%2Bprojektov%2Bprogramu%2BLIFE.pdf/018d3d37-af6b-cf03-270d-eee455546586",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-0b8efeec6dc5",
@@ -16391,7 +16341,7 @@
    "overit": "Štátna ochrana prírody Slovenskej republiky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Finan%25C4%258Dn%25C3%25A9%2Bprostriedky%2Bvybran%25C3%25BDch%2Bprojektov%2Bprogramu%2BLIFE.pdf/018d3d37-af6b-cf03-270d-eee455546586",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-b6ada67eb6bb",
@@ -16404,7 +16354,7 @@
    "overit": "Slovenská ornitologická spoločnosť/BirdLife Slovensko",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Finan%25C4%258Dn%25C3%25A9%2Bprostriedky%2Bvybran%25C3%25BDch%2Bprojektov%2Bprogramu%2BLIFE.pdf/018d3d37-af6b-cf03-270d-eee455546586",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-54c7b340c5eb",
@@ -16417,7 +16367,7 @@
    "overit": "KRI - Inštitút pre klímu a rozvoj",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Finan%25C4%258Dn%25C3%25A9%2Bprostriedky%2Bvybran%25C3%25BDch%2Bprojektov%2Bprogramu%2BLIFE.pdf/018d3d37-af6b-cf03-270d-eee455546586",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-7ab2987a7a48",
@@ -16430,7 +16380,7 @@
    "overit": "\"Východoslovenská distribučná, a.s.\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Finan%25C4%258Dn%25C3%25A9%2Bprostriedky%2Bvybran%25C3%25BDch%2Bprojektov%2Bprogramu%2BLIFE.pdf/018d3d37-af6b-cf03-270d-eee455546586",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-6f9e8d8b1344",
@@ -16443,7 +16393,7 @@
    "overit": "Technická univerzita vo Zvolene",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Finan%25C4%258Dn%25C3%25A9%2Bprostriedky%2Bvybran%25C3%25BDch%2Bprojektov%2Bprogramu%2BLIFE.pdf/018d3d37-af6b-cf03-270d-eee455546586",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-55fe08422ae2",
@@ -16456,7 +16406,7 @@
    "overit": "Univerzita Komenského v Bratislave",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Finan%25C4%258Dn%25C3%25A9%2Bprostriedky%2Bvybran%25C3%25BDch%2Bprojektov%2Bprogramu%2BLIFE.pdf/018d3d37-af6b-cf03-270d-eee455546586",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-4bcb05d6d682",
@@ -16469,7 +16419,7 @@
    "overit": "Kancelária Ústavného súdu Slovenskej republiky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2Bkapitoly%2BKancel%25C3%25A1rie%2B%25C3%259Astavn%25C3%25A9ho%2Bs%25C3%25BAdu%2BSlovenskej%2Brepubliky.pdf/921d794a-a547-c068-a5ce-52b43d567fd9",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-20b74685598b",
@@ -16482,7 +16432,7 @@
    "overit": "Kancelária Najvyššieho súdu Slovenskej republiky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2Bkapitoly%2BKancel%25C3%25A1rie%2B%25C3%259Astavn%25C3%25A9ho%2Bs%25C3%25BAdu%2BSlovenskej%2Brepubliky.pdf/921d794a-a547-c068-a5ce-52b43d567fd9",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-f657610d0fb8",
@@ -16495,7 +16445,7 @@
    "overit": "\"Ministerstvo školstva, výskumu, vývoja a mládeže Slovenskej republiky\"",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Finan%25C4%258Dn%25C3%25A9%2Bprostriedky%2Bposkytnut%25C3%25A9%2Bna%2Bv%25C3%25BDskum%252C%2Bv%25C3%25BDvoj%2Ba%2Binov%25C3%25A1cie%2Bzo%2Bzdrojov%2BE%25C3%259A%2B%25E2%2580%2593%2Bkontrola%2Bopatren%25C3%25AD.pdf/8887015b-d41c-f564-ad25-2975daf98869",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-fc5ef934364a",
@@ -16508,7 +16458,7 @@
    "overit": "Obec Selice",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bv%2Boblasti%2Bvod%25C3%25A1renskej%2Binfra%25C5%25A1trukt%25C3%25BAry%2Bza%2Broky%2B2019-2026.pdf/cdd116fb-e915-7e8b-a094-38a4f0639052",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-31efa77f464f",
@@ -16521,7 +16471,7 @@
    "overit": "Obec Rišňovce",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bv%2Boblasti%2Bvod%25C3%25A1renskej%2Binfra%25C5%25A1trukt%25C3%25BAry%2Bza%2Broky%2B2019-2026.pdf/cdd116fb-e915-7e8b-a094-38a4f0639052",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-545b6012baea",
@@ -16534,7 +16484,7 @@
    "overit": "Obec Klátova Nová Ves",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bv%2Boblasti%2Bvod%25C3%25A1renskej%2Binfra%25C5%25A1trukt%25C3%25BAry%2Bza%2Broky%2B2019-2026.pdf/cdd116fb-e915-7e8b-a094-38a4f0639052",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-fcd1f13281e5",
@@ -16547,7 +16497,7 @@
    "overit": "Obec Kľačany",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bv%2Boblasti%2Bvod%25C3%25A1renskej%2Binfra%25C5%25A1trukt%25C3%25BAry%2Bza%2Broky%2B2019-2026.pdf/cdd116fb-e915-7e8b-a094-38a4f0639052",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-7328d2b67244",
@@ -16560,7 +16510,7 @@
    "overit": "Obec Andovce",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bv%2Boblasti%2Bvod%25C3%25A1renskej%2Binfra%25C5%25A1trukt%25C3%25BAry%2Bza%2Broky%2B2019-2026.pdf/cdd116fb-e915-7e8b-a094-38a4f0639052",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-9a099c642cc3",
@@ -16573,7 +16523,7 @@
    "overit": "Obec Šurianky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bv%2Boblasti%2Bvod%25C3%25A1renskej%2Binfra%25C5%25A1trukt%25C3%25BAry%2Bza%2Broky%2B2019-2026.pdf/cdd116fb-e915-7e8b-a094-38a4f0639052",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-5152d115433b",
@@ -16586,7 +16536,7 @@
    "overit": "Obec Báb",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bv%2Boblasti%2Bvod%25C3%25A1renskej%2Binfra%25C5%25A1trukt%25C3%25BAry%2Bza%2Broky%2B2019-2026.pdf/cdd116fb-e915-7e8b-a094-38a4f0639052",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-2c98f62f2124",
@@ -16599,7 +16549,7 @@
    "overit": "Obec Hostie",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bv%2Boblasti%2Bvod%25C3%25A1renskej%2Binfra%25C5%25A1trukt%25C3%25BAry%2Bza%2Broky%2B2019-2026.pdf/cdd116fb-e915-7e8b-a094-38a4f0639052",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-7e2ed007e7a3",
@@ -16612,7 +16562,7 @@
    "overit": "Obec Čermany",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bv%2Boblasti%2Bvod%25C3%25A1renskej%2Binfra%25C5%25A1trukt%25C3%25BAry%2Bza%2Broky%2B2019-2026.pdf/cdd116fb-e915-7e8b-a094-38a4f0639052",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-0117eb7ff8d6",
@@ -16625,7 +16575,7 @@
    "overit": "Obec Častkov",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bv%2Boblasti%2Bvod%25C3%25A1renskej%2Binfra%25C5%25A1trukt%25C3%25BAry%2Bza%2Broky%2B2019-2026.pdf/cdd116fb-e915-7e8b-a094-38a4f0639052",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-a9ac057274ef",
@@ -16638,7 +16588,7 @@
    "overit": "Obec Moravské Lieskové",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bv%2Boblasti%2Bvod%25C3%25A1renskej%2Binfra%25C5%25A1trukt%25C3%25BAry%2Bza%2Broky%2B2019-2026.pdf/cdd116fb-e915-7e8b-a094-38a4f0639052",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-d9a92222905d",
@@ -16651,7 +16601,7 @@
    "overit": "Obec Nesluša",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/S%25C3%25BAhrnn%25C3%25A1%2Bspr%25C3%25A1va%2Bo%2Bv%25C3%25BDsledkoch%2Bkontrol%2Bv%2Boblasti%2Bvod%25C3%25A1renskej%2Binfra%25C5%25A1trukt%25C3%25BAry%2Bza%2Broky%2B2019-2026.pdf/cdd116fb-e915-7e8b-a094-38a4f0639052",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-c1dbc5f2eb8d",
@@ -16664,7 +16614,7 @@
    "overit": "Ministerstvo cestovného ruchu a športu Slovenskej republiky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2Bs%2Bverejn%25C3%25BDmi%2Bprostriedkami%2Bvynalo%25C5%25BEen%25C3%25BDmi%2Bna%2BEXPO%2B2025%2BOsaka.pdf/1c949f0e-dcfc-12b5-e1f3-985e2e9d4ce9",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-82a61acff07f",
@@ -16677,7 +16627,7 @@
    "overit": "Ministerstvo hospodárstva Slovenskej republiky",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2Bs%2Bverejn%25C3%25BDmi%2Bprostriedkami%2Bvynalo%25C5%25BEen%25C3%25BDmi%2Bna%2BEXPO%2B2025%2BOsaka.pdf/1c949f0e-dcfc-12b5-e1f3-985e2e9d4ce9",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "k-nku-f6ea5e275126",
@@ -16690,7 +16640,7 @@
    "overit": "SLOVAKIA TRAVEL",
    "url": "https://www.nku.gov.sk/documents/33855/1318343/Hospod%25C3%25A1renie%2Bs%2Bverejn%25C3%25BDmi%2Bprostriedkami%2Bvynalo%25C5%25BEen%25C3%25BDmi%2Bna%2BEXPO%2B2025%2BOsaka.pdf/1c949f0e-dcfc-12b5-e1f3-985e2e9d4ce9",
    "first_seen": "2026-11-25T12:35:49.783830+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "u-oprava dialnicnych mostov ev. c. d1-052 ronav",
@@ -18343,7 +18293,7 @@
    "meta": "Obstarávateľ: Stredná odborná škola Jána Antonína Baťu, Námestie SNP 5, Partizánske",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570056?cHash=66ba90fd791df38159d0a438af0bc93b",
    "first_seen": "2026-11-27T10:01:09.077776+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -18972,13 +18922,13 @@
    "id": "u-„stavebne prace pre cdr mlynky biele vody – p",
    "source": "uvo",
    "title": "„Stavebné práce pre CDR Mlynky Biele Vody – pracovisko Rožňava Nadabula“ v rámci národného projektu „Život v komunite pre každé dieťa“",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "category": "Štát a štátne podniky",
    "blok": "",
    "meta": "Obstarávateľ: Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/566735?cHash=9c8926710ce534b19d8fedfa8e447666",
    "first_seen": "2026-11-27T11:29:40.709967+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -20750,7 +20700,7 @@
    "meta": "Obstarávateľ: Mesto Nové Zámky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570835?cHash=8b9e81c4aab344146fc26c02c78de9aa",
    "first_seen": "2026-11-30T12:28:16.943925+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -23225,7 +23175,7 @@
    "meta": "Obstarávateľ: Obec Chorvátsky Grob",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/569837?cHash=f52b9306a4e77e71681c73d39496b1cf",
    "first_seen": "2026-12-02T12:30:03.209315+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -27177,7 +27127,7 @@
    "meta": "Obstarávateľ: LESY Slovenskej republiky, štátny podnik",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570535?cHash=2516c9f0b507017329eada66fe83f891",
    "first_seen": "2026-12-03T18:02:08.832319+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -27430,7 +27380,7 @@
    "meta": "Obstarávateľ: NÁRODNÁ BANKA SLOVENSKA",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/567456?cHash=7e2a92c11238962c3cba24312b4af2b8",
    "first_seen": "2026-12-03T18:02:08.832319+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -34584,7 +34534,7 @@
    "meta": "Obstarávateľ: Mesto Prešov",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/552871?cHash=89e472421f3eb574e61762d1e98505c0",
    "first_seen": "2026-12-08T05:49:48.732432+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -35099,7 +35049,7 @@
    "meta": "Obstarávateľ: Mesto Žilina",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570765?cHash=7801eb9722e822c46a1a96f4ff5a3c55",
    "first_seen": "2026-12-08T17:15:45.718104+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -37659,7 +37609,7 @@
    "meta": "Obstarávateľ: Mesto Sereď",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/565561?cHash=23af75e0d20c53bcacf11540d809c373",
    "first_seen": "2026-12-09T15:44:15.142902+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -42943,7 +42893,7 @@
    "meta": "Obstarávateľ: Mestská časť Bratislava - Čunovo",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/558605?cHash=984aed0eed76a1457df68aa08da3ae2d",
    "first_seen": "2026-12-11T02:04:50.340183+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -43318,7 +43268,7 @@
    "meta": "Obstarávateľ: Mesto Trenčín",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570413?cHash=ec9447de77dc5171886f9450fb861b08",
    "first_seen": "2026-12-11T02:04:50.340183+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -43909,7 +43859,7 @@
    "meta": "Obstarávateľ: Exportno-importná banka Slovenskej republiky, skrátene EXIMBANKA SR",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/566679?cHash=3aaedb1d1ae8f92ae51347c4e843886f",
    "first_seen": "2026-12-11T18:45:20.956715+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -44404,7 +44354,7 @@
    "meta": "Obstarávateľ: Obec Poruba",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/568559?cHash=0df2653659d3a874f77e008eff1e9527",
    "first_seen": "2026-12-11T18:45:20.956715+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -46618,7 +46568,7 @@
    "meta": "Obstarávateľ: Mesto Prešov",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/569993?cHash=52bea26dace2093ab360fd20f2b538c8",
    "first_seen": "2026-12-14T09:13:11.443627+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -54920,13 +54870,13 @@
    "id": "u-gastro vybavenie pre sos stredna odborna skol",
    "source": "uvo",
    "title": "Gastro vybavenie pre SOŠ Stredná odborná škola ekonomiky, hotelierstva a služieb Jána Andraščíka, Bardejov",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "category": "Ostatné",
    "blok": "",
    "meta": "Obstarávateľ: Stredná odborná škola ekonomiky, hotelierstva a služieb Jána Andraščíka, Pod Vinbargom 3, 085 01 Bardejov",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/553712?cHash=46509a2ab1ec09c520f225f0739f4bf6",
    "first_seen": "2026-12-16T04:04:50.003967+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -55028,7 +54978,7 @@
    "meta": "Obstarávateľ: Mesto Modra",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570251?cHash=0fabb3c61b42f0affc33d0f3f51e5740",
    "first_seen": "2026-12-16T04:04:50.003967+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -55448,7 +55398,7 @@
    "meta": "Obstarávateľ: Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/569054?cHash=fe835a3e0f32f5a4b869ab3ac54ad294",
    "first_seen": "2026-12-16T04:04:50.003967+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -55676,7 +55626,7 @@
    "meta": "LP/2026/701 · predkladateľ: MVSR (Ministerstvo vnútra Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/701",
    "first_seen": "2026-12-16T04:04:50.003967+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "m-LP/2026/699",
@@ -55688,7 +55638,7 @@
    "meta": "LP/2026/699 · predkladateľ: MŽPSR (Ministerstvo životného prostredia Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/699",
    "first_seen": "2026-12-16T04:04:50.003967+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "m-LP/2026/705",
@@ -55700,7 +55650,7 @@
    "meta": "LP/2026/705 · predkladateľ: NBS (Národná banka Slovenska)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/705",
    "first_seen": "2026-12-16T16:21:56.833510+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "m-LP/2026/706",
@@ -55712,7 +55662,7 @@
    "meta": "LP/2026/706 · predkladateľ: MSSR (Ministerstvo spravodlivosti Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/706",
    "first_seen": "2026-12-16T16:21:56.833510+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "u-zdruzena dodavka elektrickej energie pre obje",
@@ -60025,7 +59975,7 @@
    "meta": "Obstarávateľ: Mesto Žilina",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/560937?cHash=8f7590e2f056d77a1d8b7b7fa51dcb34",
    "first_seen": "2026-12-17T11:58:10.863152+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -65555,7 +65505,7 @@
    "meta": "Obstarávateľ: Mesto Piešťany",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/535342?cHash=04b2a5af6c659f7cab699fbd908c9c2a",
    "first_seen": "2026-12-18T08:55:44.445549+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -65677,7 +65627,7 @@
    "meta": "LP/2026/707 · predkladateľ: MDSR (Ministerstvo dopravy Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/707",
    "first_seen": "2026-12-18T08:55:44.445549+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "u-prk: nakup originalnych nahradnych dielov zna",
@@ -65787,7 +65737,7 @@
    "meta": "Obstarávateľ: Ústav vied o Zemi Slovenskej akadémie vied",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/563162?cHash=80b6f088bc3869a35fdc2a0583190886",
    "first_seen": "2026-12-18T15:28:17.061553+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -65921,7 +65871,7 @@
    "meta": "Obstarávateľ: Základná škola",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571379?cHash=9ec72d5a396f45aaa1314e6d91f6d8b2",
    "first_seen": "2026-12-18T15:28:17.061553+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -66064,7 +66014,7 @@
    "meta": "Obstarávateľ: Ministerstvo zdravotníctva Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/568804?cHash=e6de52b155394a2cd77b80f2b33de586",
    "first_seen": "2026-12-18T15:28:17.061553+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -66073,13 +66023,13 @@
    "id": "u-informacny system auditov mzsr pre kontrolu p",
    "source": "uvo",
    "title": "Informačný systém auditov MZSR pre kontrolu pracovísk na ktorých sa vykonáva lekárske ožiarenie",
-   "date": "2026-12-18",
+   "date": "2026-12-22",
    "category": "Štát a štátne podniky",
    "blok": "",
    "meta": "Obstarávateľ: Ministerstvo zdravotníctva Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/569153?cHash=6c2001b04aa1247927621c57b3371341",
    "first_seen": "2026-12-18T15:28:17.061553+00:00",
-   "last_seen": "2026-12-21",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -66307,7 +66257,7 @@
    "meta": "Obstarávateľ: Stredná priemyselná škola elektrotechnická, Hálova 16, Bratislava",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571438?cHash=88ce8a6db44799e67949061609084a35",
    "first_seen": "2026-12-18T15:28:17.061553+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -66544,7 +66494,7 @@
    "meta": "LP/2026/708 · predkladateľ: ÚVSR (Úrad vlády Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/708",
    "first_seen": "2026-12-18T15:28:17.061553+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "u-modernizacia objektu skolskej jedalne – znize",
@@ -66556,7 +66506,7 @@
    "meta": "Obstarávateľ: Mesto Leopoldov",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571459?cHash=c124e5749216ff0ff2418dfe91b51492",
    "first_seen": "2026-12-18T21:20:34.112650+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -70827,13 +70777,13 @@
    "id": "u-vybavenie sos dopravnej, volgogradska 3, pres",
    "source": "uvo",
    "title": "Vybavenie SOŠ dopravnej, Volgogradská 3, Prešov pre odbornú prípravu v oblasti elektromobility",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "category": "Doprava a výstavba",
    "blok": "",
    "meta": "Obstarávateľ: Štátny inštitút odborného vzdelávania",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/536670?cHash=6806778909698d30af35245672f7288b",
    "first_seen": "2026-12-20T18:57:16.064032+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -70935,7 +70885,7 @@
    "meta": "PI/2026/291 · predkladateľ: MPRVSR (Ministerstvo pôdohospodárstva a rozvoja vidieka Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/PI/2026/291",
    "first_seen": "2026-12-20T23:58:43.038697+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "m-PI/2026/290",
@@ -70947,7 +70897,7 @@
    "meta": "PI/2026/290 · predkladateľ: MPRVSR (Ministerstvo pôdohospodárstva a rozvoja vidieka Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/PI/2026/290",
    "first_seen": "2026-12-20T23:58:43.038697+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "z-13251982",
@@ -71052,7 +71002,7 @@
    "meta": "PI/2026/292 · predkladateľ: ÚVSR (Úrad vlády Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/PI/2026/292",
    "first_seen": "2026-12-21T13:37:50.767676+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "m-LP/2026/712",
@@ -71064,7 +71014,7 @@
    "meta": "LP/2026/712 · predkladateľ: MZSR (Ministerstvo zdravotníctva Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/712",
    "first_seen": "2026-12-21T13:37:50.767676+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "m-LP/2026/637",
@@ -71076,7 +71026,7 @@
    "meta": "LP/2026/637 · predkladateľ: MZVEZ SR (Ministerstvo zahraničných vecí a európskych záležitostí Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/637",
    "first_seen": "2026-12-21T13:37:50.767676+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "m-PI/2026/289",
@@ -71088,7 +71038,7 @@
    "meta": "PI/2026/289 · predkladateľ: MHSR (Ministerstvo hospodárstva Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/PI/2026/289",
    "first_seen": "2026-12-21T13:37:50.767676+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "m-LP/2026/714",
@@ -71100,7 +71050,7 @@
    "meta": "LP/2026/714 · predkladateľ: MPSVRSR (Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/714",
    "first_seen": "2026-12-21T13:37:50.767676+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "u-mestske cyklotrasy –ul. bozeny nemcovej",
@@ -71529,7 +71479,7 @@
    "meta": "PI/2026/293 · predkladateľ: MHSR (Ministerstvo hospodárstva Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/PI/2026/293",
    "first_seen": "2026-12-21T22:16:21.716764+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "m-LP/2026/715",
@@ -71541,7 +71491,7 @@
    "meta": "LP/2026/715 · predkladateľ: MVSR (Ministerstvo vnútra Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/715",
    "first_seen": "2026-12-21T22:16:21.716764+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "m-LPEU/2026/728",
@@ -71553,7 +71503,7 @@
    "meta": "LPEU/2026/728 · ",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LPEU/2026/728",
    "first_seen": "2026-12-21T22:16:21.716764+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "z-13026386",
@@ -74826,7 +74776,7 @@
    "meta": "Obstarávateľ: Východoslovenský ústav srdcových a cievnych chorôb, a.s.",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/565876?cHash=f07b4e0d70c44dff965581ae63b402bd",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -74841,7 +74791,7 @@
    "meta": "Obstarávateľ: Slovenská technická univerzita v Bratislave",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/551104?cHash=40f03eb7ee88442f32207a21ce8a0b0b",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -74858,7 +74808,7 @@
    "meta": "Obstarávateľ: Národné lesnícke centrum (NLC)",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570844?cHash=6a17910a5859f52aabb65721441e8430",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -74873,7 +74823,7 @@
    "meta": "Obstarávateľ: Obec Bošany",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/569209?cHash=9de72c6591c3b04a83b542fc980863f2",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -74888,7 +74838,7 @@
    "meta": "Obstarávateľ: Mesto Senec",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570420?cHash=5d00bdf2726103feacdcf8296492def2",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -74903,7 +74853,7 @@
    "meta": "Obstarávateľ: Mesto Rajec",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/569755?cHash=2d3b3adf3d461d5c8871d4531e786950",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -74918,7 +74868,7 @@
    "meta": "Obstarávateľ: Trenčiansky samosprávny kraj",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/525128?cHash=2bf194b425d0a6682b53329b92a0e64d",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -74935,7 +74885,7 @@
    "meta": "Obstarávateľ: Ministerstvo obrany Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/565606?cHash=54608bcfe2fddd4826d6ca85ec2379f2",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -74946,13 +74896,13 @@
    "id": "u-sadbovace 2026 - sadbovac hiko v250 (bcc) opa",
    "source": "uvo",
    "title": "Sadbovače 2026 - Sadbovač HIKO V250 (BCC) opakovaná",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "category": "Štát a štátne podniky",
    "blok": "",
    "meta": "Obstarávateľ: LESY Slovenskej republiky, štátny podnik",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571517?cHash=51a4acb9dc93376a4ef4b17822f9552d",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -74969,7 +74919,7 @@
    "meta": "Obstarávateľ: Trenčianske múzeum v Trenčíne",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/549480?cHash=7a42b534acc20614138bcf912306a412",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -74984,7 +74934,7 @@
    "meta": "Obstarávateľ: Trenčianske múzeum v Trenčíne",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/556031?cHash=8146853330bf562b7440a719e34401a7",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -75001,7 +74951,7 @@
    "meta": "Obstarávateľ: Prešovský samosprávny kraj",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570273?cHash=f6ecfbe0fa8963c3cc3c776078a2ef5c",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -75016,7 +74966,7 @@
    "meta": "Obstarávateľ: Fakultná nemocnica s poliklinikou Žilina",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/567903?cHash=35e0079bc73f5e51823e5be4bfb05a82",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -75033,7 +74983,7 @@
    "meta": "Obstarávateľ: Západoslovenská vodárenská spoločnosť, a.s.",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571518?cHash=a7a4aff098e67912c1f3b2df5d4e6275",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -75050,7 +75000,7 @@
    "meta": "Obstarávateľ: Národná diaľničná spoločnosť, a.s.",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/455600?cHash=dfc5e740690f1e1d86db52a1d4fb5563",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -75067,7 +75017,7 @@
    "meta": "Obstarávateľ: Ministerstvo obrany Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570861?cHash=9a3a6c8f07762f9c945c80a39fe6edc2",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true
   },
   {
@@ -75080,7 +75030,7 @@
    "meta": "Obstarávateľ: Národná transfúzna služba SR",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/553124?cHash=3609ac85687321ebbed2e90d2c8c091d",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -75097,7 +75047,7 @@
    "meta": "Obstarávateľ: Mesto Šaľa",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570869?cHash=0c530163b2fdd0d1fc8fbcda5c51ecc3",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -75112,7 +75062,7 @@
    "meta": "Obstarávateľ: Mestská časť Bratislava - Staré Mesto",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/531240?cHash=973ce37f985e220cc6357f14a6517c5a",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -75129,7 +75079,7 @@
    "meta": "Obstarávateľ: Západoslovenská distribučná, a.s.\n                  \n                    (+1 ďalší)",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/558765?cHash=10adb29e88a1b768e8bcd25a15129554",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -75146,7 +75096,7 @@
    "meta": "Obstarávateľ: Vysokošpecializovaný odborný ústav geriatrický sv. Lukáša v Košiciach n.o.",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570717?cHash=ad94c521c49ced19849a29a2b5c8cfbd",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -75161,7 +75111,7 @@
    "meta": "Obstarávateľ: Obec Dolný Hričov",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/564756?cHash=0f539ee060f49c198ff6766324b2a50c",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -75176,7 +75126,7 @@
    "meta": "Obstarávateľ: Fakultná nemocnica s poliklinikou F.D. Roosevelta Banská Bystrica",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/568827?cHash=a2daf638238a9fe44733edf50f24bc39",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -75191,7 +75141,7 @@
    "meta": "Obstarávateľ: Fakultná nemocnica s poliklinikou J. A. Reimana v Prešove",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570138?cHash=86d528ed323ced61b74411a1dca28eb6",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -75206,7 +75156,7 @@
    "meta": "Obstarávateľ: Mesto Žiar nad Hronom",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/547789?cHash=5340603abb071235c8f5eda7721cca75",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -75223,7 +75173,7 @@
    "meta": "Obstarávateľ: Úrad pre dohľad nad zdravotnou starostlivosťou",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570632?cHash=d38f0baec9cc2337bf26169bc216f327",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -75238,7 +75188,7 @@
    "meta": "Obstarávateľ: Stredná priemyselná škola stavebná Emila Belluša, Staničná 4, Trenčín",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571520?cHash=fd6130534c321646415d93f391e59dcd",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -75270,7 +75220,7 @@
    "meta": "Obstarávateľ: Krajské centrum sociálnych služieb ZEMPLÍN",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571176?cHash=7ceda32baaf8c54480c90dda05abfa89",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -75330,7 +75280,7 @@
    "meta": "Obstarávateľ: Obec Lednické Rovne",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/569883?cHash=e027344d0c5ed3461059a1ff99311bd9",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true
   },
   {
@@ -75343,7 +75293,7 @@
    "meta": "Obstarávateľ: Obec Lednické Rovne",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/569916?cHash=adafa5c898f3601932a9781a5e308d96",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -75845,7 +75795,7 @@
    "meta": "LP/2026/717 · predkladateľ: ÚVSR (Úrad vlády Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/717",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "m-LP/2026/718",
@@ -75857,7 +75807,7 @@
    "meta": "LP/2026/718 · predkladateľ: MŽPSR (Ministerstvo životného prostredia Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/718",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "m-LP/2026/716",
@@ -75869,7 +75819,7 @@
    "meta": "LP/2026/716 · predkladateľ: MPSVRSR (Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/716",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "m-LP/2026/711",
@@ -75881,19 +75831,19 @@
    "meta": "LP/2026/711 · predkladateľ: MZSR (Ministerstvo zdravotníctva Slovenskej republiky)",
    "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/711",
    "first_seen": "2026-12-22T13:00:44.380783+00:00",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "u-odborne prehliadky a servis spektrometra bruk",
    "source": "uvo",
    "title": "Odborné prehliadky a servis spektrometra Bruker SIGIS2",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "category": "Ostatné",
    "blok": "",
    "meta": "Obstarávateľ: Automobilové opravovne Ministerstva vnútra Slovenskej republiky, a. s.",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/559392?cHash=a5b3565be25e758a0374e2d61d9efa04",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -75910,7 +75860,7 @@
    "meta": "Obstarávateľ: Stredná priemyselná škola elektrotechnická, Komenského 44, Košice",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/542343?cHash=49cec0ac94770cd3197131ee4c98e7ef",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -75927,7 +75877,7 @@
    "meta": "Obstarávateľ: Stredná priemyselná škola stavebná Emila Belluša, Staničná 4, Trenčín",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571540?cHash=ce40db1e0709f4dfa646d92e709f4551",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -75944,7 +75894,7 @@
    "meta": "Obstarávateľ: Ministerstvo spravodlivosti Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/555624?cHash=2ceb1585598944dbc96634ee044b9b43",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -75961,7 +75911,7 @@
    "meta": "Obstarávateľ: Železnice Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/560766?cHash=6c5890654606165d6052aaac5a03455e",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -75995,7 +75945,7 @@
    "meta": "Obstarávateľ: Pôdohospodárska platobná agentúra",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571539?cHash=a0a24e46f66fd61c3521bc288b13efaa",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -76012,7 +75962,7 @@
    "meta": "Obstarávateľ: Stredná priemyselná škola elektrotechnická, Komenského 44, Košice",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/535091?cHash=6f184c4ba8bc4ec9d544d82b38fad8fa",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -76029,7 +75979,7 @@
    "meta": "Obstarávateľ: Stredná priemyselná škola elektrotechnická, Komenského 44, Košice",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/534577?cHash=530963e09d4d9dcf037c47f29f28d1ff",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -76046,7 +75996,7 @@
    "meta": "Obstarávateľ: Fakultná nemocnica Nitra",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/560034?cHash=c098be289eb4289650901d7b67809a55",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -76063,7 +76013,7 @@
    "meta": "Obstarávateľ: Mesto Dolný Kubín",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/566930?cHash=395206708dd89c544a7dfb883b97b274",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -76080,7 +76030,7 @@
    "meta": "Obstarávateľ: Vojenské lesy a majetky SR - štátny podnik",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571536?cHash=b768b9c61ada80828595d88dd5e7f597",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -76097,7 +76047,7 @@
    "meta": "Obstarávateľ: Automobilové opravovne Ministerstva vnútra Slovenskej republiky, a. s.",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/555301?cHash=538ca727ffb9c4181ee73352f8fa749b",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -76114,7 +76064,7 @@
    "meta": "Obstarávateľ: Podduklianske osvetové stredisko vo Svidníku",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/563287?cHash=a92a0071824596688278642278b7d2c3",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -76131,7 +76081,7 @@
    "meta": "Obstarávateľ: Železničná spoločnosť Slovensko, a.s.",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/569832?cHash=ed30e5320641940fe0b8f9a7b8507794",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -76146,7 +76096,7 @@
    "meta": "Obstarávateľ: MH Teplárenský holding, a.s.",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/556906?cHash=ed2869619e5815597e41416ed64f2b3d",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -76163,7 +76113,7 @@
    "meta": "Obstarávateľ: Obec Hlboké nad Váhom",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/554816?cHash=40b510044b137ec014cecf2c5767a343",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -76180,7 +76130,7 @@
    "meta": "Obstarávateľ: SLOVENSKÝ VODOHOSPODÁRSKY PODNIK, štátny podnik",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/558397?cHash=f1927702cd8b3f970e5637e705962294",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -76197,7 +76147,7 @@
    "meta": "Obstarávateľ: Krajské centrum sociálnych služieb ZEMPLÍN",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570637?cHash=fe1c9487e00bedd1bd7f09fcf339731d",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -76212,7 +76162,7 @@
    "meta": "Obstarávateľ: Mesto Modra",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/568317?cHash=62acd0f8e5eb2bb5d58fb488b94c233d",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -76229,7 +76179,7 @@
    "meta": "Obstarávateľ: Obec Plaveč",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571495?cHash=c254d52afcda29c330684b15d2f8abe1",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -76246,7 +76196,7 @@
    "meta": "Obstarávateľ: Ministerstvo pôdohospodárstva a rozvoja vidieka Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/568771?cHash=e1e6943bcbb096bb37fd5b7138f5b493",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -76261,7 +76211,7 @@
    "meta": "Obstarávateľ: Obec Hrnčiarske Zalužany",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571082?cHash=68c02017bf6a62700f41359fa17c0a9e",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -76276,7 +76226,7 @@
    "meta": "Obstarávateľ: Mesto Trenčín",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/550909?cHash=ac3f0c68a701e0751a12fe051ae71dc2",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -76293,7 +76243,7 @@
    "meta": "Obstarávateľ: Kancelária Najvyššieho súdu Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/555246?cHash=bce6b25c09650d0368d2325e77407c11",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -76310,7 +76260,7 @@
    "meta": "Obstarávateľ: Univerzitná nemocnica Martin",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/565182?cHash=65b84d98b1740420a4ceb802ea424f3e",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -76327,7 +76277,7 @@
    "meta": "Obstarávateľ: Obec Hrochoť",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/562809?cHash=3b32415c3d3f0e493a192cdb5cbe1990",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -76342,7 +76292,7 @@
    "meta": "Obstarávateľ: Mesto Sereď",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/565578?cHash=1bfc785b8d6045240afd41343a15d6ba",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Predbežná",
    "druh": "Služby",
@@ -76353,13 +76303,13 @@
    "id": "u-hladovka. rozsirenie kanalizacie a vodovodu –",
    "source": "uvo",
    "title": "Hladovka. Rozšírenie kanalizácie a vodovodu – SO-01 Splašková kanalizácia",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "category": "Samospráva",
    "blok": "",
    "meta": "Obstarávateľ: Obec Hladovka",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570585?cHash=dfd3d77c4ac8220cce8cbccfa4b90c0c",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Práce",
@@ -76376,7 +76326,7 @@
    "meta": "Obstarávateľ: Úrad pre verejné obstarávanie",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/567253?cHash=1d7da814db1570bc6c24d9eb42485a01",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -76393,7 +76343,7 @@
    "meta": "Obstarávateľ: Národná diaľničná spoločnosť, a.s.",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/429285?cHash=4a5ddfdc84dae0b1886a7202584f2522",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Služby",
@@ -76410,7 +76360,7 @@
    "meta": "Obstarávateľ: Ministerstvo obrany Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/560989?cHash=efd5bf8c4cdfa97d146751c5f98852e7",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -76427,7 +76377,7 @@
    "meta": "Obstarávateľ: Ústredná vojenská nemocnica SNP Ružomberok - fakultná nemocnica",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571278?cHash=c3c2d6acd392c7bf9b13b51c4efaf992",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "druh": "Tovary",
@@ -76444,7 +76394,7 @@
    "meta": "Obstarávateľ: Úrad pre územné plánovanie a výstavbu Slovenskej republiky",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571077?cHash=de73cc4c056348e809556f32673d8aaf",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
@@ -76459,13 +76409,47 @@
    "meta": "Obstarávateľ: Vysokošpecializovaný odborný ústav geriatrický sv. Lukáša v Košiciach n.o.",
    "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/570298?cHash=30a79cf5f76f3eb4cc77192bb05cf719",
    "first_seen": "2026-12-22T20:36:25.360541+00:00",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "_uvo_done": true,
    "stav": "Aktívna",
    "fondy": "Nie"
+  },
+  {
+   "id": "u-softver na evidenciu a spravu udajov katastra",
+   "source": "uvo",
+   "title": "Softvér na evidenciu a správu údajov Katastra nehnuteľností, správu nehnuteľného majetku  a zrýchlenú tvorbu zmlúv",
+   "date": "2026-12-23",
+   "category": "Energetika a životné prostredie",
+   "blok": "",
+   "meta": "Obstarávateľ: Jadrová energetická spoločnosť Slovenska, a. s.",
+   "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/571543?cHash=0b2423df99b8b2c577e200c569b540bb",
+   "first_seen": "2026-12-23T00:50:26.964312+00:00",
+   "last_seen": "2026-12-23",
+   "_uvo_done": true,
+   "stav": "Aktívna",
+   "druh": "Služby",
+   "cpv": "Služby informačných technológií: konzultácie, vývoj softvéru, internet",
+   "fondy": "Nie"
+  },
+  {
+   "id": "u-kulturny dom a obecny urad pavlice obnova",
+   "source": "uvo",
+   "title": "Kultúrny dom a obecný úrad Pavlice obnova",
+   "date": "2026-12-22",
+   "category": "Samospráva",
+   "blok": "",
+   "meta": "Obstarávateľ: Obec Pavlice",
+   "url": "https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek/detail/563755?cHash=1f52acfd860b12d69b77e79e37d9e221",
+   "first_seen": "2026-12-23T00:50:26.964312+00:00",
+   "last_seen": "2026-12-23",
+   "_uvo_done": true,
+   "stav": "Aktívna",
+   "druh": "Práce",
+   "cpv": "Stavebné práce 45443000-4 Fasádne práce 45310000-3 Elektroinštalačné p",
+   "fondy": "Áno"
   }
  ],
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "firmy": {
   "cncteam s r o": {
    "vznik": ""
