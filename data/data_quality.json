@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-24T22:26:30",
- "store_items": 4578,
+ "generated": "2026-12-25T03:32:02",
+ "store_items": 4524,
  "metriky": {
   "zaznamy_podla_zdroja": {
    "hodnota": {
-    "uvo": 1901,
+    "uvo": 1848,
     "vlada": 15,
     "zmluvy": 2483,
-    "mpk": 72,
-    "kontrolne": 107
+    "kontrolne": 107,
+    "mpk": 71
    },
    "method": "count(items) group by source (aktuálny store.json)",
-   "numerator": 4578,
-   "denominator": 4578
+   "numerator": 4524,
+   "denominator": 4524
   },
   "historicke_pokrytie": {
    "hodnota": {
     "uvo": {
-     "od": "2026-11-24",
+     "od": "2026-11-25",
      "do": "2027-01-01",
-     "zaznamov_s_datumom": 1901
+     "zaznamov_s_datumom": 1848
     },
     "vlada": {
      "od": "2025-04-17",
@@ -31,15 +31,15 @@
      "do": "2026-12-23",
      "zaznamov_s_datumom": 2483
     },
-    "mpk": {
-     "od": "2026-11-24",
-     "do": "2026-12-23",
-     "zaznamov_s_datumom": 72
-    },
     "kontrolne": {
      "od": "2026-01-16",
      "do": "2026-09-25",
      "zaznamov_s_datumom": 107
+    },
+    "mpk": {
+     "od": "2026-11-25",
+     "do": "2026-12-23",
+     "zaznamov_s_datumom": 71
     }
    },
    "method": "min/max(date) per source; len=počet s platným dátumom. POZN: store = 30-dňové okno; viacročná história je v data/history/*.jsonl (nie tu)."
@@ -75,7 +75,7 @@
    "hodnota": 0,
    "method": "count(id) - count(distinct id) v store.json",
    "numerator": 0,
-   "denominator": 4578
+   "denominator": 4524
   },
   "ruz_pokrytie": {
    "hodnota": "n/a",
@@ -106,47 +106,47 @@
     "parlament": {
      "stav": "down",
      "aktualizovane": null,
-     "posledny_pokus": "2026-12-24T22:26:29+00:00",
+     "posledny_pokus": "2026-12-25T03:32:01+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 63,
+     "zlyhani_v_rade": 64,
      "trieda_chyby": "bot_detection"
     },
     "vlada": {
      "stav": "down",
      "aktualizovane": "2026-12-21T13:38:01+00:00",
-     "posledny_pokus": "2026-12-24T22:26:29+00:00",
+     "posledny_pokus": "2026-12-25T03:32:01+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 11,
+     "zlyhani_v_rade": 12,
      "trieda_chyby": "network_error"
     },
     "uvo": {
      "stav": "ok_freshness_unknown",
-     "aktualizovane": "2026-12-24T22:26:29+00:00",
-     "posledny_pokus": "2026-12-24T22:26:29+00:00",
+     "aktualizovane": "2026-12-25T03:32:01+00:00",
+     "posledny_pokus": "2026-12-25T03:32:01+00:00",
      "aktualnost": "unknown",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
     },
     "mpk": {
      "stav": "ok_fresh",
-     "aktualizovane": "2026-12-24T22:26:29+00:00",
-     "posledny_pokus": "2026-12-24T22:26:29+00:00",
+     "aktualizovane": "2026-12-25T03:32:01+00:00",
+     "posledny_pokus": "2026-12-25T03:32:01+00:00",
      "aktualnost": "fresh",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
     },
     "zmluvy": {
      "stav": "partial",
-     "aktualizovane": "2026-12-24T09:33:58+00:00",
-     "posledny_pokus": "2026-12-24T22:26:29+00:00",
+     "aktualizovane": "2026-12-25T03:32:01+00:00",
+     "posledny_pokus": "2026-12-25T03:32:01+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 2,
+     "zlyhani_v_rade": 0,
      "trieda_chyby": "partial_response"
     },
     "kontrolne": {
      "stav": "ok_no_new",
-     "aktualizovane": "2026-12-24T22:26:29+00:00",
-     "posledny_pokus": "2026-12-24T22:26:29+00:00",
+     "aktualizovane": "2026-12-25T03:32:01+00:00",
+     "posledny_pokus": "2026-12-25T03:32:01+00:00",
      "aktualnost": "no_new",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
