@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T03:32:02",
+ "generated": "2026-12-25T12:43:21",
  "store_items": 4524,
  "metriky": {
   "zaznamy_podla_zdroja": {
@@ -106,31 +106,31 @@
     "parlament": {
      "stav": "down",
      "aktualizovane": null,
-     "posledny_pokus": "2026-12-25T03:32:01+00:00",
+     "posledny_pokus": "2026-12-25T12:43:20+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 64,
+     "zlyhani_v_rade": 65,
      "trieda_chyby": "bot_detection"
     },
     "vlada": {
      "stav": "down",
      "aktualizovane": "2026-12-21T13:38:01+00:00",
-     "posledny_pokus": "2026-12-25T03:32:01+00:00",
+     "posledny_pokus": "2026-12-25T12:43:20+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 12,
+     "zlyhani_v_rade": 13,
      "trieda_chyby": "network_error"
     },
     "uvo": {
      "stav": "ok_freshness_unknown",
-     "aktualizovane": "2026-12-25T03:32:01+00:00",
-     "posledny_pokus": "2026-12-25T03:32:01+00:00",
+     "aktualizovane": "2026-12-25T12:43:20+00:00",
+     "posledny_pokus": "2026-12-25T12:43:20+00:00",
      "aktualnost": "unknown",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
     },
     "mpk": {
      "stav": "ok_fresh",
-     "aktualizovane": "2026-12-25T03:32:01+00:00",
-     "posledny_pokus": "2026-12-25T03:32:01+00:00",
+     "aktualizovane": "2026-12-25T12:43:20+00:00",
+     "posledny_pokus": "2026-12-25T12:43:20+00:00",
      "aktualnost": "fresh",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
@@ -138,15 +138,15 @@
     "zmluvy": {
      "stav": "partial",
      "aktualizovane": "2026-12-25T03:32:01+00:00",
-     "posledny_pokus": "2026-12-25T03:32:01+00:00",
+     "posledny_pokus": "2026-12-25T12:43:20+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 0,
+     "zlyhani_v_rade": 1,
      "trieda_chyby": "partial_response"
     },
     "kontrolne": {
      "stav": "ok_no_new",
-     "aktualizovane": "2026-12-25T03:32:01+00:00",
-     "posledny_pokus": "2026-12-25T03:32:01+00:00",
+     "aktualizovane": "2026-12-25T12:43:20+00:00",
+     "posledny_pokus": "2026-12-25T12:43:20+00:00",
      "aktualnost": "no_new",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
