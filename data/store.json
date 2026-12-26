@@ -80956,6 +80956,26 @@
    "zml_cislo": "202601312/2026",
    "first_seen": "2026-12-24T09:33:08.820511+00:00",
    "last_seen": "2026-12-23"
+  },
+  {
+   "id": "z-13281740",
+   "source": "zmluvy",
+   "title": "ZMLUVA O DIELO - Oprava spevnenej plochy v areáli SAV na Dúbravskej ceste č. 9, Bratislava",
+   "date": "2026-12-25",
+   "category": "Ostatné",
+   "blok": "",
+   "suma": "644 867,63 €",
+   "dod": "Silkot s.r.o.",
+   "meta": "Dodávateľ: Silkot s.r.o. → Objednávateľ: Centrum spoločných činností Slovenskej akadémie vied, v.v.i. · č. 20261103-Silkot-SUZ",
+   "url": "https://www.crz.gov.sk/zmluva/13281740/",
+   "suma_zmluvna": 644867.63,
+   "dod_ico": "53056493",
+   "dod_ico_zdroj": "crz",
+   "obj_ico": "00398144",
+   "zml_typ": "Zmluva",
+   "zml_cislo": "20261103-Silkot-SUZ",
+   "first_seen": "2026-12-26T09:10:12.693911+00:00",
+   "last_seen": "2026-12-25"
   }
  ],
  "updated": "2026-12-26",
