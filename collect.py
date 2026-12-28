@@ -1210,6 +1210,7 @@ details.cats{margin-top:2px}details.cats summary{cursor:pointer;font-size:12px;c
  <div id="stat" class="seg"></div>
  <div id="wprep"></div>
  <div id="list"></div>
+ <footer class="endnote"><a href="oznamenie/" style="color:inherit">Oznámenie o spracúvaní osobných údajov</a></footer>
 </div>
 <div id="toast"></div>
 <script src="crz_filter.js"></script>
