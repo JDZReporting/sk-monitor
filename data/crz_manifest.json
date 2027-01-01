@@ -482,6 +482,21 @@
    "pokusov": 1,
    "spracovane_utc": "2026-12-31T09:54:35.654275+00:00",
    "den_subor": true
+  },
+  "2026-12-31": {
+   "stav": "ok",
+   "sha256": "c7d912fe30ab509baa1285ace8f0a99594cd83b3d0951363daa9abecd70f2ffc",
+   "zip_bytes": 146914,
+   "zaznamov": 1074,
+   "nove": 1074,
+   "aktualizacie": 0,
+   "nezmenene": 0,
+   "odmietnute_starsie": 0,
+   "odmietnute_html": 0,
+   "konflikty": 0,
+   "pokusov": 1,
+   "spracovane_utc": "2027-01-01T10:21:45.909335+00:00",
+   "den_subor": true
   }
  }
 }
