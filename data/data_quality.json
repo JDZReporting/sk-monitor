@@ -1,18 +1,18 @@
 {
- "generated": "2027-01-02T01:44:36",
- "store_items": 4752,
+ "generated": "2027-01-02T09:41:30",
+ "store_items": 4802,
  "metriky": {
   "zaznamy_podla_zdroja": {
    "hodnota": {
     "uvo": 1761,
     "vlada": 15,
-    "zmluvy": 2800,
+    "zmluvy": 2850,
     "kontrolne": 124,
     "mpk": 52
    },
    "method": "count(items) group by source (aktuálny store.json)",
-   "numerator": 4752,
-   "denominator": 4752
+   "numerator": 4802,
+   "denominator": 4802
   },
   "historicke_pokrytie": {
    "hodnota": {
@@ -28,8 +28,8 @@
     },
     "zmluvy": {
      "od": "2023-11-03",
-     "do": "2026-12-31",
-     "zaznamov_s_datumom": 2800
+     "do": "2027-01-01",
+     "zaznamov_s_datumom": 2850
     },
     "kontrolne": {
      "od": "2026-01-16",
@@ -47,35 +47,35 @@
   "zmluvy_s_validnym_ico": {
    "hodnota": 94.2,
    "method": "zmluvy s dod_ico vo formáte 6–8 číslic / všetky zmluvy",
-   "numerator": 2637,
-   "denominator": 2800
+   "numerator": 2684,
+   "denominator": 2850
   },
   "ico_provenancia": {
    "hodnota": {
-    "crz": 2631,
+    "crz": 2678,
     "rpo": 6
    },
    "method": "dod_ico_zdroj: 'crz'=primárne z detailu zmluvy (jednoznačné), 'rpo'=sekundárne zhoda mena (jednoznačná aktívna firma)",
-   "numerator": 2637,
-   "denominator": 2637
+   "numerator": 2684,
+   "denominator": 2684
   },
   "dodavatelia_identifikovani": {
    "hodnota": 93.7,
    "method": "unikátni dodávatelia (podľa názvu) s prideleným IČO / všetci unikátni dodávatelia",
-   "numerator": 1586,
-   "denominator": 1692
+   "numerator": 1618,
+   "denominator": 1726
   },
   "dodavatelia_neidentifikovani": {
-   "hodnota": 106,
+   "hodnota": 108,
    "method": "unikátni dodávatelia bez IČO (CRZ detail zlyhal / nejednoznačná RPO zhoda / zahr. subjekt)",
-   "numerator": 106,
-   "denominator": 1692
+   "numerator": 108,
+   "denominator": 1726
   },
   "duplicitne_zaznamy": {
    "hodnota": 0,
    "method": "count(id) - count(distinct id) v store.json",
    "numerator": 0,
-   "denominator": 4752
+   "denominator": 4802
   },
   "ruz_pokrytie": {
    "hodnota": "n/a",
@@ -106,47 +106,47 @@
     "parlament": {
      "stav": "down",
      "aktualizovane": null,
-     "posledny_pokus": "2027-01-02T01:44:36+00:00",
+     "posledny_pokus": "2027-01-02T09:41:29+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 90,
+     "zlyhani_v_rade": 91,
      "trieda_chyby": "bot_detection"
     },
     "vlada": {
      "stav": "down",
      "aktualizovane": "2026-12-21T13:38:01+00:00",
-     "posledny_pokus": "2027-01-02T01:44:36+00:00",
+     "posledny_pokus": "2027-01-02T09:41:29+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 38,
+     "zlyhani_v_rade": 39,
      "trieda_chyby": "network_error"
     },
     "uvo": {
      "stav": "down",
      "aktualizovane": "2026-12-29T14:03:40+00:00",
-     "posledny_pokus": "2027-01-02T01:44:36+00:00",
+     "posledny_pokus": "2027-01-02T09:41:29+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 11,
+     "zlyhani_v_rade": 12,
      "trieda_chyby": "empty_response"
     },
     "mpk": {
      "stav": "ok_fresh",
-     "aktualizovane": "2027-01-02T01:44:36+00:00",
-     "posledny_pokus": "2027-01-02T01:44:36+00:00",
+     "aktualizovane": "2027-01-02T09:41:29+00:00",
+     "posledny_pokus": "2027-01-02T09:41:29+00:00",
      "aktualnost": "fresh",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
     },
     "zmluvy": {
      "stav": "partial",
-     "aktualizovane": "2027-01-01T10:21:57+00:00",
-     "posledny_pokus": "2027-01-02T01:44:36+00:00",
+     "aktualizovane": "2027-01-02T09:41:29+00:00",
+     "posledny_pokus": "2027-01-02T09:41:29+00:00",
      "aktualnost": "degraded",
-     "zlyhani_v_rade": 2,
+     "zlyhani_v_rade": 0,
      "trieda_chyby": "partial_response"
     },
     "kontrolne": {
      "stav": "ok_no_new",
-     "aktualizovane": "2027-01-02T01:44:36+00:00",
-     "posledny_pokus": "2027-01-02T01:44:36+00:00",
+     "aktualizovane": "2027-01-02T09:41:29+00:00",
+     "posledny_pokus": "2027-01-02T09:41:29+00:00",
      "aktualnost": "no_new",
      "zlyhani_v_rade": 0,
      "trieda_chyby": null
